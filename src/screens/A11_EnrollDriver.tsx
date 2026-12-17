@@ -40,7 +40,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
   const [photoUrl, setPhotoUrl] = useState('');
 
   // Driving details
-  const [licenceNumber, setLicenceNumber] = useState('GJ17 2024 0012345');
+  const [licenceNumber, setLicenceNumber] = useState('GJ02 2024 0012345');
   const [licenceClass, setLicenceClass] = useState('LMV (Transport)');
   const [licenceIssued, setLicenceIssued] = useState('10/01/2024');
   const [licenceValidUntil, setLicenceValidUntil] = useState('Dec 2028');
@@ -112,7 +112,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
       licenceIssued,
       licenceValidUntil,
       vanId: selectedVanId,
-      vanPlate: van?.plateNo || 'GJ-17-AB-1234',
+      vanPlate: van?.plateNo || 'GJ-02-AB-1234',
       wardIds: selectedWards,
       shiftStart,
       shiftEnd,
@@ -262,7 +262,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
                   type="text"
                   value={licenceNumber}
                   onChange={(e) => setLicenceNumber(e.target.value)}
-                  placeholder="GJ17 2024 0012345"
+                  placeholder="GJ02 2024 0012345"
                   className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs font-mono font-bold text-[#14201A] dark:text-[#EAF2E6] outline-none"
                 />
               </div>

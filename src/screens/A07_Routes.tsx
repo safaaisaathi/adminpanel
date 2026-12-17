@@ -25,7 +25,7 @@ export const A07_Routes: React.FC = () => {
     selectedRoute?.wardIds || ['ward_4', 'ward_5', 'ward_6', 'ward_7']
   );
   const [startTime, setStartTime] = useState(selectedRoute?.scheduledStartTime || '07:30 AM');
-  const [selectedVanPlate, setSelectedVanPlate] = useState(selectedRoute?.vanPlate || 'GJ-17-AB-1234');
+  const [selectedVanPlate, setSelectedVanPlate] = useState(selectedRoute?.vanPlate || 'GJ-02-AB-1234');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   // Distances per ward mock
@@ -77,7 +77,7 @@ export const A07_Routes: React.FC = () => {
     if (mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
-      center: [22.7758, 73.6149],
+      center: [23.6000, 72.4000],
       zoom: 14,
       zoomControl: false
     });
@@ -345,7 +345,7 @@ export const A07_Routes: React.FC = () => {
               <span>Real Route Path: {orderedWardIds.map((_, i) => i + 1).join(' → ')}</span>
             </div>
             <span className="text-xs text-[#1B7A3F] font-bold">
-              Godhra GPS OpenStreetMap
+              Mehsana GPS OpenStreetMap
             </span>
           </div>
 
@@ -370,9 +370,9 @@ export const A07_Routes: React.FC = () => {
                 <ZoomOut size={18} />
               </button>
               <button
-                onClick={() => mapInstanceRef.current?.setView([22.7758, 73.6149], 14)}
+                onClick={() => mapInstanceRef.current?.setView([23.6000, 72.4000], 14)}
                 className="h-9 w-9 rounded-xl bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md shadow-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-[#1B7A3F] hover:bg-neutral-100"
-                title="Recenter to Godhra"
+                title="Recenter to Mehsana"
               >
                 <Navigation size={17} />
               </button>

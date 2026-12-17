@@ -1,7 +1,7 @@
 import React from 'react';
 import { useApp } from '../context/AppContext';
 import { MapContainer, TileLayer, CircleMarker, Popup } from 'react-leaflet';
-import { GODHRA_CENTER } from '../constants';
+import { MEHSANA_CENTER } from '../constants';
 import { Download, FileSpreadsheet, Flame } from 'lucide-react';
 
 export const A8_Reports: React.FC = () => {
@@ -97,7 +97,7 @@ export const A8_Reports: React.FC = () => {
 
         <div className="h-72 sm:h-96 w-full rounded-2xl overflow-hidden border border-[#DCE5D9] dark:border-[#2A3B31] relative">
           <MapContainer
-            center={[GODHRA_CENTER.lat, GODHRA_CENTER.lng]}
+            center={[MEHSANA_CENTER.lat, MEHSANA_CENTER.lng]}
             zoom={14}
             className="h-full w-full"
           >

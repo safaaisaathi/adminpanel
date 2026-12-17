@@ -96,9 +96,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     const initialPts: [number, number][] = w.polygon && w.polygon.length > 0
       ? w.polygon.map((p) => [p[0], p[1]] as [number, number])
       : [
-          [22.775, 73.604],
-          [22.776, 73.612],
-          [22.771, 73.614],
+          [23.600, 73.604],
+          [23.606, 72.402],
+          [23.601, 72.404],
           [22.768, 73.607]
         ];
     setDragPoints(initialPts);
@@ -112,8 +112,8 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
 
   const handleSaveDragChanges = () => {
     if (!selectedWard) return;
-    const centerLat = dragPoints.length > 0 ? dragPoints.reduce((acc, p) => acc + p[0], 0) / dragPoints.length : 22.7758;
-    const centerLng = dragPoints.length > 0 ? dragPoints.reduce((acc, p) => acc + p[1], 0) / dragPoints.length : 73.6149;
+    const centerLat = dragPoints.length > 0 ? dragPoints.reduce((acc, p) => acc + p[0], 0) / dragPoints.length : 23.6000;
+    const centerLng = dragPoints.length > 0 ? dragPoints.reduce((acc, p) => acc + p[1], 0) / dragPoints.length : 72.4000;
     const newArea = parseFloat(dragArea) || selectedWard.areaKm2;
 
     updateWard(selectedWard.id, {
@@ -159,9 +159,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     e.preventDefault();
     if (!quickName.trim()) return;
 
-    // Generate real coordinates in Godhra area
-    const offsetLat = 22.7758 + (Math.random() - 0.5) * 0.03;
-    const offsetLng = 73.6149 + (Math.random() - 0.5) * 0.03;
+    // Generate real coordinates in Mehsana area
+    const offsetLat = 23.6000 + (Math.random() - 0.5) * 0.03;
+    const offsetLng = 72.4000 + (Math.random() - 0.5) * 0.03;
     const size = 0.006;
 
     const newPolygon: [number, number][] = [
@@ -200,7 +200,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     if (mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
-      center: [22.7758, 73.6149],
+      center: [23.6000, 72.4000],
       zoom: 14,
       zoomControl: false
     });
@@ -379,7 +379,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
           <h2 className="text-lg font-bold text-[#14201A] dark:text-[#EAF2E6] flex items-center gap-2">
             <span>Jurisdiction & Wards</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold">
-              Godhra Nagarpalika
+              Mehsana Nagarpalika
             </span>
           </h2>
           <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
@@ -535,7 +535,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                 <span className="text-xs font-bold text-[#14201A] dark:text-[#EAF2E6]">
                   {isDragEditing && selectedWard
                     ? `Dragging & Editing: ${selectedWard.name}`
-                    : 'Godhra Interactive Map (22.7758° N, 73.6149° E)'}
+                    : 'Mehsana Interactive Map (23.6000° N, 72.4000° E)'}
                 </span>
               </div>
 
@@ -592,9 +592,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                   <ZoomOut size={18} />
                 </button>
                 <button
-                  onClick={() => mapInstanceRef.current?.setView([22.7758, 73.6149], 14)}
+                  onClick={() => mapInstanceRef.current?.setView([23.6000, 72.4000], 14)}
                   className="h-9 w-9 rounded-xl bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md shadow-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-[#1B7A3F] hover:bg-neutral-100 transition-colors"
-                  title="Recenter to Godhra"
+                  title="Recenter to Mehsana"
                 >
                   <Navigation size={17} />
                 </button>
@@ -808,7 +808,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               </div>
 
               <div className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-[11px] text-emerald-800 dark:text-emerald-300 font-medium">
-                ✓ Auto-generates real Godhra Nagarpalika polygon and adds to the live database immediately.
+                ✓ Auto-generates real Mehsana Nagarpalika polygon and adds to the live database immediately.
               </div>
 
               <div className="mt-6 flex items-center justify-end gap-3 pt-4 border-t border-[#E5EAE3] dark:border-[#2A3B31]">
@@ -910,7 +910,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                         {selectedWard.inspectorId ? 'Meena Parmar' : 'Unassigned'}
                       </div>
                       <div className="text-[11px] text-[#566259] dark:text-[#9DB0A2]">
-                        Sanitary Inspector · Godhra
+                        Sanitary Inspector · Mehsana
                       </div>
                     </div>
                   </div>

@@ -133,7 +133,7 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
               </div>
 
               <div className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1.5 font-medium">
-                {driver.phone} · Van {driver.vanPlate || 'GJ-17-AB-1234'} · Ward {driver.wardIds.length > 0 ? driver.wardIds.map(w => w.replace('ward_', '')).join(', ') : '5, 6'}
+                {driver.phone} · Van {driver.vanPlate || 'GJ-02-AB-1234'} · Ward {driver.wardIds.length > 0 ? driver.wardIds.map(w => w.replace('ward_', '')).join(', ') : '5, 6'}
               </div>
             </div>
           </div>
@@ -198,7 +198,7 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
                 </div>
                 <div>
                   <div className="text-[11px] text-[#566259]">Address</div>
-                  <div className="font-bold text-[#14201A] dark:text-[#EAF2E6]">{driver.address || 'Panam Road, Godhra'}</div>
+                  <div className="font-bold text-[#14201A] dark:text-[#EAF2E6]">{driver.address || 'Panam Road, Mehsana'}</div>
                 </div>
                 <div>
                   <div className="text-[11px] text-[#566259]">Emergency contact</div>
@@ -302,10 +302,10 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
                 </thead>
                 <tbody className="divide-y divide-[#E5EAE3] dark:divide-[#2A3B31]">
                   {(driver.recentShifts && driver.recentShifts.length > 0 ? driver.recentShifts : [
-                    { date: 'Today', vanPlate: driver.vanPlate || 'GJ-17-AB-1234', started: '07:28', ended: 'In progress', wardsDone: '5 of 9', status: 'on_time' },
-                    { date: 'Yesterday', vanPlate: driver.vanPlate || 'GJ-17-AB-1234', started: '07:31', ended: '14:12', wardsDone: '9 of 9', status: 'on_time' },
-                    { date: '27 Oct', vanPlate: driver.vanPlate || 'GJ-17-AB-1234', started: '07:55', ended: '14:20', wardsDone: '9 of 9', status: 'late', lateMinutes: 25 },
-                    { date: '26 Oct', vanPlate: driver.vanPlate || 'GJ-17-AB-1234', started: '07:29', ended: '14:02', wardsDone: '8 of 9', status: 'on_time' },
+                    { date: 'Today', vanPlate: driver.vanPlate || 'GJ-02-AB-1234', started: '07:28', ended: 'In progress', wardsDone: '5 of 9', status: 'on_time' },
+                    { date: 'Yesterday', vanPlate: driver.vanPlate || 'GJ-02-AB-1234', started: '07:31', ended: '14:12', wardsDone: '9 of 9', status: 'on_time' },
+                    { date: '27 Oct', vanPlate: driver.vanPlate || 'GJ-02-AB-1234', started: '07:55', ended: '14:20', wardsDone: '9 of 9', status: 'late', lateMinutes: 25 },
+                    { date: '26 Oct', vanPlate: driver.vanPlate || 'GJ-02-AB-1234', started: '07:29', ended: '14:02', wardsDone: '8 of 9', status: 'on_time' },
                   ]).map((shift, i) => (
                     <tr
                       key={i}
@@ -343,7 +343,7 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
           <p className="font-bold text-[#14201A] dark:text-[#EAF2E6] mb-1 capitalize">
             {activeTab} records for {driver.name}
           </p>
-          <p>Verified under Godhra Nagarpalika sanitation fleet.</p>
+          <p>Verified under Mehsana Nagarpalika sanitation fleet.</p>
         </div>
       )}
     </div>

@@ -83,7 +83,7 @@ export const A01_Login: React.FC<A01LoginProps> = ({ onLoginSuccess }) => {
             Safai Sathi
           </h2>
           <p className="text-white/80 text-sm mt-2 max-w-md font-medium leading-relaxed">
-            Sanitation monitoring for Panchmahal district. Sign in with the account your office created.
+            Sanitation monitoring for Mehsana district. Sign in with the account your office created.
           </p>
         </div>
       </div>
@@ -175,24 +175,31 @@ export const A01_Login: React.FC<A01LoginProps> = ({ onLoginSuccess }) => {
             <div className="flex flex-wrap justify-center gap-2">
               <button
                 type="button"
-                onClick={() => handleRoleSelect('ddo', 'ddo.panchmahal@gujarat.gov.in')}
+                onClick={() => handleRoleSelect('ddo', 'ddo.mehsana@gujarat.gov.in')}
                 className="rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] px-3 py-1.5 text-[11px] font-bold text-[#14201A] dark:text-[#EAF2E6] hover:bg-[#1B7A3F] hover:text-white transition-colors"
               >
                 DDO
               </button>
               <button
                 type="button"
-                onClick={() => handleRoleSelect('chief_officer', 'co.godhra@gujarat.gov.in')}
+                onClick={() => handleRoleSelect('chief_officer', 'co.mehsana@gujarat.gov.in')}
                 className="rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] px-3 py-1.5 text-[11px] font-bold text-[#14201A] dark:text-[#EAF2E6] hover:bg-[#1B7A3F] hover:text-white transition-colors"
               >
                 Chief Officer
               </button>
               <button
                 type="button"
-                onClick={() => handleRoleSelect('inspector', 'meena.parmar@gujarat.gov.in')}
+                onClick={() => handleRoleSelect('inspector', 'ramesh.chaudhri@mehsananp.gov.in')}
                 className="rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] px-3 py-1.5 text-[11px] font-bold text-[#14201A] dark:text-[#EAF2E6] hover:bg-[#1B7A3F] hover:text-white transition-colors"
               >
                 Ward Inspector
+              </button>
+              <button
+                type="button"
+                onClick={() => handleRoleSelect('super_admin', 'dev@safaaisathi.in')}
+                className="rounded-full bg-[#111A14] dark:bg-[#2A3B31] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#1B7A3F] transition-colors"
+              >
+                Super-Admin (Dev)
               </button>
             </div>
             <p className="text-[10px] text-[#566259] dark:text-[#9DB0A2] mt-3">

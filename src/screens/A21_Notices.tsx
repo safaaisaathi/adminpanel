@@ -12,18 +12,25 @@ import {
 import { NoticeTargetType } from '../types';
 
 export const A21_Notices: React.FC = () => {
-  const { notices, sendNotice, wards } = useApp();
+  const { notices, sendNotice, wards, cleanlinessDrives, addCleanlinessDrive } = useApp();
 
+  const [activeTab, setActiveTab] = useState<'notices' | 'drives'>('notices');
   const [targetType, setTargetType] = useState<NoticeTargetType>('all');
-  const [selectedWards, setSelectedWards] = useState<string[]>(['ward_5', 'ward_6']);
+  const [selectedWards, setSelectedWards] = useState<string[]>(['W05', 'W06']);
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState(
-    'Ward 7 is added to the East route from Monday. Please start with Ward 5 as usual.'
+    'Ward 7 (Dediyasan GIDC) added to RT-MHS-02 morning ring. Please start at Toranwali Chowk (W05) at 07:30 AM.'
   );
   const [when, setWhen] = useState('Send now');
   const [language, setLanguage] = useState('Gujarati and English');
   const [photoUrl, setPhotoUrl] = useState('');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // New Cleanliness Drive form state
+  const [driveTitle, setDriveTitle] = useState('');
+  const [driveVenue, setDriveVenue] = useState('');
+  const [driveDate, setDriveDate] = useState('Next Sunday • 07:30 AM');
+  const [driveDesc, setDriveDesc] = useState('');
 
   const handleSendNotice = (e: React.FormEvent) => {
     e.preventDefault();
@@ -56,7 +63,123 @@ export const A21_Notices: React.FC = () => {
         </div>
       )}
 
-      {/* Main Grid: Left New Notice Form, Right Sent Notices List (Canvas A21) */}
+      {/* Tab Switcher: Broadcast Notices | Cleanliness Drives */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => setActiveTab('notices')}
+          className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            activeTab === 'notices'
+              ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+              : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+          }`}
+        >
+          Broadcast Notices ({notices.length})
+        </button>
+        <button
+          onClick={() => setActiveTab('drives')}
+          className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            activeTab === 'drives'
+              ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+              : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+          }`}
+        >
+          Cleanliness Drives ({cleanlinessDrives.length})
+        </button>
+      </div>
+
+      {activeTab === 'drives' ? (
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+          <div className="lg:col-span-5 rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]">
+            <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6] mb-4">
+              Schedule Mehsana Cleanliness Drive
+            </h3>
+            <form
+              onSubmit={(e) => {
+                e.preventDefault();
+                if (!driveTitle.trim()) return;
+                addCleanlinessDrive({
+                  badgeEn: 'Civic Drive',
+                  badgeGu: 'સ્વચ્છતા અભિયાન',
+                  titleEn: driveTitle.trim(),
+                  titleGu: driveTitle.trim(),
+                  descEn: driveDesc.trim() || 'Community shramdaan & zero-waste awareness.',
+                  descGu: driveDesc.trim() || 'સામુદાયિક શ્રમદાન અને સ્વચ્છતા જાગૃતિ.',
+                  dateLabel: driveDate,
+                  wardIds: ['W01', 'W02'],
+                  venue: driveVenue.trim() || 'Toranwali Chowk, Mehsana',
+                  pledgeCount: 1,
+                });
+                setDriveTitle('');
+                setDriveVenue('');
+                setDriveDesc('');
+                setToastMessage('Cleanliness drive published to Citizen App');
+                setTimeout(() => setToastMessage(null), 3500);
+              }}
+              className="space-y-3"
+            >
+              <input
+                type="text"
+                placeholder="Drive title (e.g., Modhera Road Zero-Plastic Shramdaan)"
+                value={driveTitle}
+                onChange={(e) => setDriveTitle(e.target.value)}
+                className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs font-medium outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Venue (e.g., Toranwali Chowk)"
+                value={driveVenue}
+                onChange={(e) => setDriveVenue(e.target.value)}
+                className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs font-medium outline-none"
+              />
+              <input
+                type="text"
+                placeholder="Date & Time"
+                value={driveDate}
+                onChange={(e) => setDriveDate(e.target.value)}
+                className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs font-medium outline-none"
+              />
+              <textarea
+                rows={3}
+                placeholder="Drive description..."
+                value={driveDesc}
+                onChange={(e) => setDriveDesc(e.target.value)}
+                className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] p-3 text-xs font-medium outline-none"
+              />
+              <button
+                type="submit"
+                className="rounded-full bg-[#1B7A3F] text-white px-5 py-2.5 text-xs font-bold shadow hover:opacity-95"
+              >
+                Publish Cleanliness Drive
+              </button>
+            </form>
+          </div>
+
+          <div className="lg:col-span-7 space-y-4">
+            {cleanlinessDrives.map((drv) => (
+              <div
+                key={drv.id}
+                className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-full bg-[#EAF4EA] text-[#1B7A3F] px-3 py-1 text-[11px] font-extrabold">
+                    {drv.badgeEn}
+                  </span>
+                  <span className="text-xs font-bold text-[#566259]">{drv.dateLabel}</span>
+                </div>
+                <h4 className="mt-2.5 text-base font-extrabold text-[#14201A] dark:text-[#EAF2E6]">
+                  {drv.titleEn}
+                </h4>
+                <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1">{drv.descEn}</p>
+                <div className="mt-3 flex flex-wrap items-center justify-between text-xs font-bold pt-3 border-t border-[#E5EAE3] dark:border-[#2A3B31]">
+                  <span>Venue: {drv.venue} · Wards: {drv.wardIds.join(', ')}</span>
+                  <span className="text-[#1B7A3F]">{drv.pledgeCount} Citizen Pledges</span>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      ) : (
+      /* Main Grid: Left New Notice Form, Right Sent Notices List (Canvas A21) */
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[580px]">
         {/* Left Column: New Notice Form (Canvas A21) */}
         <div className="lg:col-span-7 rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]">
@@ -216,6 +339,7 @@ export const A21_Notices: React.FC = () => {
           </div>
         </div>
       </div>
+      )}
     </div>
   );
 };

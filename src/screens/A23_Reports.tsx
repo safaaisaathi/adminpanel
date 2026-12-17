@@ -14,7 +14,7 @@ export const A23_Reports: React.FC = () => {
   const { reports } = useApp();
 
   const [dateRange, setDateRange] = useState('1 to 28 Oct 2026');
-  const [selectedArea, setSelectedArea] = useState('Godhra Nagarpalika');
+  const [selectedArea, setSelectedArea] = useState('Mehsana Nagarpalika');
   const [format, setFormat] = useState<'pdf' | 'csv'>('pdf');
   const [emailScheduled, setEmailScheduled] = useState(false);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
@@ -25,7 +25,7 @@ export const A23_Reports: React.FC = () => {
   };
 
   const handleDownload = (report: any) => {
-    const blob = new Blob([`Report: ${report.name}\nRange: ${report.range}\nFormat: ${report.format}\nAuthority: Godhra Nagarpalika`], { type: 'text/plain' });
+    const blob = new Blob([`Report: ${report.name}\nRange: ${report.range}\nFormat: ${report.format}\nAuthority: Mehsana Nagarpalika`], { type: 'text/plain' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;

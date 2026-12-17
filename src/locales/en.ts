@@ -1,8 +1,8 @@
 export const en = {
   // Common & Branding
   appName: 'Safai Sathi',
-  adminPortal: 'Panchmahal District Administration',
-  projectCode: 'PS000051 • DDO Panchmahal Godhra',
+  adminPortal: 'Mehsana Nagarpalika Administration',
+  projectCode: 'MHS-2.0 • Mehsana Municipal Command',
   tagline: 'Citizen-Centric Garbage Collection & Sanitation Monitoring',
   loading: 'Loading system data...',
   refresh: 'Refresh',
@@ -41,6 +41,7 @@ export const en = {
     chief_officer: 'Chief Officer (Nagarpalika)',
     tdo: 'Taluka Development Officer (TDO)',
     ddo: 'District Development Officer (DDO)',
+    super_admin: 'Super-Admin (DevOps Tier)',
     scope: 'Operational Scope',
     allWards: 'Full District (All Wards)',
   },

@@ -67,10 +67,10 @@ export const GlassBar: React.FC<GlassBarProps> = ({
   const getBreadcrumb = () => {
     const isGu = lang === 'gu';
     const jurisdiction = currentUser?.role === 'ddo'
-      ? (isGu ? 'પંચમહાલ જિલ્લો' : 'Panchmahal district')
+      ? (isGu ? 'મહેસાણા જિલ્લો' : 'Mehsana district')
       : currentUser?.role === 'inspector'
       ? (isGu ? 'મીના પરમાર (વોર્ડ ૫, ૬)' : 'Meena Parmar')
-      : (isGu ? 'ગોધરા નગરપાલિકા' : 'Godhra Nagarpalika');
+      : (isGu ? 'મહેસાણા નગરપાલિકા' : 'Mehsana Nagarpalika');
 
     switch (currentScreen) {
       case 'overview':
@@ -79,17 +79,17 @@ export const GlassBar: React.FC<GlassBarProps> = ({
           breadcrumb: jurisdiction
         };
       case 'liveMap':
-        return { title: 'Live map', breadcrumb: 'All running vehicles in Godhra Nagarpalika' };
+        return { title: 'Live map', breadcrumb: 'All running vehicles in Mehsana Nagarpalika' };
       case 'complaints':
-        return { title: 'Complaints', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Complaints', breadcrumb: 'Mehsana Nagarpalika' };
       case 'wards':
-        return { title: 'Wards', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Wards', breadcrumb: 'Mehsana Nagarpalika' };
       case 'wardEditor':
         return { title: 'New ward', breadcrumb: 'Wards' };
       case 'routes':
-        return { title: 'Routes', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Routes', breadcrumb: 'Mehsana Nagarpalika' };
       case 'fleet':
-        return { title: 'Fleet and vans', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Fleet and vans', breadcrumb: 'Mehsana Nagarpalika' };
       case 'drivers':
         return { title: 'Drivers', breadcrumb: 'Ward 5 and 6' };
       case 'enrollDriver':
@@ -103,21 +103,31 @@ export const GlassBar: React.FC<GlassBarProps> = ({
       case 'tripReplay':
         return { title: 'Trip replay', breadcrumb: 'Ramesh Bhai, 28 Oct' };
       case 'notices':
-        return { title: 'Notices', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Notices', breadcrumb: 'Mehsana Nagarpalika' };
       case 'alerts':
-        return { title: 'Alerts', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Alerts', breadcrumb: 'Mehsana Nagarpalika' };
       case 'reports':
-        return { title: 'Reports', breadcrumb: 'Godhra Nagarpalika' };
+        return { title: 'Reports', breadcrumb: 'Mehsana Nagarpalika' };
       case 'analytics':
-        return { title: 'Analytics', breadcrumb: 'Panchmahal district' };
+        return { title: 'Analytics', breadcrumb: 'Mehsana district' };
       case 'auditLog':
         return { title: 'Audit log', breadcrumb: 'Every change is recorded and cannot be edited' };
       case 'settings':
         return { title: 'Settings', breadcrumb: 'District rules' };
       case 'staff':
         return { title: 'Staff', breadcrumb: 'Access' };
+      case 'aiGenerator':
+        return { title: 'AI Ward & Swirl Route Studio', breadcrumb: 'Mehsana Nagarpalika' };
+      case 'dashcamWall':
+        return { title: 'Live Dashcam Surveillance', breadcrumb: '30-Day Auto-Erase Storage' };
+      case 'virtualAudit':
+        return { title: 'Random Virtual Audit', breadcrumb: 'Early-Finish & Citizen Flags' };
+      case 'bulkDispatch':
+        return { title: 'Bulk Dispatch & Escalations', breadcrumb: 'VAN-BULK-01 · Society Fines' };
+      case 'superAdmin':
+        return { title: 'Super-Admin Console', breadcrumb: 'Developer & Telemetry Tier' };
       default:
-        return { title: 'Safai Sathi', breadcrumb: 'Panchmahal district' };
+        return { title: 'Safai Sathi', breadcrumb: 'Mehsana district' };
     }
   };
 
@@ -402,7 +412,7 @@ export const GlassBar: React.FC<GlassBarProps> = ({
               >
                 <div>
                   <div className="text-[#14201A] dark:text-[#EAF2E6]">Rakesh Shah</div>
-                  <div className="text-[10px] text-neutral-500">Chief Officer (Godhra NP)</div>
+                  <div className="text-[10px] text-neutral-500">Chief Officer (Mehsana NP)</div>
                 </div>
                 {currentUser?.role === 'chief_officer' && <Check size={14} className="text-[#1B7A3F]" />}
               </button>

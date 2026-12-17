@@ -12,7 +12,14 @@ import {
   Complaint,
   Rating,
   Notice,
-  Staff
+  Staff,
+  PostPickupVerification,
+  BulkWasteBooking,
+  ServiceRating,
+  ExtraVanRequest,
+  CleanlinessDrive,
+  SocietyViolationEscalation,
+  PerformanceMetrics30Days,
 } from '../types';
 import { dataService } from '../services/dataService';
 import { en } from '../locales/en';
@@ -50,6 +57,13 @@ interface AppContextType {
   ratings: Rating[];
   notices: Notice[];
   reports: any[];
+  postPickupVerifications: PostPickupVerification[];
+  bulkBookings: BulkWasteBooking[];
+  serviceRatings: ServiceRating[];
+  extraVanRequests: ExtraVanRequest[];
+  cleanlinessDrives: CleanlinessDrive[];
+  societyViolations: SocietyViolationEscalation[];
+  performance30d: PerformanceMetrics30Days;
 
   // Filtered by Scope
   scopedWards: Ward[];
@@ -84,6 +98,12 @@ interface AppContextType {
   addVan: (van: any) => void;
   addRoute: (route: any) => void;
   setDriverPin: (vanId: string, pin: string) => boolean;
+  updateBulkBookingStatus: (bookingId: string, status: BulkWasteBooking['status'], vanId?: string) => void;
+  updateExtraVanRequestStatus: (requestId: string, status: ExtraVanRequest['status']) => void;
+  updateViolationStatus: (violationId: string, status: SocietyViolationEscalation['status']) => void;
+  triggerSurpriseAudit: (wardId: string, driverId: string, note: string) => void;
+  applyAiGeneratedWards: (newWards: Ward[], newRoutes: Route[]) => void;
+  addCleanlinessDrive: (drive: Omit<CleanlinessDrive, 'id'>) => void;
   resetAllData: () => void;
 }
 
@@ -135,6 +155,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const [ratings, setRatings] = useState<Rating[]>(dataService.getRatings());
   const [notices, setNotices] = useState<Notice[]>(dataService.getNotices());
   const [reports, setReports] = useState(dataService.getReports());
+  const [postPickupVerifications, setPostPickupVerifications] = useState<PostPickupVerification[]>(dataService.getPostPickupVerifications());
+  const [bulkBookings, setBulkBookings] = useState<BulkWasteBooking[]>(dataService.getBulkBookings());
+  const [serviceRatings, setServiceRatings] = useState<ServiceRating[]>(dataService.getServiceRatings());
+  const [extraVanRequests, setExtraVanRequests] = useState<ExtraVanRequest[]>(dataService.getExtraVanRequests());
+  const [cleanlinessDrives, setCleanlinessDrives] = useState<CleanlinessDrive[]>(dataService.getCleanlinessDrives());
+  const [societyViolations, setSocietyViolations] = useState<SocietyViolationEscalation[]>(dataService.getSocietyViolations());
+  const performance30d = dataService.getPerformance30d();
 
   // Current Staff User: Default to DDO or first staff
   const [currentUser, setCurrentUser] = useState<Staff | null>(() => {
@@ -161,6 +188,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       setRatings(dataService.getRatings());
       setNotices(dataService.getNotices());
       setReports(dataService.getReports());
+      setPostPickupVerifications(dataService.getPostPickupVerifications());
+      setBulkBookings(dataService.getBulkBookings());
+      setServiceRatings(dataService.getServiceRatings());
+      setExtraVanRequests(dataService.getExtraVanRequests());
+      setCleanlinessDrives(dataService.getCleanlinessDrives());
+      setSocietyViolations(dataService.getSocietyViolations());
       setIsSimulating(dataService.isSimulating());
     });
     return () => {
@@ -188,7 +221,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Scope filter: Wireframe Section 2 Global Behaviours
   const isInScope = (wardId: string): boolean => {
     if (!currentUser) return true;
-    if (currentUser.role === 'ddo') return true;
+    if (currentUser.role === 'ddo' || currentUser.role === 'super_admin') return true;
 
     const targetWard = wards.find((w) => w.id === wardId);
     if (!targetWard) return false;
@@ -212,7 +245,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   const scopedComplaints = complaints.filter((c) => scopedWardIds.has(c.wardId));
 
   const scopedDrivers = drivers.filter((d) => {
-    if (!currentUser || currentUser.role === 'ddo' || currentUser.role === 'chief_officer') return true;
+    if (!currentUser || currentUser.role === 'ddo' || currentUser.role === 'chief_officer' || currentUser.role === 'super_admin') return true;
     if (d.wardIds.length === 0) return true; // Unassigned drivers are visible for allotment
     return d.wardIds.some((wid) => scopedWardIds.has(wid));
   });
@@ -249,6 +282,13 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         ratings,
         notices,
         reports,
+        postPickupVerifications,
+        bulkBookings,
+        serviceRatings,
+        extraVanRequests,
+        cleanlinessDrives,
+        societyViolations,
+        performance30d,
         scopedWards,
         scopedDrivers,
         scopedVans,
@@ -277,6 +317,12 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         addVan: (v) => dataService.registerVan(v),
         addRoute: (r) => dataService.saveRoute('route_new', r.wardIds || [], r.scheduledStartTime || '07:30 AM', r.vanPlate),
         setDriverPin: (vanId, pin) => { dataService.resetDriverPin(vanId); return true; },
+        updateBulkBookingStatus: (bId, st, vId) => dataService.updateBulkBookingStatus(bId, st, vId),
+        updateExtraVanRequestStatus: (rId, st) => dataService.updateExtraVanRequestStatus(rId, st),
+        updateViolationStatus: (vId, st) => dataService.updateViolationStatus(vId, st),
+        triggerSurpriseAudit: (wId, dId, note) => dataService.triggerSurpriseAudit(wId, dId, note),
+        applyAiGeneratedWards: (nw, nr) => dataService.applyAiGeneratedWards(nw, nr),
+        addCleanlinessDrive: (drv) => dataService.addCleanlinessDrive(drv),
         resetAllData: () => dataService.resetToDefault(),
       }}
     >

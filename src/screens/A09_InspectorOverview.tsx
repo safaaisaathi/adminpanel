@@ -243,7 +243,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
               className="cursor-pointer flex items-center gap-3 p-3.5 rounded-2xl bg-red-50 dark:bg-red-950/30 text-red-700 dark:text-red-400 text-xs font-bold hover:shadow-sm transition-all"
             >
               <AlertCircle size={16} className="shrink-0" />
-              <span>Van GJ-17-CD-2210 offline for 11 min</span>
+              <span>Van GJ-02-CD-2210 offline for 11 min</span>
             </div>
 
             <div
@@ -277,7 +277,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
             >
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-emerald-500" />
-                <span>PMH-...0412 Garbage dump</span>
+                <span>MHS-...0412 Garbage dump</span>
               </div>
               <span className="text-[10px] text-neutral-500">12 min ago</span>
             </div>
@@ -288,7 +288,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
             >
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-blue-500" />
-                <span>PMH-...0398 Open gutter</span>
+                <span>MHS-...0398 Open gutter</span>
               </div>
               <span className="text-[10px] text-neutral-500">2 h ago</span>
             </div>
@@ -299,7 +299,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
             >
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-amber-500" />
-                <span>PMH-...0301 Missed collection</span>
+                <span>MHS-...0301 Missed collection</span>
               </div>
               <span className="text-[10px] text-neutral-500">Today, 06:45</span>
             </div>

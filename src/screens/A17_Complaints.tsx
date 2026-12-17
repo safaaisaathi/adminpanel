@@ -22,9 +22,20 @@ interface A17ComplaintsProps {
 }
 
 export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint }) => {
-  const { complaints, assignComplaint, resolveComplaint, escalateComplaint, availableStaff, lang } = useApp();
+  const {
+    complaints,
+    assignComplaint,
+    resolveComplaint,
+    escalateComplaint,
+    availableStaff,
+    postPickupVerifications,
+    extraVanRequests,
+    updateExtraVanRequestStatus,
+    lang,
+  } = useApp();
   const isGu = lang === 'gu';
 
+  const [subTab, setSubTab] = useState<'grievances' | 'verifications' | 'extraVans'>('grievances');
   const [activeFilter, setActiveFilter] = useState<'all' | 'open' | 'escalated' | 'resolved'>('all');
   const [selectedWard, setSelectedWard] = useState('all');
   const [selectedDateRange, setSelectedDateRange] = useState<'7d' | '30d' | 'all'>('30d');
@@ -174,6 +185,153 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
           <span>{toastMessage}</span>
         </div>
       )}
+
+      {/* Sub-Tabs: Grievance SLA Queue | Post-Pickup Verifications | Extra Van Requests */}
+      <div className="flex flex-wrap items-center gap-2">
+        <button
+          onClick={() => setSubTab('grievances')}
+          className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            subTab === 'grievances'
+              ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+              : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+          }`}
+        >
+          {isGu ? 'ફરિયાદ SLA કતાર' : 'Grievance SLA Queue'} ({complaints.length})
+        </button>
+        <button
+          onClick={() => setSubTab('verifications')}
+          className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            subTab === 'verifications'
+              ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+              : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+          }`}
+        >
+          {isGu ? 'પિકઅપ ચકાસણી' : 'Post-Pickup Verifications'} ({postPickupVerifications.length})
+        </button>
+        <button
+          onClick={() => setSubTab('extraVans')}
+          className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+            subTab === 'extraVans'
+              ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+              : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+          }`}
+        >
+          {isGu ? 'વધારાની વાન વિનંતીઓ' : 'Extra Van Requests'} ({extraVanRequests.length})
+        </button>
+      </div>
+
+      {subTab === 'verifications' && (
+        <div className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]">
+          <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6] mb-1">
+            Daily Citizen Post-Pickup Compliance (postPickupVerifications)
+          </h3>
+          <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mb-4">
+            1:1 synced with Citizen App daily pickup confirmations across Mehsana wards
+          </p>
+          <div className="overflow-x-auto">
+            <table className="w-full text-left text-xs">
+              <thead>
+                <tr className="border-b border-[#E5EAE3] dark:border-[#2A3B31] text-[#566259]">
+                  <th className="py-2.5 px-3">Date</th>
+                  <th className="py-2.5 px-3">Ward / Van</th>
+                  <th className="py-2.5 px-3">Driver</th>
+                  <th className="py-2.5 px-3">Status</th>
+                  <th className="py-2.5 px-3">Citizen Note / Reason</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#E5EAE3] dark:divide-[#2A3B31]">
+                {postPickupVerifications.map((pv) => (
+                  <tr key={pv.id}>
+                    <td className="py-3 px-3 font-bold">{pv.date}</td>
+                    <td className="py-3 px-3">{pv.wardId} · {pv.vanId}</td>
+                    <td className="py-3 px-3">{pv.driverId}</td>
+                    <td className="py-3 px-3">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-[11px] font-bold ${
+                          pv.collectionStatus === 'collected'
+                            ? 'bg-[#EAF4EA] text-[#1B7A3F]'
+                            : pv.collectionStatus === 'missed_by_van'
+                            ? 'bg-[#FDECEB] text-[#D93025]'
+                            : 'bg-[#F3F6F2] text-[#566259]'
+                        }`}
+                      >
+                        {pv.collectionStatus.replace(/_/g, ' ')}
+                      </span>
+                    </td>
+                    <td className="py-3 px-3 text-[#566259] dark:text-[#9DB0A2]">
+                      {pv.reason || pv.note || '—'}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      )}
+
+      {subTab === 'extraVans' && (
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+          {extraVanRequests.map((req) => (
+            <div
+              key={req.id}
+              className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] space-y-3"
+            >
+              <div className="flex items-start justify-between">
+                <div>
+                  <span className="text-[10px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800">
+                    {req.urgency} urgency · {req.id}
+                  </span>
+                  <h4 className="mt-2 text-sm font-extrabold text-[#14201A] dark:text-[#EAF2E6]">
+                    {req.wardName}
+                  </h4>
+                  <p className="text-xs text-[#566259] dark:text-[#9DB0A2]">{req.locality}</p>
+                </div>
+                <span
+                  className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${
+                    req.status === 'approved_queued'
+                      ? 'bg-[#EAF4EA] text-[#1B7A3F]'
+                      : req.status === 'rejected'
+                      ? 'bg-[#FDECEB] text-[#D93025]'
+                      : 'bg-[#FFF8E6] text-[#B57B0A]'
+                  }`}
+                >
+                  {req.status.replace(/_/g, ' ')}
+                </span>
+              </div>
+              <p className="text-xs text-[#14201A] dark:text-[#EAF2E6]">{req.reason}</p>
+              <div className="flex flex-wrap gap-3 text-[11px] font-semibold text-[#566259]">
+                <span>Households: <b>{req.householdsCount}</b></span>
+                <span>Slot: <b>{req.preferredSlot}</b></span>
+              </div>
+              <div className="pt-2 flex gap-2">
+                <button
+                  onClick={() => {
+                    updateExtraVanRequestStatus(req.id, 'approved_queued');
+                    setToastMessage(`Extra van request ${req.id} approved & queued`);
+                    setTimeout(() => setToastMessage(null), 3000);
+                  }}
+                  className="rounded-full bg-[#1B7A3F] text-white px-4 py-1.5 text-xs font-bold hover:opacity-90"
+                >
+                  Approve & Queue Van
+                </button>
+                <button
+                  onClick={() => {
+                    updateExtraVanRequestStatus(req.id, 'rejected');
+                    setToastMessage(`Extra van request ${req.id} marked rejected`);
+                    setTimeout(() => setToastMessage(null), 3000);
+                  }}
+                  className="rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] text-[#D93025] px-4 py-1.5 text-xs font-bold hover:opacity-90"
+                >
+                  Reject
+                </button>
+              </div>
+            </div>
+          ))}
+        </div>
+      )}
+
+      {subTab === 'grievances' && (
+      <>
 
       {/* Filter Chips & Search Bar Row */}
       <div className="flex flex-wrap items-center justify-between gap-4 bg-white dark:bg-[#16221B] p-4 rounded-2xl border border-[#E5EAE3] dark:border-[#2A3B31]">
@@ -542,6 +700,8 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
             </div>
           </div>
         </div>
+      )}
+      </>
       )}
     </div>
   );

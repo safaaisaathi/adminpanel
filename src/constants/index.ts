@@ -16,11 +16,15 @@ export const AVG_VAN_SPEED_KMPH = 15;
 export const MIN_MOVE_M = 15;
 export const HEARTBEAT_SEC = 30;
 
-// Godhra District Center Coordinates (for map defaults)
-export const GODHRA_CENTER = {
-  lat: 22.7758,
-  lng: 73.6149,
+import mehsanaData from '../data/mehsana_mock_data.json';
+
+// Mehsana Nagarpalika Center Coordinates (23.6000° N, 72.4000° E)
+export const MEHSANA_CENTER = {
+  lat: mehsanaData.metadata.center.lat,
+  lng: mehsanaData.metadata.center.lng,
 };
+
+export const CITY_METADATA = mehsanaData.metadata;
 
 // Design tokens mapping (as per PRD 0.5 & DESIGN.md D-02)
 export const DESIGN_TOKENS = {

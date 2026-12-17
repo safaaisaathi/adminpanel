@@ -11,7 +11,14 @@ import {
   Complaint,
   Rating,
   Notice,
-  Staff
+  Staff,
+  PostPickupVerification,
+  BulkWasteBooking,
+  ServiceRating,
+  ExtraVanRequest,
+  CleanlinessDrive,
+  SocietyViolationEscalation,
+  PerformanceMetrics30Days,
 } from '../types';
 import {
   SEED_WARDS,
@@ -27,10 +34,17 @@ import {
   SEED_TRIPS,
   SEED_RATINGS,
   SEED_NOTICES,
-  SEED_REPORTS
+  SEED_REPORTS,
+  SEED_POST_PICKUP_VERIFICATIONS,
+  SEED_BULK_BOOKINGS,
+  SEED_SERVICE_RATINGS,
+  SEED_EXTRA_VAN_REQUESTS,
+  SEED_CLEANLINESS_DRIVES,
+  SEED_SOCIETY_VIOLATIONS,
+  SEED_PERFORMANCE_30D,
 } from './seedData';
 
-const STORAGE_KEY_PREFIX = 'safai_v6_';
+const STORAGE_KEY_PREFIX = 'safai_mehsana_v2_';
 
 function getStoredOr<T>(key: string, fallback: T): T {
   try {
@@ -64,6 +78,13 @@ class DataService {
   private ratings: Rating[] = getStoredOr('ratings', SEED_RATINGS);
   private notices: Notice[] = getStoredOr('notices', SEED_NOTICES);
   private reports = getStoredOr('reports', SEED_REPORTS);
+  private postPickupVerifications: PostPickupVerification[] = getStoredOr('postPickupVerifications', SEED_POST_PICKUP_VERIFICATIONS);
+  private bulkBookings: BulkWasteBooking[] = getStoredOr('bulkBookings', SEED_BULK_BOOKINGS);
+  private serviceRatings: ServiceRating[] = getStoredOr('serviceRatings', SEED_SERVICE_RATINGS);
+  private extraVanRequests: ExtraVanRequest[] = getStoredOr('extraVanRequests', SEED_EXTRA_VAN_REQUESTS);
+  private cleanlinessDrives: CleanlinessDrive[] = getStoredOr('cleanlinessDrives', SEED_CLEANLINESS_DRIVES);
+  private societyViolations: SocietyViolationEscalation[] = getStoredOr('societyViolations', SEED_SOCIETY_VIOLATIONS);
+  private performance30d: PerformanceMetrics30Days = SEED_PERFORMANCE_30D;
 
   private listeners: Set<() => void> = new Set();
   private simulationInterval: any = null;
@@ -99,9 +120,16 @@ class DataService {
   public getRatings(): Rating[] { return [...this.ratings]; }
   public getNotices(): Notice[] { return [...this.notices]; }
   public getReports() { return [...this.reports]; }
+  public getPostPickupVerifications(): PostPickupVerification[] { return [...this.postPickupVerifications]; }
+  public getBulkBookings(): BulkWasteBooking[] { return [...this.bulkBookings]; }
+  public getServiceRatings(): ServiceRating[] { return [...this.serviceRatings]; }
+  public getExtraVanRequests(): ExtraVanRequest[] { return [...this.extraVanRequests]; }
+  public getCleanlinessDrives(): CleanlinessDrive[] { return [...this.cleanlinessDrives]; }
+  public getSocietyViolations(): SocietyViolationEscalation[] { return [...this.societyViolations]; }
+  public getPerformance30d(): PerformanceMetrics30Days { return this.performance30d; }
 
   // Logging
-  public logAction(action: string, target: string, role: Staff['role'] = 'inspector', user = 'Meena Parmar') {
+  public logAction(action: string, target: string, role: Staff['role'] = 'inspector', user = 'Kiranbhai Prajapati') {
     const initials = user.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase() || 'AD';
     const newLog: AuditLogEntry = {
       id: 'aud_' + Date.now(),
@@ -110,7 +138,7 @@ class DataService {
       role,
       action,
       target,
-      device: 'Chrome, Godhra'
+      device: 'Chrome, Mehsana Nagarpalika'
     };
     this.auditLogs = [newLog, ...this.auditLogs];
     setStored('auditLogs', this.auditLogs);
@@ -201,43 +229,43 @@ class DataService {
       };
     });
     setStored('drivers', this.drivers);
-    this.logAction('Saved driver allotments', 'Godhra Wards', 'inspector');
+    this.logAction('Saved driver allotments', 'Mehsana Wards', 'inspector');
     this.notify();
   }
 
   // Ward Operations
   public createWard(wardData: Partial<Ward>): Ward {
-    const nextCode = `GDH-W-00${this.wards.length + 4}`;
+    const nextCode = `MNP-W0${this.wards.length + 4}`;
     const newWard: Ward = {
       id: 'ward_' + Date.now(),
       name: wardData.name || `Ward ${this.wards.length + 4}`,
       nameGu: wardData.nameGu || `વૉર્ડ ${this.wards.length + 4}`,
       code: wardData.code || nextCode,
       type: wardData.type || 'urban',
-      center: wardData.center || { lat: 22.784, lng: 73.605 },
+      center: wardData.center || { lat: 23.600, lng: 72.400 },
       radiusM: wardData.radiusM || 750,
-      routeId: wardData.routeId || 'route_east',
-      inspectorId: wardData.inspectorId || 'staff_inspector_meena',
-      escalationTo: 'staff_co_rakesh',
+      routeId: wardData.routeId || 'RT-MHS-01',
+      inspectorId: wardData.inspectorId || 'STF-INS-01',
+      escalationTo: 'STF-CO-01',
       areaKm2: wardData.areaKm2 || 1.84,
       pointsCount: wardData.pointsCount || (wardData.polygon?.length || 8),
       polygon: wardData.polygon || [
-        [22.789, 73.601],
-        [22.791, 73.611],
-        [22.785, 73.614],
-        [22.780, 73.610],
-        [22.779, 73.603],
-        [22.784, 73.599],
-        [22.789, 73.601],
+        [23.608, 72.390],
+        [23.610, 72.405],
+        [23.605, 72.408],
+        [23.598, 72.400],
+        [23.595, 72.392],
+        [23.600, 72.388],
+        [23.608, 72.390],
       ],
       createdDate: new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }),
-      createdBy: 'R. Shah',
-      history: [{ date: 'Today', action: 'Created by R. Shah' }]
+      createdBy: 'Smt. Hetalben Patel',
+      history: [{ date: 'Today', action: 'Created by Smt. Hetalben Patel' }]
     };
 
     this.wards = [...this.wards, newWard];
     setStored('wards', this.wards);
-    this.logAction('Created ward', `${newWard.name} (${newWard.pointsCount} points)`, 'chief_officer', 'Rakesh Shah');
+    this.logAction('Created ward', `${newWard.name} (${newWard.pointsCount} points)`, 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
     return newWard;
   }
@@ -260,7 +288,7 @@ class DataService {
     });
     setStored('wards', this.wards);
     if (updatedWard) {
-      this.logAction('Updated ward boundary', (updatedWard as Ward).name, 'chief_officer', 'Rakesh Shah');
+      this.logAction('Updated ward boundary', (updatedWard as Ward).name, 'chief_officer', 'Smt. Hetalben Patel');
     }
     this.notify();
     return updatedWard;
@@ -292,7 +320,7 @@ class DataService {
 
     this.wards = this.wards.filter(w => w.id !== wardId);
     setStored('wards', this.wards);
-    this.logAction('Deleted ward', targetWard.name, 'chief_officer', 'Rakesh Shah');
+    this.logAction('Deleted ward', targetWard.name, 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
     return { success: true };
   }
@@ -301,12 +329,12 @@ class DataService {
   public registerVan(vanData: Partial<Van>): Van {
     const newVan: Van = {
       id: 'van_' + Date.now(),
-      plateNo: vanData.plateNo || `GJ-17-EF-${Math.floor(1000 + Math.random() * 9000)}`,
-      routeId: vanData.routeId || 'route_east',
+      plateNo: vanData.plateNo || `GJ-02-EF-${Math.floor(1000 + Math.random() * 9000)}`,
+      routeId: vanData.routeId || 'RT-MHS-01',
       status: 'idle',
       lastLocation: {
-        lat: 22.7758,
-        lng: 73.6149,
+        lat: 23.6000,
+        lng: 72.4000,
         updatedAt: new Date().toISOString(),
         speedKmph: 0
       },
@@ -319,7 +347,7 @@ class DataService {
     };
     this.vans = [...this.vans, newVan];
     setStored('vans', this.vans);
-    this.logAction('Registered van', newVan.plateNo, 'chief_officer', 'Rakesh Shah');
+    this.logAction('Registered van', newVan.plateNo, 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
     return newVan;
   }
@@ -338,7 +366,7 @@ class DataService {
       return r;
     });
     setStored('routes', this.routes);
-    this.logAction('Updated route sequence', routeId, 'chief_officer', 'Rakesh Shah');
+    this.logAction('Updated route sequence', routeId, 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
   }
 
@@ -438,7 +466,7 @@ class DataService {
     };
     this.notices = [newNotice, ...this.notices];
     setStored('notices', this.notices);
-    this.logAction('Broadcasted notice', notice.title || 'Notice', 'chief_officer', 'Rakesh Shah');
+    this.logAction('Broadcasted notice', notice.title || 'Notice', 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
     return newNotice;
   }
@@ -461,6 +489,78 @@ class DataService {
   public toggleStaffActive(staffId: string) {
     this.staff = this.staff.map(s => s.id === staffId ? { ...s, active: !s.active } : s);
     setStored('staff', this.staff);
+    this.notify();
+  }
+
+
+  // Mehsana Bulk Waste, Extra Van, Drives, Violations & Virtual Audit Actions
+  public updateBulkBookingStatus(bookingId: string, status: BulkWasteBooking['status'], vanId?: string) {
+    this.bulkBookings = this.bulkBookings.map((b) =>
+      b.bookingId === bookingId
+        ? {
+            ...b,
+            status,
+            assignedVanId: vanId || b.assignedVanId,
+          }
+        : b
+    );
+    setStored('bulkBookings', this.bulkBookings);
+    this.logAction(`Bulk booking ${status}`, bookingId, 'chief_officer', 'Smt. Hetalben Patel');
+    this.notify();
+  }
+
+  public updateExtraVanRequestStatus(requestId: string, status: ExtraVanRequest['status']) {
+    this.extraVanRequests = this.extraVanRequests.map((r) =>
+      r.id === requestId ? { ...r, status } : r
+    );
+    setStored('extraVanRequests', this.extraVanRequests);
+    this.logAction(`Extra van request ${status}`, requestId, 'chief_officer', 'Smt. Hetalben Patel');
+    this.notify();
+  }
+
+  public updateViolationStatus(violationId: string, status: SocietyViolationEscalation['status']) {
+    this.societyViolations = this.societyViolations.map((v) =>
+      v.id === violationId ? { ...v, status } : v
+    );
+    setStored('societyViolations', this.societyViolations);
+    this.logAction(`Society violation -> ${status}`, violationId, 'chief_officer', 'Smt. Hetalben Patel');
+    this.notify();
+  }
+
+  public triggerSurpriseAudit(wardId: string, driverId: string, note: string) {
+    const newAlert: AlertItem = {
+      id: 'alt_audit_' + Date.now(),
+      severity: 'warning',
+      title: `Surprise Virtual Audit Triggered — ${wardId}`,
+      detail: `Inspector dispatched for spot check on ${driverId}. ${note}`,
+      timeAgo: 'Just now',
+      timestamp: new Date().toISOString(),
+      wardId,
+      acknowledged: false,
+    };
+    this.alerts = [newAlert, ...this.alerts];
+    setStored('alerts', this.alerts);
+    this.logAction('Triggered surprise virtual audit', `${wardId} / ${driverId}`, 'ddo', 'Shri M. S. Chauhan, IAS');
+    this.notify();
+  }
+
+  public applyAiGeneratedWards(newWards: Ward[], newRoutes: Route[]) {
+    this.wards = [...this.wards, ...newWards];
+    this.routes = [...this.routes, ...newRoutes];
+    setStored('wards', this.wards);
+    setStored('routes', this.routes);
+    this.logAction('AI-generated wards & swirl routes', `+${newWards.length} wards, +${newRoutes.length} routes`, 'chief_officer', 'Smt. Hetalben Patel');
+    this.notify();
+  }
+
+  public addCleanlinessDrive(drive: Omit<CleanlinessDrive, 'id'>) {
+    const newDrive: CleanlinessDrive = {
+      ...drive,
+      id: 'DRV-EVENT-' + Date.now(),
+    };
+    this.cleanlinessDrives = [newDrive, ...this.cleanlinessDrives];
+    setStored('cleanlinessDrives', this.cleanlinessDrives);
+    this.logAction('Created cleanliness drive', newDrive.titleEn, 'chief_officer', 'Smt. Hetalben Patel');
     this.notify();
   }
 

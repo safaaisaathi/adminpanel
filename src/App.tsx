@@ -27,6 +27,11 @@ import { A22_Alerts } from './screens/A22_Alerts';
 import { A23_Reports } from './screens/A23_Reports';
 import { A24_Analytics } from './screens/A24_Analytics';
 import { A25_AuditLog } from './screens/A25_AuditLog';
+import { A26_AiWardGenerator } from './screens/A26_AiWardGenerator';
+import { A27_DashcamWall } from './screens/A27_DashcamWall';
+import { A28_VirtualAudit } from './screens/A28_VirtualAudit';
+import { A29_BulkDispatch } from './screens/A29_BulkDispatch';
+import { A30_SuperAdmin } from './screens/A30_SuperAdmin';
 import { Driver } from './types';
 
 const MainLayout: React.FC = () => {
@@ -159,6 +164,21 @@ const MainLayout: React.FC = () => {
 
           {/* Staff Access & Drawer */}
           {currentScreen === 'staff' && <A03_Staff />}
+
+          {/* AI Ward & Swirl Route Generator */}
+          {currentScreen === 'aiGenerator' && <A26_AiWardGenerator />}
+
+          {/* Live Dashcam Surveillance Wall */}
+          {currentScreen === 'dashcamWall' && <A27_DashcamWall />}
+
+          {/* Random Virtual Audit & Early-Completion Flags */}
+          {currentScreen === 'virtualAudit' && <A28_VirtualAudit />}
+
+          {/* Paid Bulk Pickup Dispatch & Dual-Sided Escalations */}
+          {currentScreen === 'bulkDispatch' && <A29_BulkDispatch />}
+
+          {/* Super-Admin / Developer Control Tier */}
+          {currentScreen === 'superAdmin' && <A30_SuperAdmin />}
         </main>
       </div>
 

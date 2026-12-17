@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { useApp } from '../context/AppContext';
 import { MapContainer, TileLayer, Marker, Popup, Circle, useMap } from 'react-leaflet';
 import L from 'leaflet';
-import { GODHRA_CENTER, STALE_LOCATION_SEC } from '../constants';
+import { MEHSANA_CENTER, STALE_LOCATION_SEC } from '../constants';
 import { Van, Complaint } from '../types';
 import { StatusChip } from '../components/StatusChip';
 import {
@@ -174,7 +174,7 @@ export const A3_LiveMap: React.FC = () => {
 
         <button
           type="button"
-          onClick={() => mapInstance?.setView([GODHRA_CENTER.lat, GODHRA_CENTER.lng], 14, { animate: true })}
+          onClick={() => mapInstance?.setView([MEHSANA_CENTER.lat, MEHSANA_CENTER.lng], 14, { animate: true })}
           title="Recenter Map / गोधरा रीसेंटर"
           aria-label="Recenter Map"
           className="flex h-9 w-9 sm:h-10 sm:w-10 items-center justify-center rounded-xl bg-neutral-100 hover:bg-[#E4F1DF] dark:bg-neutral-800 dark:hover:bg-[#1F3A2A] text-[#14201A] dark:text-[#EAF2E6] hover:text-[#1B7A3F] dark:hover:text-[#6DB36F] transition-all active:scale-95 shadow-sm"
@@ -185,7 +185,7 @@ export const A3_LiveMap: React.FC = () => {
 
       {/* Leaflet Map */}
       <MapContainer
-        center={[GODHRA_CENTER.lat, GODHRA_CENTER.lng]}
+        center={[MEHSANA_CENTER.lat, MEHSANA_CENTER.lng]}
         zoom={14}
         zoomControl={false}
         scrollWheelZoom={true}

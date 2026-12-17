@@ -61,7 +61,7 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
     if (!mapContainerRef.current) return;
     if (mapInstanceRef.current) return;
 
-    const initialCenter = currentPoint ? [currentPoint.lat, currentPoint.lng] : [22.7758, 73.6149];
+    const initialCenter = currentPoint ? [currentPoint.lat, currentPoint.lng] : [23.6000, 72.4000];
     const map = L.map(mapContainerRef.current, {
       center: initialCenter as L.LatLngExpression,
       zoom: 14,
@@ -158,7 +158,7 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
       iconSize: [0, 0]
     });
 
-    const initPos = trail[0] ? [trail[0].lat, trail[0].lng] : [22.7758, 73.6149];
+    const initPos = trail[0] ? [trail[0].lat, trail[0].lng] : [23.6000, 72.4000];
     const marker = L.marker(initPos as L.LatLngExpression, { icon: vehicleIcon }).addTo(map);
     vehicleMarkerRef.current = marker;
 
@@ -215,7 +215,7 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
           <div className="flex items-center justify-between pb-3 border-b border-[#E5EAE3] dark:border-[#2A3B31]">
             <div className="text-xs font-bold text-[#14201A] dark:text-[#EAF2E6] flex items-center gap-2">
               <MapPin size={15} className="text-[#1B7A3F]" />
-              <span>Real GPS Route Trace: 07:30 to 12:42 · Godhra Nagarpalika</span>
+              <span>Real GPS Route Trace: 07:30 to 12:42 · Mehsana Nagarpalika</span>
             </div>
             <span className="text-xs font-bold text-[#1B7A3F]">
               Current Time: {currentPoint?.t || '07:30'}
@@ -243,9 +243,9 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
                 <ZoomOut size={18} />
               </button>
               <button
-                onClick={() => mapInstanceRef.current?.setView([22.7758, 73.6149], 14)}
+                onClick={() => mapInstanceRef.current?.setView([23.6000, 72.4000], 14)}
                 className="h-9 w-9 rounded-xl bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md shadow-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-[#1B7A3F] hover:bg-neutral-100"
-                title="Recenter to Godhra"
+                title="Recenter to Mehsana"
               >
                 <Navigation size={17} />
               </button>
@@ -333,7 +333,7 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
                     Ramesh Bhai
                   </h3>
                   <div className="text-[11px] text-[#566259] dark:text-[#9DB0A2]">
-                    GJ-17-AB-1234 · Tata Ace
+                    GJ-02-AB-1234 · Tata Ace
                   </div>
                 </div>
               </div>

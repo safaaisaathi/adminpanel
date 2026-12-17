@@ -234,7 +234,7 @@ export const A6_VansRoutes: React.FC = () => {
                   type="text"
                   value={newPlateNo}
                   onChange={(e) => setNewPlateNo(e.target.value)}
-                  placeholder="GJ-17-GD-8901"
+                  placeholder="GJ-02-GD-8901"
                   required
                   className="w-full rounded-full border border-[#74897A] dark:border-[#5F7A68] bg-white dark:bg-[#1E2D24] px-4 py-2 text-xs"
                 />

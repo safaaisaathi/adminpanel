@@ -42,27 +42,27 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
   const [saving, setSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
 
-  // Polygon Points (Real GPS coordinates centered at Godhra)
-  const defaultGodhraPoints: [number, number][] = [
-    [22.784, 73.605],
-    [22.789, 73.612],
-    [22.786, 73.621],
-    [22.780, 73.623],
-    [22.776, 73.615],
-    [22.778, 73.606]
+  // Polygon Points (Real GPS coordinates centered at Mehsana)
+  const defaultMehsanaPoints: [number, number][] = [
+    [23.6054, 72.388],
+    [23.6059, 72.402],
+    [23.6016, 72.4051],
+    [23.5970, 72.4053],
+    [23.5976, 72.390],
+    [23.6018, 72.386]
   ];
 
   const [points, setPoints] = useState<[number, number][]>(
-    editWard?.polygon || defaultGodhraPoints
+    editWard?.polygon || defaultMehsanaPoints
   );
 
   // Step 2 Form Details
-  const [wardName, setWardName] = useState(editWard?.name || `Ward ${wards.length + 4}`);
-  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `વૉર્ડ ${wards.length + 4}`);
-  const [wardCode, setWardCode] = useState(editWard?.code || `GDH-W-00${wards.length + 4}`);
+  const [wardName, setWardName] = useState(editWard?.name || `Ward ${wards.length + 1}`);
+  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `વૉર્ડ ${wards.length + 1}`);
+  const [wardCode, setWardCode] = useState(editWard?.code || `MNP-W0${wards.length + 1}`);
   const [wardType, setWardType] = useState<'urban' | 'rural'>(editWard?.type || 'urban');
-  const [inspectorId, setInspectorId] = useState(editWard?.inspectorId || 'staff_inspector_meena');
-  const [routeId, setRouteId] = useState(editWard?.routeId || 'route_east');
+  const [inspectorId, setInspectorId] = useState(editWard?.inspectorId || 'STF-INS-01');
+  const [routeId, setRouteId] = useState(editWard?.routeId || 'RT-MHS-01');
 
   // Leaflet map refs
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -98,7 +98,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
     if (!mapContainerRef.current) return;
     if (mapInstanceRef.current) return;
 
-    const initialCenter = points.length > 0 ? points[0] : [22.7758, 73.6149];
+    const initialCenter = points.length > 0 ? points[0] : [23.6000, 72.4000];
     const map = L.map(mapContainerRef.current, {
       center: initialCenter as L.LatLngExpression,
       zoom: 14,
@@ -267,18 +267,18 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
     setPoints([]);
   };
 
-  const handleResetDefaultGodhra = () => {
-    setPoints(defaultGodhraPoints);
+  const handleResetDefaultMehsana = () => {
+    setPoints(defaultMehsanaPoints);
     if (mapInstanceRef.current) {
-      mapInstanceRef.current.flyTo([22.784, 73.615], 14);
+      mapInstanceRef.current.flyTo([23.6054, 72.400], 14);
     }
   };
 
   const handleSaveWard = () => {
     setSaving(true);
     setTimeout(() => {
-      const centerLat = points.length > 0 ? points.reduce((acc, p) => acc + p[0], 0) / points.length : 22.7758;
-      const centerLng = points.length > 0 ? points.reduce((acc, p) => acc + p[1], 0) / points.length : 73.6149;
+      const centerLat = points.length > 0 ? points.reduce((acc, p) => acc + p[0], 0) / points.length : 23.6000;
+      const centerLng = points.length > 0 ? points.reduce((acc, p) => acc + p[1], 0) / points.length : 72.4000;
       const areaVal = parseFloat(liveArea) || 1.5;
 
       if (editWard) {
@@ -323,7 +323,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
 
           <div>
             <span className="rounded-full bg-[#111A14] text-white px-4 py-1.5 text-xs font-bold shadow">
-              ✓ {wardName} saved to Godhra Nagarpalika
+              ✓ {wardName} saved to Mehsana Nagarpalika
             </span>
             <h2 className="text-xl font-bold text-[#14201A] dark:text-[#EAF2E6] mt-4">
               Ward successfully {editWard ? 'updated' : 'created'}
@@ -436,12 +436,12 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                 </button>
                 <button
                   type="button"
-                  onClick={handleResetDefaultGodhra}
+                  onClick={handleResetDefaultMehsana}
                   className="px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-800 dark:text-emerald-300 text-xs font-bold hover:bg-emerald-100 flex items-center gap-1"
-                  title="Load Godhra preset shape"
+                  title="Load Mehsana preset shape"
                 >
                   <RefreshCw size={13} />
-                  <span>Godhra Preset</span>
+                  <span>Mehsana Preset</span>
                 </button>
               </div>
             </div>
@@ -467,9 +467,9 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                   <ZoomOut size={18} />
                 </button>
                 <button
-                  onClick={() => mapInstanceRef.current?.setView([22.7758, 73.6149], 14)}
+                  onClick={() => mapInstanceRef.current?.setView([23.6000, 72.4000], 14)}
                   className="h-9 w-9 rounded-xl bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md shadow-md border border-neutral-200 dark:border-neutral-700 flex items-center justify-center text-[#1B7A3F] hover:bg-neutral-100"
-                  title="Recenter to Godhra"
+                  title="Recenter to Mehsana"
                 >
                   <Navigation size={17} />
                 </button>
@@ -566,7 +566,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                     </div>
                     <div className="flex items-center gap-2 text-emerald-700 dark:text-emerald-400">
                       <CheckCircle2 size={16} />
-                      <span>Godhra Nagarpalika OpenStreetMap</span>
+                      <span>Mehsana Nagarpalika OpenStreetMap</span>
                     </div>
                   </div>
                 </div>
@@ -700,12 +700,12 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                       <Check size={12} /> Draggable Handles Active
                     </span>
                     <span className="rounded-full bg-emerald-50 dark:bg-emerald-950/40 px-2.5 py-1 flex items-center gap-1">
-                      <Check size={12} /> Godhra Jurisdiction
+                      <Check size={12} /> Mehsana Jurisdiction
                     </span>
                   </div>
 
                   <div className="p-3 rounded-2xl bg-[#F3FAF4] text-[#1B7A3F] text-[11px] font-medium leading-relaxed">
-                    Saving will persist this real boundary to Godhra Nagarpalika records and activate it on live dispatch routes.
+                    Saving will persist this real boundary to Mehsana Nagarpalika records and activate it on live dispatch routes.
                   </div>
                 </div>
               )}

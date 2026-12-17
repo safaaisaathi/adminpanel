@@ -75,7 +75,7 @@ export const A08_Fleet: React.FC = () => {
             52
           </div>
           <div className="mt-2 text-xs font-bold text-[#566259] dark:text-[#9DB0A2]">
-            12 in Godhra
+            12 in Mehsana
           </div>
         </div>
 
@@ -298,7 +298,7 @@ export const A08_Fleet: React.FC = () => {
                     required
                     value={plateNo}
                     onChange={(e) => setPlateNo(e.target.value)}
-                    placeholder="GJ-17-AB-XXXX"
+                    placeholder="GJ-02-AB-XXXX"
                     className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs font-mono font-bold text-[#14201A] dark:text-[#EAF2E6] outline-none focus:border-[#1B7A3F]"
                   />
                 </div>

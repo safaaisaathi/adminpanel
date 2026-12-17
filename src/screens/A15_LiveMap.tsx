@@ -78,9 +78,9 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
     if (!mapContainerRef.current) return;
     if (mapInstanceRef.current) return; // Prevent double initialization
 
-    // Godhra center coordinates: 22.7758° N, 73.6149° E
+    // Mehsana center coordinates: 23.6000° N, 72.4000° E
     const map = L.map(mapContainerRef.current, {
-      center: [22.7758, 73.6149],
+      center: [23.6000, 72.4000],
       zoom: 14,
       zoomControl: false // We will add custom styled zoom control
     });
@@ -178,9 +178,9 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
       const isOffline = v.status === 'offline';
       const color = isOffline ? '#D93025' : isMoving ? '#1B7A3F' : '#E8A317';
 
-      // Fallback coordinates in Godhra if lastLocation missing
-      const lat = v.lastLocation?.lat || 22.7758;
-      const lng = v.lastLocation?.lng || 73.6149;
+      // Fallback coordinates in Mehsana if lastLocation missing
+      const lat = v.lastLocation?.lat || 23.6000;
+      const lng = v.lastLocation?.lng || 72.4000;
 
       const customIcon = L.divIcon({
         className: 'custom-fleet-van-marker',
@@ -238,8 +238,8 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
     });
   }, [filteredVans, selectedVan]);
 
-  const handleFitGodhra = () => {
-    mapInstanceRef.current?.setView([22.7758, 73.6149], 14, { animate: true });
+  const handleFitMehsana = () => {
+    mapInstanceRef.current?.setView([23.6000, 72.4000], 14, { animate: true });
   };
 
   return (
@@ -311,15 +311,15 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
         </div>
       </div>
 
-      {/* TOP RIGHT: Real Map View Options (Fit Godhra & Satellite Toggle) */}
+      {/* TOP RIGHT: Real Map View Options (Fit Mehsana & Satellite Toggle) */}
       <div className="absolute top-4 right-16 z-10 flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md p-1 shadow-lg border border-[#E5EAE3] dark:border-[#2A3B31]">
         <button
-          onClick={handleFitGodhra}
-          title="Center Godhra Map"
+          onClick={handleFitMehsana}
+          title="Center Mehsana Map"
           className="flex items-center gap-1 px-3 py-1.5 rounded-full text-xs font-bold text-[#14201A] dark:text-[#EAF2E6] hover:bg-neutral-100 dark:hover:bg-neutral-800 transition-colors"
         >
           <Compass size={14} className="text-[#1B7A3F]" />
-          <span>Godhra</span>
+          <span>Mehsana</span>
         </button>
 
         <div className="h-4 w-px bg-neutral-200 dark:bg-neutral-700" />
@@ -604,7 +604,7 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
                   {selectedDriver?.name || 'Ramesh Bhai'}
                 </div>
                 <div className="text-xs text-[#566259] dark:text-[#9DB0A2]">
-                  ID: <span className="font-mono font-bold text-[#1B7A3F] dark:text-[#6DB36F]">{selectedDriver?.driverId || 'GJ-0042'}</span> · {selectedVan?.plateNo || 'GJ-17-AB-1234'}
+                  ID: <span className="font-mono font-bold text-[#1B7A3F] dark:text-[#6DB36F]">{selectedDriver?.driverId || 'GJ-0042'}</span> · {selectedVan?.plateNo || 'GJ-02-AB-1234'}
                 </div>
                 <div className="text-[11px] text-emerald-600 dark:text-emerald-400 font-semibold mt-0.5">
                   ● On Duty · Van Speed: {selectedVan?.lastLocation?.speedKmph || 18} km/h
@@ -699,7 +699,7 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
       {/* MAP HINT PILL BOTTOM LEFT */}
       <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-[#566259] dark:text-[#9DB0A2] bg-white/90 dark:bg-black/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow pointer-events-none">
         <MapPin size={12} className="text-[#1B7A3F]" />
-        <span>Real OpenStreetMap · Godhra Nagarpalika · Click van or ward polygon</span>
+        <span>Real OpenStreetMap · Mehsana Nagarpalika · Click van or ward polygon</span>
       </div>
     </div>
   );

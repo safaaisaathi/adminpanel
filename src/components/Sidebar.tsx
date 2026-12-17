@@ -19,7 +19,12 @@ import {
   Users2,
   Leaf,
   X,
-  ChevronRight
+  ChevronRight,
+  Sparkles,
+  Video,
+  Eye,
+  Package,
+  Terminal
 } from 'lucide-react';
 import { StaffRole } from '../types';
 
@@ -44,7 +49,12 @@ export type ScreenId =
   | 'enrollDriver'
   | 'driverProfile'
   | 'wardEditor'
-  | 'tripReplay';
+  | 'tripReplay'
+  | 'aiGenerator'
+  | 'dashcamWall'
+  | 'virtualAudit'
+  | 'bulkDispatch'
+  | 'superAdmin';
 
 interface SidebarProps {
   currentScreen: ScreenId;
@@ -85,6 +95,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
     driverProfile: 'ડ્રાઇવર પ્રોફાઇલ',
     wardEditor: 'વોર્ડ સંપાદક',
     tripReplay: 'ટ્રીપ રીપ્લે',
+    aiGenerator: 'AI વોર્ડ અને રૂટ',
+    dashcamWall: 'લાઇવ ડેશકેમ વોલ',
+    virtualAudit: 'વર્ચ્યુઅલ ઓડિટ',
+    bulkDispatch: 'બલ્ક પિકઅપ અને દંડ',
+    superAdmin: 'સુપર-એડમિન કન્સોલ',
   };
 
   const getNavLabel = (id: ScreenId, defaultLabel: string): string => {
@@ -100,11 +115,30 @@ export const Sidebar: React.FC<SidebarProps> = ({
       return [
         { id: 'overview' as ScreenId, label: 'Overview', icon: LayoutDashboard },
         { id: 'liveMap' as ScreenId, label: 'Live map', icon: MapPin },
+        { id: 'dashcamWall' as ScreenId, label: 'Dashcam wall', icon: Video },
+        { id: 'virtualAudit' as ScreenId, label: 'Virtual audit', icon: Eye },
+        { id: 'bulkDispatch' as ScreenId, label: 'Bulk & escalations', icon: Package },
         { id: 'complaints' as ScreenId, label: 'Complaints', icon: ClipboardList },
         { id: 'wards' as ScreenId, label: 'Wards', icon: Building2 },
+        { id: 'aiGenerator' as ScreenId, label: 'AI Ward & Route', icon: Sparkles },
         { id: 'staff' as ScreenId, label: 'Staff', icon: Users2 },
         { id: 'reports' as ScreenId, label: 'Reports', icon: FileBarChart },
         { id: 'alerts' as ScreenId, label: 'Alerts', icon: Bell, badge: unacknowledgedAlertsCount || 3 },
+        { id: 'analytics' as ScreenId, label: 'Analytics', icon: LineChart },
+        { id: 'auditLog' as ScreenId, label: 'Audit log', icon: ShieldCheck },
+        { id: 'settings' as ScreenId, label: 'Settings', icon: Settings },
+      ];
+    }
+
+    if (userRole === 'super_admin') {
+      return [
+        { id: 'superAdmin' as ScreenId, label: 'Dev Console', icon: Terminal },
+        { id: 'overview' as ScreenId, label: 'Overview', icon: LayoutDashboard },
+        { id: 'liveMap' as ScreenId, label: 'Live map', icon: MapPin },
+        { id: 'aiGenerator' as ScreenId, label: 'AI Ward & Route', icon: Sparkles },
+        { id: 'dashcamWall' as ScreenId, label: 'Dashcam wall', icon: Video },
+        { id: 'virtualAudit' as ScreenId, label: 'Virtual audit', icon: Eye },
+        { id: 'bulkDispatch' as ScreenId, label: 'Bulk & escalations', icon: Package },
         { id: 'analytics' as ScreenId, label: 'Analytics', icon: LineChart },
         { id: 'auditLog' as ScreenId, label: 'Audit log', icon: ShieldCheck },
         { id: 'settings' as ScreenId, label: 'Settings', icon: Settings },
@@ -115,6 +149,10 @@ export const Sidebar: React.FC<SidebarProps> = ({
       return [
         { id: 'overview' as ScreenId, label: 'Overview', icon: LayoutDashboard },
         { id: 'liveMap' as ScreenId, label: 'Live map', icon: MapPin },
+        { id: 'aiGenerator' as ScreenId, label: 'AI Ward & Route', icon: Sparkles },
+        { id: 'dashcamWall' as ScreenId, label: 'Dashcam wall', icon: Video },
+        { id: 'virtualAudit' as ScreenId, label: 'Virtual audit', icon: Eye },
+        { id: 'bulkDispatch' as ScreenId, label: 'Bulk & escalations', icon: Package },
         { id: 'wards' as ScreenId, label: 'Wards', icon: Building2 },
         { id: 'routes' as ScreenId, label: 'Routes', icon: RouteIcon },
         { id: 'fleet' as ScreenId, label: 'Fleet', icon: Truck },
@@ -156,6 +194,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
   const cycleRole = () => {
     if (userRole === 'ddo') switchRole('chief_officer');
     else if (userRole === 'chief_officer') switchRole('inspector');
+    else if (userRole === 'inspector') switchRole('super_admin');
     else switchRole('ddo');
   };
 
@@ -163,7 +202,8 @@ export const Sidebar: React.FC<SidebarProps> = ({
     ddo: lang === 'gu' ? 'જિલ્લા વિકાસ અધિકારી' : 'District Development Officer',
     chief_officer: lang === 'gu' ? 'ચીફ ઓફિસર (નગરપાલિકા)' : 'Chief Officer',
     tdo: lang === 'gu' ? 'તાલુકા વિકાસ અધિકારી' : 'Taluka Development Officer',
-    inspector: lang === 'gu' ? 'વોર્ડ ઇન્સ્પેક્ટર' : 'Ward Inspector'
+    inspector: lang === 'gu' ? 'વોર્ડ ઇન્સ્પેક્ટર' : 'Ward Inspector',
+    super_admin: lang === 'gu' ? 'સુપર-એડમિન (ડેવ ટિયર)' : 'Super-Admin (Dev Tier)'
   }[userRole];
 
   return (

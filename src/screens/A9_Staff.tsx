@@ -109,7 +109,7 @@ export const A9_Staff: React.FC = () => {
                 <div className="flex flex-wrap gap-1">
                   {staff.role === 'ddo' ? (
                     <span className="rounded-full bg-[#E4F1DF] dark:bg-[#1F3A2A] px-2.5 py-0.5 text-[10px] font-bold text-[#1B7A3F] dark:text-[#6DB36F]">
-                      Entire Panchmahal District (Urban & Rural)
+                      Entire Mehsana Nagarpalika (Urban & Rural)
                     </span>
                   ) : (
                     staff.wardIds.map((wid) => {

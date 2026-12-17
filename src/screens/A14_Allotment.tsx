@@ -17,11 +17,11 @@ export const A14_Allotment: React.FC = () => {
 
   // Initial state for ward allotments: map wardId to { driverIds, vanPlate }
   const [allotmentState, setAllotmentState] = useState<Record<string, { driverIds: string[]; vanPlate: string }>>({
-    ward_4: { driverIds: ['drv_ramesh'], vanPlate: 'GJ-17-AB-1234' },
-    ward_5: { driverIds: ['drv_suresh'], vanPlate: 'GJ-17-AB-1301' },
-    ward_6: { driverIds: ['drv_dilip'], vanPlate: 'GJ-17-CD-2210' },
-    ward_7: { driverIds: ['drv_anil'], vanPlate: 'GJ-17-EF-3001' },
-    ward_8: { driverIds: [], vanPlate: 'GJ-17-CD-2255' },
+    ward_4: { driverIds: ['drv_ramesh'], vanPlate: 'GJ-02-AB-1234' },
+    ward_5: { driverIds: ['drv_suresh'], vanPlate: 'GJ-02-AB-1301' },
+    ward_6: { driverIds: ['drv_dilip'], vanPlate: 'GJ-02-CD-2210' },
+    ward_7: { driverIds: ['drv_anil'], vanPlate: 'GJ-02-EF-3001' },
+    ward_8: { driverIds: [], vanPlate: 'GJ-02-CD-2255' },
     ward_9: { driverIds: [], vanPlate: 'Choose a van' },
   });
 

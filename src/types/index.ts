@@ -22,7 +22,7 @@ export type ComplaintStatus =
   | 'reopened';
 export type EscalationLevel = 0 | 1 | 2; // 0 (inspector), 1 (chief officer / TDO), 2 (DDO)
 export type NoticeTargetType = 'van' | 'ward' | 'all' | 'citizens';
-export type StaffRole = 'inspector' | 'chief_officer' | 'tdo' | 'ddo';
+export type StaffRole = 'inspector' | 'chief_officer' | 'tdo' | 'ddo' | 'super_admin';
 
 export interface GeoLocation {
   lat: number;
@@ -42,6 +42,15 @@ export interface Ward {
   escalationTo: string; // staffId
   areaKm2: number;
   pointsCount: number;
+  households?: number;
+  population?: number;
+  pinCode?: string;
+  talukaId?: string;
+  inspectorName?: string;
+  inspectorPhone?: string;
+  escalationName?: string;
+  escalationPhone?: string;
+  housingType?: 'flats' | 'colonies' | 'mixed' | 'industrial';
   polygon?: [number, number][]; // vertices [lat, lng]
   createdDate?: string;
   createdBy?: string;
@@ -66,6 +75,9 @@ export interface Van {
   capacity?: string; // '750 kg'
   driverId?: string;
   driverName?: string;
+  driverPhone?: string;
+  capacityKg?: number;
+  currentLoadKg?: number;
   insuranceExpiry?: string;
   pucExpiry?: string;
 }
@@ -98,6 +110,10 @@ export interface Driver {
   joinedDate: string;
   oneTimePin?: string;
   licencePhotoUrl?: string;
+  rating?: number;
+  tripsCompleted30d?: number;
+  assignedVanId?: string;
+  assignedRouteId?: string;
   recentShifts?: {
     date: string;
     vanPlate: string;
@@ -180,6 +196,9 @@ export interface Route {
   vanPlate?: string;
   totalDistanceKm?: number;
   estimatedDuration?: string;
+  vanId?: string;
+  driverId?: string;
+  waypoints?: { lat: number; lng: number; label: string }[];
 }
 
 export interface WardDoneItem {
@@ -218,7 +237,7 @@ export interface Trip {
 
 export interface Complaint {
   id: string;
-  ticketId: string; // PMH-YYYYMMDD-NNNN
+  ticketId: string; // MHS-YYYYMMDD-NNNN
   deviceId: string;
   category: ComplaintCategory;
   photoUrl: string;
@@ -233,6 +252,15 @@ export interface Complaint {
   resolvedAt?: string;
   mergedInto?: string;
   note?: string;
+  reportedBy?: 'citizen' | 'driver';
+  driverId?: string;
+  address?: string;
+  assignedName?: string;
+  assignedPhone?: string;
+  citizenVerifiedStatus?: string;
+  citizenRejectReason?: string;
+  workerName?: string;
+  adminResolvedNote?: string;
   citizenDeviceId?: string;
   timeline?: {
     receivedAt: string;
@@ -278,4 +306,149 @@ export interface Staff {
   jurisdiction?: string;
   lastActive?: string;
   active?: boolean;
+}
+
+// Mehsana Extended Types (mehsana_mock_data.json v2.0.0-mehsana)
+export interface PostPickupVerification {
+  id: string;
+  wardId: string;
+  vanId: string;
+  driverId: string;
+  date: string;
+  deviceId: string;
+  hadGarbage: boolean;
+  collectionStatus: 'collected' | 'no_garbage_today' | 'missed_by_van';
+  reason: string;
+  note: string;
+  timestamp: string;
+  syncStatus: string;
+}
+
+export interface BulkWasteBooking {
+  bookingId: string;
+  residentId: string;
+  deviceId: string;
+  residentName: string;
+  phone: string;
+  wardId: string;
+  wardName: string;
+  address: string;
+  location: GeoLocation;
+  occasion: string;
+  occasionLabelEn: string;
+  occasionLabelGu: string;
+  vehicleTier: string;
+  vehicleTierLabel: string;
+  pickupDate: string;
+  timeSlot: string;
+  amountInr: number;
+  paymentMethod: string;
+  paymentStatus: 'paid' | 'pending' | 'refunded';
+  paymentTxnId: string;
+  assignedVanId: string;
+  assignedVanPlate: string;
+  assignedDriverId: string;
+  status: 'scheduled' | 'dispatched' | 'in_progress' | 'completed';
+  createdAt: string;
+}
+
+export interface ServiceRating {
+  id: string;
+  wardId: string;
+  vanId: string;
+  driverId: string;
+  deviceId: string;
+  stars: number;
+  aspects: string[];
+  comment: string;
+  createdAt: string;
+}
+
+export interface ExtraVanRequest {
+  id: string;
+  wardId: string;
+  wardName: string;
+  locality: string;
+  requestedByDeviceId: string;
+  householdsCount: number;
+  preferredSlot: string;
+  reason: string;
+  urgency: 'high' | 'medium' | 'low';
+  status: 'under_review' | 'approved_queued' | 'dispatched' | 'rejected';
+  createdAt: string;
+}
+
+export interface CleanlinessDrive {
+  id: string;
+  badgeEn: string;
+  badgeGu: string;
+  titleEn: string;
+  titleGu: string;
+  descEn: string;
+  descGu: string;
+  dateLabel: string;
+  wardIds: string[];
+  venue: string;
+  pledgeCount: number;
+}
+
+export interface DailyQuote {
+  id: string;
+  quoteEn: string;
+  quoteGu: string;
+  authorEn: string;
+  authorGu: string;
+}
+
+export interface SocietyViolationEscalation {
+  id: string;
+  reportedByDriverId: string;
+  reportedByDriverName: string;
+  vanPlate: string;
+  wardId: string;
+  societyName: string;
+  address: string;
+  violationType: 'unsegregated_waste' | 'blocked_lane' | 'commercial_dumping' | 'burning_waste';
+  description: string;
+  fineAmountInr: number;
+  status: 'pending_review' | 'notice_issued' | 'fine_levied' | 'resolved';
+  reportedAt: string;
+}
+
+export interface PerformanceMetrics30Days {
+  summary: {
+    totalWards: number;
+    totalVans: number;
+    totalDrivers: number;
+    totalHouseholdsServed: number;
+    avgCollectionRatePct: number;
+    totalWasteCollectedTons30d: number;
+    totalComplaints30d: number;
+    totalResolved30d: number;
+    avgSlaCompliancePct: number;
+    avgCitizenRating: number;
+    totalBulkBookings30d: number;
+    totalBulkRevenueInr30d: number;
+  };
+  wardBreakdown: Array<{
+    wardId: string;
+    collectionRatePct: number;
+    avgRating: number;
+    complaints30d: number;
+    resolved30d: number;
+    slaPct: number;
+  }>;
+  dailySeries: Array<{
+    date: string;
+    collectionRatePct: number;
+    totalWasteTons: number;
+    segregatedWastePct: number;
+    complaintsLogged: number;
+    complaintsResolved: number;
+    slaCompliancePct: number;
+    avgCitizenRating: number;
+    bulkBookingsCount: number;
+    bulkBookingsRevenueInr: number;
+    activeVansCount: number;
+  }>;
 }

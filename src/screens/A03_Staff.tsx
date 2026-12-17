@@ -21,7 +21,7 @@ export const A03_Staff: React.FC = () => {
   // Form states
   const [fullName, setFullName] = useState('');
   const [role, setRole] = useState<StaffRole>('inspector');
-  const [jurisdiction, setJurisdiction] = useState('Godhra Nagarpalika');
+  const [jurisdiction, setJurisdiction] = useState('Mehsana Nagarpalika');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
   const [selectedWards, setSelectedWards] = useState<string[]>(['ward_5', 'ward_6']);
@@ -177,7 +177,7 @@ export const A03_Staff: React.FC = () => {
 
                     {/* Jurisdiction */}
                     <td className="py-4 px-6 font-medium text-[#14201A] dark:text-[#EAF2E6]">
-                      {person.jurisdiction || 'Godhra Nagarpalika'}
+                      {person.jurisdiction || 'Mehsana Nagarpalika'}
                     </td>
 
                     {/* Wards */}
