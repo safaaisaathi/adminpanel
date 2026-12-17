@@ -3,7 +3,6 @@
 
 ### 🌐 Live Deployment Links
 * 🌍 **GitHub Pages Live (Mehsana Branch)**: https://safaaisaathi.github.io/adminpanel/
-* 🚀 **Vercel Live Deployment**: https://safaaisaathi-adminpanel.vercel.app
 * 📦 **GitHub Repository**: https://github.com/safaaisaathi/adminpanel
 
 Welcome to the **Safai Sathi Admin Portal**. This web platform is built strictly according to **PRD 3 of 3 (Admin Website Panel)** and **DESIGN.md (Safai Sathi Design System v1.0)**.
