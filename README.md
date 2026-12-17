@@ -1,7 +1,8 @@
-# Safai Sathi - Admin Portal (PS000051)
+﻿# Safai Sathi - Admin Portal (PS000051)
 ## DDO Panchmahal Godhra • Citizen-Centric Garbage Collection & Sanitation Monitoring System
 
 ### 🌐 Live Deployment Links
+* 🌍 **GitHub Pages Live (Mehsana Branch)**: https://safaaisaathi.github.io/adminpanel/
 * 🚀 **Vercel Live Deployment**: https://safaaisaathi-adminpanel.vercel.app
 * 📦 **GitHub Repository**: https://github.com/safaaisaathi/adminpanel
 
