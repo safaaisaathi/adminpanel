@@ -94,7 +94,7 @@ export const A2_Overview: React.FC<A2_OverviewProps> = ({ onNavigateTo }) => {
               <span className="text-base sm:text-xl font-medium text-[#111A14]/80">{t.kpi.vansOnShift}</span>
             </div>
             <p className="mt-1 text-xs sm:text-sm text-[#111A14]/90 max-w-xl">
-              Active collection coverage in {currentUser?.role === 'ddo' ? 'all district wards' : 'assigned jurisdiction'}. Route progress at {routeCompletionPct}%.
+              Active collection coverage in {currentUser?.role === 'ddo' ? 'all district beats' : 'assigned jurisdiction'}. Route progress at {routeCompletionPct}%.
             </p>
           </div>
         </div>

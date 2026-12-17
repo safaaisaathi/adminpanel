@@ -19,7 +19,7 @@ export const A21_Notices: React.FC = () => {
   const [selectedWards, setSelectedWards] = useState<string[]>(['W05', 'W06']);
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState(
-    'Ward 7 (Dediyasan GIDC) added to RT-MHS-02 morning ring. Please start at Toranwali Chowk (W05) at 07:30 AM.'
+    'Beat 7 (Dediyasan GIDC) added to RT-MHS-02 morning ring. Please start at Toranwali Chowk (W05) at 07:30 AM.'
   );
   const [when, setWhen] = useState('Send now');
   const [language, setLanguage] = useState('Gujarati and English');
@@ -214,7 +214,7 @@ export const A21_Notices: React.FC = () => {
                       : 'bg-[#F8FAF7] dark:bg-[#111A14] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
                   }`}
                 >
-                  {targetType === 'ward' && '✓ '}Ward drivers
+                  {targetType === 'ward' && '✓ '}Beat drivers
                 </button>
                 <button
                   type="button"
@@ -233,11 +233,11 @@ export const A21_Notices: React.FC = () => {
             {/* Wards Selector */}
             <div>
               <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                Wards
+                Beats
               </label>
               <input
                 type="text"
-                value="Ward 5, Ward 6"
+                value="Beat 5, Beat 6"
                 readOnly
                 className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs text-[#14201A] dark:text-[#EAF2E6] outline-none"
               />

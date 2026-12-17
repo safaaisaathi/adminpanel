@@ -192,7 +192,7 @@ export const A01_Login: React.FC<A01LoginProps> = ({ onLoginSuccess }) => {
                 onClick={() => handleRoleSelect('inspector', 'ramesh.chaudhri@mehsananp.gov.in')}
                 className="rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] px-3 py-1.5 text-[11px] font-bold text-[#14201A] dark:text-[#EAF2E6] hover:bg-[#1B7A3F] hover:text-white transition-colors"
               >
-                Ward Inspector
+                Beat Inspector
               </button>
               <button
                 type="button"
@@ -203,7 +203,7 @@ export const A01_Login: React.FC<A01LoginProps> = ({ onLoginSuccess }) => {
               </button>
             </div>
             <p className="text-[10px] text-[#566259] dark:text-[#9DB0A2] mt-3">
-              DDO · Chief Officer / TDO · Ward Inspector
+              DDO · Chief Officer / TDO · Beat Inspector
             </p>
           </div>
         </div>

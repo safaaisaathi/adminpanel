@@ -26,7 +26,7 @@ export const en = {
     overview: 'Overview',
     liveMap: 'Live Map',
     complaints: 'Complaints',
-    wards: 'Wards & Talukas',
+    wards: 'Beats & Talukas',
     vansRoutes: 'Vans & Routes',
     notices: 'Broadcast Notices',
     reports: 'Reports & Heatmap',
@@ -37,13 +37,13 @@ export const en = {
 
   // Roles & Scopes
   roles: {
-    inspector: 'Ward Inspector',
+    inspector: 'Beat Inspector',
     chief_officer: 'Chief Officer (Nagarpalika)',
     tdo: 'Taluka Development Officer (TDO)',
     ddo: 'District Development Officer (DDO)',
     super_admin: 'Super-Admin (DevOps Tier)',
     scope: 'Operational Scope',
-    allWards: 'Full District (All Wards)',
+    allWards: 'Full District (All Beats)',
   },
 
   // KPI Cards (A2 Overview)
@@ -55,7 +55,7 @@ export const en = {
     escalatedTotal: 'Escalated Complaints',
     todayTrips: "Today's Active Trips",
     sevenDayTrend: '7-Day Complaints Inflow & Resolution',
-    topProblemWards: 'Top 5 Problem Areas (Wards)',
+    topProblemWards: 'Top 5 Problem Areas (Beats)',
     activeVansTitle: 'Live Fleet Tracking',
     systemHealth: 'Monitoring Engine Status',
   },
@@ -75,7 +75,7 @@ export const en = {
     simulateMovement: 'Simulate Live GPS Movement',
     stopSimulation: 'Pause Live Simulation',
     vanDetails: 'Van Details',
-    wardCenter: 'Ward Center',
+    wardCenter: 'Beat Center',
   },
 
   // Complaints (A4)
@@ -83,7 +83,7 @@ export const en = {
     title: 'Grievance Management System',
     ticketId: 'Ticket ID',
     category: 'Category',
-    ward: 'Ward',
+    ward: 'Beat',
     reportedAt: 'Reported At',
     status: 'Status',
     escalation: 'Escalation',
@@ -99,7 +99,7 @@ export const en = {
     timeline: 'Resolution Timeline',
     statusTimeline: {
       received: 'Complaint logged by citizen',
-      assigned: 'Assigned to ward inspector',
+      assigned: 'Assigned to beat inspector',
       escalated: 'Escalated to Level {lvl}',
       resolved: 'Sanitation completed with verified proof',
     },
@@ -130,8 +130,8 @@ export const en = {
 
   // Wards (A5)
   wardsPage: {
-    title: 'Ward Sanitation & Performance Index',
-    wardName: 'Ward Name',
+    title: 'Beat Sanitation & Performance Index',
+    wardName: 'Beat Name',
     type: 'Type',
     urban: 'Urban (Nagarpalika)',
     rural: 'Rural (Gram Panchayat)',
@@ -151,7 +151,7 @@ export const en = {
     driverPin: 'Driver PIN',
     setPin: 'Set / Update Driver PIN',
     scheduledStart: 'Scheduled Start',
-    stopsSequence: 'Wards in Sequence',
+    stopsSequence: 'Beats in Sequence',
     pinSetSuccess: 'Driver PIN updated securely (hashed in vanSecrets)',
   },
 
@@ -161,7 +161,7 @@ export const en = {
     createNotice: 'Compose Broadcast',
     target: 'Target Audience',
     targetAll: 'Broadcast to All Apps',
-    targetWard: 'Specific Ward Residents',
+    targetWard: 'Specific Beat Residents',
     targetVan: 'Specific Van Driver',
     message: 'Notice Announcement',
     send: 'Dispatch via FCM',
@@ -175,7 +175,7 @@ export const en = {
     heatmapTitle: 'Garbage Dump & Missed Collection Intensity',
     exportComplaints: 'Download Complaints CSV',
     exportTrips: 'Download Trips GPS Log CSV',
-    trendAnalysis: 'Ward Breakdown Analysis',
+    trendAnalysis: 'Beat Breakdown Analysis',
   },
 
   // Staff (A9)
@@ -185,7 +185,7 @@ export const en = {
     name: 'Officer Name',
     role: 'Jurisdiction Role',
     phone: 'Official Phone',
-    assignedWards: 'Assigned Wards',
+    assignedWards: 'Assigned Beats',
   },
 
   // Mascot Binny
@@ -193,6 +193,6 @@ export const en = {
     emptyTitle: 'All Clean & Clear!',
     emptySubtitle: 'No pending complaints or alerts in your jurisdictional area.',
     celebrateTitle: 'Action Resolved!',
-    celebrateSubtitle: 'Ward cleaned and photographic verification archived successfully.',
+    celebrateSubtitle: 'Beat cleaned and photographic verification archived successfully.',
   }
 };

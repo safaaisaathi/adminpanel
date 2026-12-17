@@ -210,7 +210,7 @@ export const A26_AiWardGenerator: React.FC = () => {
     setGeneratedWards(newWards);
     setGeneratedRoutes(newRoutes);
     setSelectedForMerge([]);
-    setToast(`AI generated ${newWards.length} balanced Mehsana wards & swirl routes`);
+    setToast(`AI generated ${newWards.length} balanced Mehsana beats & swirl routes`);
     setTimeout(() => setToast(null), 3500);
   };
 
@@ -252,7 +252,7 @@ export const A26_AiWardGenerator: React.FC = () => {
   const handleApplyToNetwork = () => {
     if (generatedWards.length === 0) return;
     applyAiGeneratedWards(generatedWards, generatedRoutes);
-    setToast(`Applied ${generatedWards.length} AI wards & swirl routes to Mehsana live state!`);
+    setToast(`Applied ${generatedWards.length} AI beats & swirl routes to Mehsana live state!`);
     setTimeout(() => setToast(null), 4000);
   };
 
@@ -270,13 +270,13 @@ export const A26_AiWardGenerator: React.FC = () => {
         <div className="lg:col-span-4 rounded-[28px] bg-white dark:bg-[#16221B] p-6 border border-[#E5EAE3] dark:border-[#2A3B31] space-y-5">
           <div>
             <span className="inline-flex items-center gap-1.5 rounded-full bg-emerald-100 text-[#1B7A3F] px-3 py-1 text-[11px] font-extrabold">
-              <Sparkles size={13} /> AI Ward & Swirl Route Studio
+              <Sparkles size={13} /> AI Beat & Swirl Route Studio
             </span>
             <h3 className="mt-2 text-base font-extrabold text-[#14201A] dark:text-[#EAF2E6]">
               Mehsana Zone Partitioner
             </h3>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1">
-              Click map to add boundary vertices or drag blue handles. Configure density & housing type to auto-generate balanced wards + swirl routes.
+              Click map to add boundary vertices or drag blue handles. Configure density & housing type to auto-generate balanced beats + swirl routes.
             </p>
           </div>
 
@@ -321,7 +321,7 @@ export const A26_AiWardGenerator: React.FC = () => {
 
             <div>
               <label className="block text-xs font-bold mb-1.5">
-                Target Operational Wards: <b>{targetWardsCount}</b>
+                Target Operational Beats: <b>{targetWardsCount}</b>
               </label>
               <input
                 type="range"
@@ -339,7 +339,7 @@ export const A26_AiWardGenerator: React.FC = () => {
               onClick={handleGenerateAi}
               className="w-full flex items-center justify-center gap-2 rounded-full bg-[#1B7A3F] text-white py-2.5 text-xs font-bold shadow hover:opacity-95"
             >
-              <Sparkles size={15} /> Generate AI Wards & Swirl Routes
+              <Sparkles size={15} /> Generate AI Beats & Swirl Routes
             </button>
             <button
               onClick={() => {

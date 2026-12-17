@@ -164,7 +164,7 @@ export const A6_VansRoutes: React.FC = () => {
       {/* Routes & Visiting Sequence */}
       <div className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-elev1 dark:shadow-elev1-dark border border-[#DCE5D9] dark:border-[#2A3B31]">
         <h2 className="text-lg font-bold text-[#14201A] dark:text-[#EAF2E6] mb-4">
-          Sanitation Routes & Ward Coverage Sequences
+          Sanitation Routes & Beat Coverage Sequences
         </h2>
 
         <div className="space-y-4">

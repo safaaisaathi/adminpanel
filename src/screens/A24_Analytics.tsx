@@ -147,7 +147,7 @@ export const A24_Analytics: React.FC = () => {
                     30-Day Daily Collection & Segregation Trend
                   </h3>
                   <p className="text-xs text-[#566259] dark:text-[#9DB0A2]">
-                    Mehsana daily tonnage (T) across all 8 wards
+                    Mehsana daily tonnage (T) across all 8 beats
                   </p>
                 </div>
                 {selectedWardZoom && (
@@ -229,13 +229,13 @@ export const A24_Analytics: React.FC = () => {
           {/* Ward Breakdown Table (W01-W08) */}
           <div className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]">
             <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6] mb-4">
-              Mehsana 8-Ward 30-Day Breakdown
+              Mehsana 8-Beat 30-Day Breakdown
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
                 <thead>
                   <tr className="border-b border-[#E5EAE3] dark:border-[#2A3B31] text-[#566259] dark:text-[#9DB0A2]">
-                    <th className="py-2.5 px-3">Ward</th>
+                    <th className="py-2.5 px-3">Beat</th>
                     <th className="py-2.5 px-3">Collection Rate</th>
                     <th className="py-2.5 px-3">Complaints (30d)</th>
                     <th className="py-2.5 px-3">Resolved</th>

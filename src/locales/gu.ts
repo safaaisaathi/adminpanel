@@ -26,7 +26,7 @@ export const gu = {
     overview: 'ડેશબોર્ડ ઝાંખી',
     liveMap: 'લાઇવ વાન નકશો',
     complaints: 'ફરિયાદ નિવારણ',
-    wards: 'વોર્ડ અને તાલુકા',
+    wards: 'બીટ અને તાલુકા',
     vansRoutes: 'વાન અને રૂટ્સ',
     notices: 'જાહેર સૂચનાઓ',
     reports: 'રિપોર્ટ્સ અને હીટમેપ',
@@ -37,13 +37,13 @@ export const gu = {
 
   // Roles & Scopes
   roles: {
-    inspector: 'વોર્ડ ઇન્સ્પેક્ટર',
+    inspector: 'બીટ ઇન્સ્પેક્ટર',
     chief_officer: 'ચીફ ઓફિસર (નગરપાલિકા)',
     tdo: 'તાલુકા વિકાસ અધિકારી (TDO)',
     ddo: 'જિલ્લા વિકાસ અધિકારી (DDO)',
     super_admin: 'સુપર-એડમિન (ડેવલોપર ટિયર)',
     scope: 'કાર્યક્ષેત્ર અધિકાર',
-    allWards: 'સમગ્ર જિલ્લો (બધા વોર્ડ)',
+    allWards: 'સમગ્ર જિલ્લો (બધા બીટ)',
   },
 
   // KPI Cards (A2 Overview)
@@ -75,7 +75,7 @@ export const gu = {
     simulateMovement: 'લાઇવ GPS સિમ્યુલેશન શરૂ કરો',
     stopSimulation: 'સિમ્યુલેશન થોભાવો',
     vanDetails: 'વાન વિગત',
-    wardCenter: 'વોર્ડ કેન્દ્ર',
+    wardCenter: 'બીટ કેન્દ્ર',
   },
 
   // Complaints (A4)
@@ -83,7 +83,7 @@ export const gu = {
     title: 'નાગરિક ફરિયાદ વ્યવસ્થાપન',
     ticketId: 'ટિકિટ આઈડી',
     category: 'પ્રકાર',
-    ward: 'વોર્ડ',
+    ward: 'બીટ',
     reportedAt: 'દાખલ કરેલ તારીખ',
     status: 'સ્થિતિ',
     escalation: 'સ્તર',
@@ -99,7 +99,7 @@ export const gu = {
     timeline: 'નિવારણ ટાઇમલાઇન',
     statusTimeline: {
       received: 'નાગરિક દ્વારા ફરિયાદ નોંધાઈ',
-      assigned: 'વોર્ડ ઇન્સ્પેક્ટરને સોંપાઈ',
+      assigned: 'બીટ ઇન્સ્પેક્ટરને સોંપાઈ',
       escalated: 'સ્તર {lvl} પર મોકલાઈ',
       resolved: 'સફાઈ પૂર્ણ અને ફોટો દ્વારા ચકાસાઈ',
     },
@@ -130,8 +130,8 @@ export const gu = {
 
   // Wards (A5)
   wardsPage: {
-    title: 'વોર્ડ સફાઈ અને પ્રદર્શન ઇન્ડેક્સ',
-    wardName: 'વોર્ડનું નામ',
+    title: 'બીટ સફાઈ અને પ્રદર્શન ઇન્ડેક્સ',
+    wardName: 'બીટનું નામ',
     type: 'પ્રકાર',
     urban: 'શહેરી (નગરપાલિકા)',
     rural: 'ગ્રામ્ય (ગ્રામ પંચાયત)',
@@ -151,7 +151,7 @@ export const gu = {
     driverPin: 'ડ્રાઇવર પિન',
     setPin: 'ડ્રાઇવર પિન સેટ કરો',
     scheduledStart: 'નિયમિત શરૂઆત સમય',
-    stopsSequence: 'વોર્ડ ક્રમ',
+    stopsSequence: 'બીટ ક્રમ',
     pinSetSuccess: 'ડ્રાઇવર પિન સફળતાપૂર્વક અપડેટ થયો',
   },
 
@@ -161,7 +161,7 @@ export const gu = {
     createNotice: 'નવો સંદેશ લખો',
     target: 'લક્ષ્ય શ્રોતા',
     targetAll: 'બધા વપરાશકર્તાઓ માટે',
-    targetWard: 'વિશિષ્ટ વોર્ડના નાગરિકો',
+    targetWard: 'વિશિષ્ટ બીટના નાગરિકો',
     targetVan: 'વિશિષ્ટ વાન ડ્રાઇવર',
     message: 'સૂચના લખાણ',
     send: 'FCM દ્વારા મોકલો',
@@ -175,7 +175,7 @@ export const gu = {
     heatmapTitle: 'કચરા ઢગલા અને સમસ્યાઓની તીવ્રતા',
     exportComplaints: 'ફરિયાદોનું CSV ડાઉનલોડ કરો',
     exportTrips: 'ટ્રીપ્સનું GPS લોગ CSV ડાઉનલોડ કરો',
-    trendAnalysis: 'વોર્ડ વિશ્લેષણ',
+    trendAnalysis: 'બીટ વિશ્લેષણ',
   },
 
   // Staff (A9)
@@ -185,7 +185,7 @@ export const gu = {
     name: 'અધિકારીનું નામ',
     role: 'હોદ્દો / ભૂમિકા',
     phone: 'અધિકૃત ફોન',
-    assignedWards: 'સોંપાયેલા વોર્ડ',
+    assignedWards: 'સોંપાયેલા બીટ',
   },
 
   // Mascot Binny
@@ -193,6 +193,6 @@ export const gu = {
     emptyTitle: 'બધું સ્વચ્છ અને વ્યવસ્થિત!',
     emptySubtitle: 'તમારા કાર્યક્ષેત્રમાં કોઈ બાકી ફરિયાદ કે ચેતવણી નથી.',
     celebrateTitle: 'પ્રશ્ન ઉકેલાઈ ગયો!',
-    celebrateSubtitle: 'વોર્ડમાં સફાઈ પૂર્ણ થઈ અને ફોટો ચકાસણી સાચવી લેવાઈ છે.',
+    celebrateSubtitle: 'બીટમાં સફાઈ પૂર્ણ થઈ અને ફોટો ચકાસણી સાચવી લેવાઈ છે.',
   }
 };

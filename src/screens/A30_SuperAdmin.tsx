@@ -70,7 +70,7 @@ export const A30_SuperAdmin: React.FC = () => {
           </h3>
           <div className="grid grid-cols-2 gap-3 text-xs">
             <div className="rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] p-3.5 border border-[#E5EAE3] dark:border-[#2A3B31]">
-              <div className="text-[#566259]">Wards Loaded</div>
+              <div className="text-[#566259]">Beats Loaded</div>
               <div className="text-lg font-extrabold mt-0.5">{wards.length} (W01–W08)</div>
             </div>
             <div className="rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] p-3.5 border border-[#E5EAE3] dark:border-[#2A3B31]">

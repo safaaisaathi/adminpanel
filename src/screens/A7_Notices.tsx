@@ -87,7 +87,7 @@ export const A7_Notices: React.FC = () => {
                       : 'border-[#DCE5D9] dark:border-[#2A3B31] text-[#566259] dark:text-[#9DB0A2]'
                   }`}
                 >
-                  Ward Citizens
+                  Beat Citizens
                 </button>
                 <button
                   type="button"
@@ -110,7 +110,7 @@ export const A7_Notices: React.FC = () => {
             {targetType === 'ward' && (
               <div>
                 <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                  Select Target Ward
+                  Select Target Beat
                 </label>
                 <select
                   value={targetId}

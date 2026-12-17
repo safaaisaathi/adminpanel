@@ -28,7 +28,7 @@ export const A07_Routes: React.FC = () => {
   const [selectedVanPlate, setSelectedVanPlate] = useState(selectedRoute?.vanPlate || 'GJ-02-AB-1234');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Distances per ward mock
+  // Distances per beat mock
   const distances: Record<string, number> = {
     ward_4: 1.2,
     ward_5: 1.8,
@@ -233,7 +233,7 @@ export const A07_Routes: React.FC = () => {
 
                       <div>
                         <span className="font-bold text-[#14201A] dark:text-[#EAF2E6] block">
-                          {ward?.name || `Ward ${index + 4}`}
+                          {ward?.name || `Beat ${index + 4}`}
                         </span>
                         <span className="text-[10px] text-[#566259] dark:text-[#9DB0A2]">
                           {ward?.code || 'GDH-W'} · {ward?.type || 'urban'}
@@ -265,13 +265,13 @@ export const A07_Routes: React.FC = () => {
                 if (unrouted) {
                   setOrderedWardIds([...orderedWardIds, unrouted.id]);
                 } else {
-                  alert('All configured wards are already assigned to this route.');
+                  alert('All configured beats are already assigned to this route.');
                 }
               }}
               className="mt-3 w-full py-2.5 rounded-2xl border border-dashed border-[#DCE5D9] dark:border-[#2A3B31] text-xs font-bold text-[#1B7A3F] dark:text-[#6DB36F] hover:bg-[#F3FAF4] flex items-center justify-center gap-1.5 transition-colors"
             >
               <Plus size={14} />
-              <span>Add another ward to sequence</span>
+              <span>Add another beat to sequence</span>
             </button>
 
             {/* Route Schedule & Van Details */}

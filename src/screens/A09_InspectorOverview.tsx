@@ -81,7 +81,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
           className="cursor-pointer rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] hover:shadow-md transition-shadow"
         >
           <div className="text-xs font-semibold text-[#566259] dark:text-[#9DB0A2]">
-            Wards done today
+            Beats done today
           </div>
           <div className="mt-2 text-3xl font-extrabold text-[#14201A] dark:text-[#EAF2E6] tracking-tight">
             14 / 18
@@ -179,7 +179,7 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
           <div className="flex items-center justify-between">
             <div>
               <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                Ward 5 & 6 Live Map
+                Beat 5 & 6 Live Map
               </h3>
               <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
                 5 active vehicles tracking
@@ -198,10 +198,10 @@ export const A09_InspectorOverview: React.FC<A09InspectorOverviewProps> = ({ onN
 
               {/* Ward Polygons */}
               <polygon points="50,40 180,30 190,140 40,150" fill="#C6E7C9" opacity="0.5" stroke="#1B7A3F" strokeWidth="1.5" />
-              <text x="70" y="80" fontSize="11" fontWeight="bold" fill="#14201A">Ward 5</text>
+              <text x="70" y="80" fontSize="11" fontWeight="bold" fill="#14201A">Beat 5</text>
 
               <polygon points="210,50 360,60 340,180 200,160" fill="#D3E8D6" opacity="0.5" stroke="#1B7A3F" strokeWidth="1.5" />
-              <text x="240" y="90" fontSize="11" fontWeight="bold" fill="#14201A">Ward 6</text>
+              <text x="240" y="90" fontSize="11" fontWeight="bold" fill="#14201A">Beat 6</text>
 
               {/* Van Markers */}
               <circle cx="120" cy="110" r="12" fill="#1B7A3F" />

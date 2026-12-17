@@ -25,11 +25,14 @@ import {
 
 export const MEHSANA_DATA = mehsanaData;
 
-// 1. WARDS (8 Mehsana Municipal Wards W01-W08)
+const toBeatLabel = (s: string) =>
+  s.replace(/\bWards\b/g, 'Beats').replace(/\bWard\b/g, 'Beat').replace(/વોર્ડ/g, 'બીટ');
+
+// 1. BEATS (8 Mehsana Municipal Beats W01-W08)
 export const SEED_WARDS: Ward[] = mehsanaData.wards.map((w) => ({
   id: w.id,
-  name: w.name,
-  nameGu: w.nameGu,
+  name: toBeatLabel(w.name),
+  nameGu: toBeatLabel(w.nameGu),
   code: w.code,
   type: w.type as 'urban' | 'rural',
   center: w.center,
@@ -43,7 +46,7 @@ export const SEED_WARDS: Ward[] = mehsanaData.wards.map((w) => ({
   population: w.population,
   pinCode: w.pinCode,
   talukaId: w.talukaId,
-  inspectorName: w.inspectorName,
+  inspectorName: toBeatLabel(w.inspectorName),
   inspectorPhone: w.inspectorPhone,
   escalationName: w.escalationName,
   escalationPhone: w.escalationPhone,

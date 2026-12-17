@@ -57,8 +57,8 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
   );
 
   // Step 2 Form Details
-  const [wardName, setWardName] = useState(editWard?.name || `Ward ${wards.length + 1}`);
-  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `વૉર્ડ ${wards.length + 1}`);
+  const [wardName, setWardName] = useState(editWard?.name || `Beat ${wards.length + 1}`);
+  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `બીટ ${wards.length + 1}`);
   const [wardCode, setWardCode] = useState(editWard?.code || `MNP-W0${wards.length + 1}`);
   const [wardType, setWardType] = useState<'urban' | 'rural'>(editWard?.type || 'urban');
   const [inspectorId, setInspectorId] = useState(editWard?.inspectorId || 'STF-INS-01');
@@ -329,7 +329,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
               Ward successfully {editWard ? 'updated' : 'created'}
             </h2>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1 max-w-md mx-auto">
-              Real GPS boundary has been registered. Citizens, drivers and sanitary inspectors will immediately see this ward active on their maps.
+              Real GPS boundary has been registered. Citizens, drivers and sanitary inspectors will immediately see this beat active on their maps.
             </p>
           </div>
 
@@ -343,7 +343,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                 onClick={() => onNavigateTo('wards')}
                 className="w-full flex items-center justify-between p-3.5 rounded-2xl bg-[#111A14] hover:bg-black text-white text-xs font-bold shadow transition-transform active:scale-98"
               >
-                <span>View in Wards Directory & Map</span>
+                <span>View in Beats Directory & Map</span>
                 <ArrowRight size={15} />
               </button>
               <button
@@ -376,7 +376,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                 </div>
                 <div>
                   <h2 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                    {editWard ? `Edit ${editWard.name}` : 'Ward Boundary Editor'}
+                    {editWard ? `Edit ${editWard.name}` : 'Beat Boundary Editor'}
                   </h2>
                   <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2]">
                     Both options active: Drag pins to reshape OR click map to add/remove points
@@ -533,7 +533,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                     Boundary & Area Selection
                   </h3>
                   <p className="text-xs text-[#566259] dark:text-[#9DB0A2]">
-                    Drag the numbered pins on the map to resize/reshape the ward area, or click anywhere on the streets to add points.
+                    Drag the numbered pins on the map to resize/reshape the beat area, or click anywhere on the streets to add points.
                   </p>
 
                   <div className="grid grid-cols-2 gap-3 pt-2">
@@ -576,12 +576,12 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
               {step === 2 && (
                 <div className="mt-6 space-y-4">
                   <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                    Ward Information
+                    Beat Information
                   </h3>
 
                   <div>
                     <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                      Ward name *
+                      Beat name *
                     </label>
                     <input
                       type="text"
@@ -605,7 +605,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
 
                   <div>
                     <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                      Ward code
+                      Beat code
                     </label>
                     <input
                       type="text"
@@ -763,7 +763,7 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
                   className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-7 py-2.5 text-xs font-bold shadow flex items-center gap-1.5 active:scale-95"
                 >
                   <Check size={14} />
-                  <span>{saving ? 'Saving...' : 'Confirm & Save Ward'}</span>
+                  <span>{saving ? 'Saving...' : 'Confirm & Save Beat'}</span>
                 </button>
               )}
             </div>

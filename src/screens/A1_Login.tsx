@@ -71,12 +71,12 @@ export const A1_Login: React.FC = () => {
           <div>
             <span className="font-semibold text-[#14201A] dark:text-[#EAF2E6]">Jurisdiction: </span>
             {currentUser?.role === 'ddo'
-              ? 'Full District (All Wards)'
+              ? 'Full District (All Beats)'
               : currentUser?.role === 'chief_officer'
-              ? 'Urban Nagarpalika Wards'
+              ? 'Urban Nagarpalika Beats'
               : currentUser?.role === 'tdo'
-              ? 'Rural Taluka Wards'
-              : `Assigned Wards (${currentUser?.wardIds.join(', ')})`}
+              ? 'Rural Taluka Beats'
+              : `Assigned Beats (${currentUser?.wardIds.join(', ')})`}
           </div>
           <div>
             <span className="font-semibold text-[#14201A] dark:text-[#EAF2E6]">Official Email: </span>

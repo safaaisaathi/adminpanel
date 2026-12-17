@@ -178,7 +178,7 @@ export const A04_Settings: React.FC = () => {
           Automatic alerts
         </h3>
         <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mb-6">
-          Trigger system warnings to ward inspectors and officers
+          Trigger system warnings to beat inspectors and officers
         </p>
 
         <div className="space-y-4">
@@ -249,7 +249,7 @@ export const A04_Settings: React.FC = () => {
           {/* Alert 5 */}
           <div className="flex items-center justify-between py-2">
             <span className="text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6]">
-              Three or more missed-collection reports in one ward
+              Three or more missed-collection reports in one beat
             </span>
             <button
               type="button"

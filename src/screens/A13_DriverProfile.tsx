@@ -259,7 +259,7 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
 
                 <div>
                   <div className="flex justify-between font-bold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                    <span>Wards completed</span>
+                    <span>Beats completed</span>
                     <span>91%</span>
                   </div>
                   <div className="h-2 w-full rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] overflow-hidden">
@@ -296,7 +296,7 @@ export const A13_DriverProfile: React.FC<A13DriverProfileProps> = ({
                     <th className="py-3 px-6 font-bold">Van</th>
                     <th className="py-3 px-6 font-bold">Started</th>
                     <th className="py-3 px-6 font-bold">Ended</th>
-                    <th className="py-3 px-6 font-bold">Wards done</th>
+                    <th className="py-3 px-6 font-bold">Beats done</th>
                     <th className="py-3 px-6 font-bold">Status</th>
                   </tr>
                 </thead>

@@ -58,7 +58,7 @@ export const A25_AuditLog: React.FC = () => {
                 : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
             }`}
           >
-            Wards
+            Beats
           </button>
           <button
             onClick={() => setActiveFilter('drivers')}

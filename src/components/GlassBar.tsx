@@ -69,13 +69,13 @@ export const GlassBar: React.FC<GlassBarProps> = ({
     const jurisdiction = currentUser?.role === 'ddo'
       ? (isGu ? 'મહેસાણા જિલ્લો' : 'Mehsana district')
       : currentUser?.role === 'inspector'
-      ? (isGu ? 'મીના પરમાર (વોર્ડ ૫, ૬)' : 'Meena Parmar')
+      ? (isGu ? 'મીના પરમાર (બીટ ૫, ૬)' : 'Meena Parmar')
       : (isGu ? 'મહેસાણા નગરપાલિકા' : 'Mehsana Nagarpalika');
 
     switch (currentScreen) {
       case 'overview':
         return {
-          title: currentUser?.role === 'inspector' ? 'Ward 5 and 6, today' : 'District overview',
+          title: currentUser?.role === 'inspector' ? 'Beat 5 and 6, today' : 'District overview',
           breadcrumb: jurisdiction
         };
       case 'liveMap':
@@ -83,23 +83,23 @@ export const GlassBar: React.FC<GlassBarProps> = ({
       case 'complaints':
         return { title: 'Complaints', breadcrumb: 'Mehsana Nagarpalika' };
       case 'wards':
-        return { title: 'Wards', breadcrumb: 'Mehsana Nagarpalika' };
+        return { title: 'Beats', breadcrumb: 'Mehsana Nagarpalika' };
       case 'wardEditor':
-        return { title: 'New ward', breadcrumb: 'Wards' };
+        return { title: 'New beat', breadcrumb: 'Beats' };
       case 'routes':
         return { title: 'Routes', breadcrumb: 'Mehsana Nagarpalika' };
       case 'fleet':
         return { title: 'Fleet and vans', breadcrumb: 'Mehsana Nagarpalika' };
       case 'drivers':
-        return { title: 'Drivers', breadcrumb: 'Ward 5 and 6' };
+        return { title: 'Drivers', breadcrumb: 'Beat 5 and 6' };
       case 'enrollDriver':
         return { title: 'Enroll driver', breadcrumb: 'Drivers' };
       case 'driverProfile':
         return { title: 'Driver profile', breadcrumb: 'Drivers' };
       case 'allotment':
-        return { title: 'Allotment', breadcrumb: 'Wards created by your Chief Officer' };
+        return { title: 'Allotment', breadcrumb: 'Beats created by your Chief Officer' };
       case 'attendance':
-        return { title: 'Attendance', breadcrumb: 'Ward 5 and 6' };
+        return { title: 'Attendance', breadcrumb: 'Beat 5 and 6' };
       case 'tripReplay':
         return { title: 'Trip replay', breadcrumb: 'Ramesh Bhai, 28 Oct' };
       case 'notices':
@@ -117,7 +117,7 @@ export const GlassBar: React.FC<GlassBarProps> = ({
       case 'staff':
         return { title: 'Staff', breadcrumb: 'Access' };
       case 'aiGenerator':
-        return { title: 'AI Ward & Swirl Route Studio', breadcrumb: 'Mehsana Nagarpalika' };
+        return { title: 'AI Beat & Swirl Route Studio', breadcrumb: 'Mehsana Nagarpalika' };
       case 'dashcamWall':
         return { title: 'Live Dashcam Surveillance', breadcrumb: '30-Day Auto-Erase Storage' };
       case 'virtualAudit':
@@ -139,7 +139,7 @@ export const GlassBar: React.FC<GlassBarProps> = ({
       case 'wards':
         return currentUser?.role === 'inspector'
           ? null
-          : { label: 'Create ward', action: () => onNavigateTo('wardEditor') };
+          : { label: 'Create beat', action: () => onNavigateTo('wardEditor') };
       case 'routes':
         return { label: '+ New route', action: onPageAction || (() => {}) };
       case 'fleet':
@@ -236,7 +236,7 @@ export const GlassBar: React.FC<GlassBarProps> = ({
 
               {totalResultsCount === 0 ? (
                 <div className="p-4 text-center text-xs text-neutral-500">
-                  No matching driver, van, complaint or ward.
+                  No matching driver, van, complaint or beat.
                 </div>
               ) : (
                 <div className="space-y-1">
@@ -423,7 +423,7 @@ export const GlassBar: React.FC<GlassBarProps> = ({
               >
                 <div>
                   <div className="text-[#14201A] dark:text-[#EAF2E6]">Meena Parmar</div>
-                  <div className="text-[10px] text-neutral-500">Ward Inspector (Ward 5, 6)</div>
+                  <div className="text-[10px] text-neutral-500">Beat Inspector (Beat 5, 6)</div>
                 </div>
                 {currentUser?.role === 'inspector' && <Check size={14} className="text-[#1B7A3F]" />}
               </button>

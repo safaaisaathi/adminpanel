@@ -129,7 +129,7 @@ export const A03_Staff: React.FC = () => {
                 <th className="py-3.5 px-6 font-bold">Name</th>
                 <th className="py-3.5 px-6 font-bold">Role</th>
                 <th className="py-3.5 px-6 font-bold">Jurisdiction</th>
-                <th className="py-3.5 px-6 font-bold">Wards</th>
+                <th className="py-3.5 px-6 font-bold">Beats</th>
                 <th className="py-3.5 px-6 font-bold">Last active</th>
                 <th className="py-3.5 px-6 font-bold text-center">Active</th>
               </tr>
@@ -185,7 +185,7 @@ export const A03_Staff: React.FC = () => {
                       {person.wardIds && person.wardIds.length > 0
                         ? person.wardIds.map(id => wards.find(w => w.id === id)?.name || id).join(', ')
                         : isOfficer
-                        ? '14 wards'
+                        ? '14 beats'
                         : 'Unassigned'}
                     </td>
 
@@ -276,7 +276,7 @@ export const A03_Staff: React.FC = () => {
                     onChange={(e) => setRole(e.target.value as StaffRole)}
                     className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs text-[#14201A] dark:text-[#EAF2E6] outline-none focus:border-[#1B7A3F]"
                   >
-                    <option value="inspector">Ward Inspector</option>
+                    <option value="inspector">Beat Inspector</option>
                     <option value="chief_officer">Chief Officer</option>
                     <option value="tdo">Taluka Development Officer (TDO)</option>
                   </select>
@@ -334,7 +334,7 @@ export const A03_Staff: React.FC = () => {
                 {role === 'inspector' && (
                   <div>
                     <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-2">
-                      Wards (for inspectors)
+                      Beats (for inspectors)
                     </label>
                     <div className="flex flex-wrap gap-2">
                       {wards.map((w) => {

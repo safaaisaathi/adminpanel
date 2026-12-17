@@ -145,7 +145,7 @@ export const A4_Complaints: React.FC = () => {
           onChange={(e) => setSelectedWard(e.target.value)}
           className="rounded-full border border-[#DCE5D9] dark:border-[#2A3B31] bg-[#F3F6F2] dark:bg-[#1E2D24] px-3 py-1.5 text-xs text-[#14201A] dark:text-[#EAF2E6] focus:outline-none"
         >
-          <option value="all">All Wards</option>
+          <option value="all">All Beats</option>
           {scopedWards.map((w) => (
             <option key={w.id} value={w.id}>
               {w.name}

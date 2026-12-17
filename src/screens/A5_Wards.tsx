@@ -50,7 +50,7 @@ export const A5_Wards: React.FC = () => {
           {t.wardsPage.title}
         </h1>
         <p className="text-xs sm:text-sm text-[#566259] dark:text-[#9DB0A2] mt-0.5">
-          Ward sanitation metrics, citizen ratings, and collection coverage
+          Beat sanitation metrics, citizen ratings, and collection coverage
         </p>
       </div>
 

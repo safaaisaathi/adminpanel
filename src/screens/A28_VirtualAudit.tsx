@@ -140,7 +140,7 @@ export const A28_VirtualAudit: React.FC = () => {
                 }
                 className="w-full rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:text-[#0E1612] py-2.5 text-xs font-bold flex items-center justify-center gap-1.5"
               >
-                <Siren size={14} /> Trigger Surprise Ward Inspection
+                <Siren size={14} /> Trigger Surprise Beat Inspection
               </button>
             </div>
           );

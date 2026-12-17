@@ -8,7 +8,7 @@ export const A8_Reports: React.FC = () => {
   const { t, complaints, trips, theme } = useApp();
 
   const handleExportComplaints = () => {
-    const headers = ['Ticket ID', 'Category', 'Ward ID', 'Status', 'Escalation Level', 'Reported At', 'Resolved At', 'Citizen Note'];
+    const headers = ['Ticket ID', 'Category', 'Beat ID', 'Status', 'Escalation Level', 'Reported At', 'Resolved At', 'Citizen Note'];
     const rows = complaints.map((c) => [
       c.ticketId,
       c.category,
@@ -31,7 +31,7 @@ export const A8_Reports: React.FC = () => {
   };
 
   const handleExportTrips = () => {
-    const headers = ['Trip ID', 'Van ID', 'Route ID', 'Date', 'Started At', 'Wards Cleared Count', 'GPS Trail Count'];
+    const headers = ['Trip ID', 'Van ID', 'Route ID', 'Date', 'Started At', 'Beats Cleared Count', 'GPS Trail Count'];
     const rows = trips.map((t) => [
       t.id,
       t.vanId,

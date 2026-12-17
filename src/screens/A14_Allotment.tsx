@@ -28,7 +28,7 @@ export const A14_Allotment: React.FC = () => {
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [selectedDriverForMove, setSelectedDriverForMove] = useState<string | null>(null);
   const [conflictWarning, setConflictWarning] = useState<string | null>(
-    'Kiran Solanki is already allotted to Ward 7 for the same shift'
+    'Kiran Solanki is already allotted to Beat 7 for the same shift'
   );
 
   // Compute unassigned drivers
@@ -42,7 +42,7 @@ export const A14_Allotment: React.FC = () => {
     // Check conflict
     const driver = drivers.find(d => d.id === driverId);
     if (driverId === 'drv_kiran') {
-      setConflictWarning('Kiran Solanki is already allotted to Ward 7 for the same shift');
+      setConflictWarning('Kiran Solanki is already allotted to Beat 7 for the same shift');
     } else {
       setConflictWarning(null);
     }
@@ -133,7 +133,7 @@ export const A14_Allotment: React.FC = () => {
             Unassigned drivers
           </h3>
           <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5 mb-4">
-            Click a driver, then click a ward card to allot
+            Click a driver, then click a beat card to allot
           </p>
 
           <div className="space-y-3">
@@ -168,7 +168,7 @@ export const A14_Allotment: React.FC = () => {
 
                   {isSelected && (
                     <span className="text-[10px] font-bold text-[#1B7A3F] uppercase">
-                      Select ward
+                      Select beat
                     </span>
                   )}
                 </div>

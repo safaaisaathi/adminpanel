@@ -26,7 +26,7 @@ export const A19_Attendance: React.FC<A19AttendanceProps> = ({ onNavigateTo }) =
   const handleExport = () => {
     const csvContent =
       'data:text/csv;charset=utf-8,' +
-      ['Driver Name,Driver ID,Van,Scheduled,Started,Ended,Wards Done,Status']
+      ['Driver Name,Driver ID,Van,Scheduled,Started,Ended,Beats Done,Status']
         .concat(
           attendance.map(
             (a) =>
@@ -118,7 +118,7 @@ export const A19_Attendance: React.FC<A19AttendanceProps> = ({ onNavigateTo }) =
                 <th className="py-3.5 px-6 font-bold">Scheduled</th>
                 <th className="py-3.5 px-6 font-bold">Started</th>
                 <th className="py-3.5 px-6 font-bold">Ended</th>
-                <th className="py-3.5 px-6 font-bold">Wards done</th>
+                <th className="py-3.5 px-6 font-bold">Beats done</th>
                 <th className="py-3.5 px-6 font-bold">Status</th>
               </tr>
             </thead>

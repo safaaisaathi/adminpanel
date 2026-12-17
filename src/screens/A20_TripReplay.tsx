@@ -358,8 +358,8 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
                   <span className="font-bold text-[#14201A] dark:text-[#EAF2E6]">11 stops</span>
                 </div>
                 <div className="flex justify-between">
-                  <span className="text-[#566259]">Wards completed</span>
-                  <span className="font-bold text-[#14201A] dark:text-[#EAF2E6]">Ward 4, 5, 6, 7</span>
+                  <span className="text-[#566259]">Beats completed</span>
+                  <span className="font-bold text-[#14201A] dark:text-[#EAF2E6]">Beat 4, 5, 6, 7</span>
                 </div>
               </div>
 
@@ -370,7 +370,7 @@ export const A20_TripReplay: React.FC<A20TripReplayProps> = ({ onNavigateTo }) =
                   <span>Flagged discrepancy</span>
                 </div>
                 <p className="text-[11px] text-[#566259] dark:text-[#9DB0A2] mt-1.5 leading-relaxed">
-                  Ward 6 marked complete at 09:15 AM while vehicle was 220 meters outside assigned ward boundary.
+                  Beat 6 marked complete at 09:15 AM while vehicle was 220 meters outside assigned beat boundary.
                 </p>
               </div>
             </div>

@@ -41,7 +41,7 @@ export const A12_IdIssuedModal: React.FC<A12IdIssuedModalProps> = ({ driver, onC
               <div>
                 <div className="font-bold text-base leading-tight">{driver.name}</div>
                 <div className="text-[11px] text-white/90 mt-0.5">
-                  {driver.wardIds.length > 0 ? driver.wardIds.map(w => w.replace('ward_', 'Ward ')).join(', ') : 'Ward 5, 6'} · {driver.vanPlate || 'GJ-02-AB-1234'}
+                  {driver.wardIds.length > 0 ? driver.wardIds.map(w => w.replace('ward_', 'Beat ')).join(', ') : 'Beat 5, 6'} · {driver.vanPlate || 'GJ-02-AB-1234'}
                 </div>
               </div>
             </div>

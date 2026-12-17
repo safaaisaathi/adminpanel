@@ -130,7 +130,7 @@ export const A3_LiveMap: React.FC = () => {
             }`}
           >
             <Layers size={12} />
-            <span>Wards</span>
+            <span>Beats</span>
           </button>
 
           {/* Simulation Toggle */}

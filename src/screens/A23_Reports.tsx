@@ -60,7 +60,7 @@ export const A23_Reports: React.FC = () => {
                 </h4>
               </div>
               <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-2">
-                Wards done, vans, times per ward
+                Beats done, vans, times per beat
               </p>
             </div>
             <button
@@ -106,7 +106,7 @@ export const A23_Reports: React.FC = () => {
                 </h4>
               </div>
               <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-2">
-                On-time start, wards completed
+                On-time start, beats completed
               </p>
             </div>
             <button

@@ -48,9 +48,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
   const [dragArea, setDragArea] = useState<string>('0.00');
 
   // Quick Add Form States
-  const [quickName, setQuickName] = useState(`Ward ${wards.length + 4}`);
-  const [quickNameGu, setQuickNameGu] = useState(`વૉર્ડ ${wards.length + 4}`);
-  const [quickCode, setQuickCode] = useState(`GDH-W-00${wards.length + 4}`);
+  const [quickName, setQuickName] = useState(`Beat ${wards.length + 4}`);
+  const [quickNameGu, setQuickNameGu] = useState(`બીટ ${wards.length + 4}`);
+  const [quickCode, setQuickCode] = useState(`MNP-W0${wards.length + 4}`);
   const [quickType, setQuickType] = useState<'urban' | 'rural'>('urban');
   const [quickArea, setQuickArea] = useState('1.65');
   const [quickInspector, setQuickInspector] = useState('staff_inspector_meena');
@@ -266,7 +266,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
       // Center marker with ward label
       if (ward.center) {
         const centerIcon = L.divIcon({
-          className: 'custom-ward-label',
+          className: 'custom-beat-label',
           html: `<div style="
             background: ${isSelected ? '#111A14' : 'rgba(255,255,255,0.95)'};
             color: ${isSelected ? '#FFF' : '#14201A'};
@@ -377,13 +377,13 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 bg-white dark:bg-[#16221B] p-4 rounded-2xl border border-[#E5EAE3] dark:border-[#2A3B31] shadow-xs">
         <div>
           <h2 className="text-lg font-bold text-[#14201A] dark:text-[#EAF2E6] flex items-center gap-2">
-            <span>Jurisdiction & Wards</span>
+            <span>Jurisdiction & Beats</span>
             <span className="text-xs px-2.5 py-0.5 rounded-full bg-emerald-50 text-emerald-700 dark:bg-emerald-950/40 dark:text-emerald-300 font-semibold">
               Mehsana Nagarpalika
             </span>
           </h2>
           <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
-            Real GPS ward boundaries · Click to view jurisdiction OR drag points to edit boundary area.
+            Real GPS beat boundaries · Click to view jurisdiction OR drag points to edit boundary area.
           </p>
         </div>
 
@@ -393,7 +393,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
             <button
               onClick={() => startDragEditing(selectedWard)}
               className="rounded-full bg-emerald-50 hover:bg-emerald-100 text-[#1B7A3F] dark:bg-emerald-950/40 dark:text-emerald-300 px-4 py-2 text-xs font-bold border border-emerald-200 dark:border-emerald-800/40 flex items-center gap-1.5 transition-all shadow-xs"
-              title="Drag corner handles to adjust selected ward boundary and area"
+              title="Drag corner handles to adjust selected beat boundary and area"
             >
               <Move size={14} />
               <span>Drag & Edit Area ({selectedWard.name})</span>
@@ -402,14 +402,14 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
 
           <button
             onClick={() => {
-              setQuickName(`Ward ${wards.length + 4}`);
-              setQuickCode(`GDH-W-00${wards.length + 4}`);
+              setQuickName(`Beat ${wards.length + 4}`);
+              setQuickCode(`MNP-W0${wards.length + 4}`);
               setShowAddModal(true);
             }}
             className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-5 py-2 text-xs font-bold shadow flex items-center gap-2 transition-transform active:scale-95 shrink-0"
           >
             <Plus size={16} className="text-emerald-400" />
-            <span>Add New Ward</span>
+            <span>Add New Beat</span>
           </button>
         </div>
       </div>
@@ -419,20 +419,20 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
         <div className="rounded-[32px] bg-white dark:bg-[#16221B] p-12 text-center border border-[#E5EAE3] dark:border-[#2A3B31] shadow-sm flex flex-col items-center justify-center min-h-[500px]">
           <Binny state="wait" size={140} />
           <h2 className="text-xl font-bold text-[#14201A] dark:text-[#EAF2E6] mt-4">
-            No wards yet
+            No beats yet
           </h2>
           <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1 max-w-sm">
-            Draw the first ward on the map. Citizens, drivers and inspectors will use it.
+            Draw the first beat on the map. Citizens, drivers and inspectors will use it.
           </p>
           <button
             onClick={() => setShowAddModal(true)}
             className="mt-6 rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-6 py-2.5 text-xs font-bold shadow"
           >
-            Create ward
+            Create beat
           </button>
         </div>
       ) : (
-        /* Wards List + Real Interactive Map Grid */
+        /* Beats List + Real Interactive Map Grid */
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[560px]">
           {/* Left Column: Wards List (5 cols) */}
           <div className="lg:col-span-5 rounded-[28px] bg-white dark:bg-[#16221B] p-5 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] flex flex-col justify-between">
@@ -440,7 +440,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               <div className="flex items-center justify-between pb-3 border-b border-[#E5EAE3] dark:border-[#2A3B31]">
                 <div>
                   <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                    Wards Directory
+                    Beats Directory
                   </h3>
                   <span className="text-xs text-[#566259] dark:text-[#9DB0A2]">
                     {wards.length} wards configured
@@ -452,7 +452,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                     className="rounded-full bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300 px-3 py-1 text-[11px] font-bold hover:bg-emerald-100 flex items-center gap-1"
                   >
                     <Plus size={13} />
-                    <span>New Ward</span>
+                    <span>New Beat</span>
                   </button>
                 </div>
               </div>
@@ -644,7 +644,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               ) : (
                 /* Bottom Instructions Badge (Option 1) */
                 <div className="absolute bottom-3 left-3 z-10 rounded-full bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md px-3.5 py-1.5 text-[11px] font-bold text-[#14201A] dark:text-[#EAF2E6] shadow border border-neutral-200 dark:border-neutral-700 flex items-center gap-2">
-                  <span>Click any ward to view details or click "Drag Area" to reshape boundary</span>
+                  <span>Click any beat to view details or click "Drag Area" to reshape boundary</span>
                 </div>
               )}
             </div>
@@ -667,7 +667,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                   <Plus size={18} />
                 </div>
                 <h2 className="text-lg font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                  Add New Ward
+                  Add New Beat
                 </h2>
               </div>
               <button
@@ -709,14 +709,14 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                    Ward Name *
+                    Beat Name *
                   </label>
                   <input
                     type="text"
                     required
                     value={quickName}
                     onChange={(e) => setQuickName(e.target.value)}
-                    placeholder="e.g. Ward 9"
+                    placeholder="e.g. Beat 9"
                     className="w-full rounded-xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-3.5 py-2 text-xs text-[#14201A] dark:text-[#EAF2E6] outline-none focus:border-[#1B7A3F]"
                   />
                 </div>
@@ -738,7 +738,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               <div className="grid grid-cols-2 gap-3">
                 <div>
                   <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-                    Ward Code
+                    Beat Code
                   </label>
                   <input
                     type="text"
@@ -824,7 +824,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                   className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-6 py-2.5 text-xs font-bold shadow flex items-center gap-1.5 transition-transform active:scale-95"
                 >
                   <Check size={14} />
-                  <span>Create Ward Now</span>
+                  <span>Create Beat Now</span>
                 </button>
               </div>
             </form>
@@ -957,7 +957,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                 className="rounded-full px-4 py-2.5 text-xs font-bold text-red-600 hover:bg-red-50 dark:hover:bg-red-950/30 flex items-center gap-1.5 transition-colors"
               >
                 <Trash2 size={15} />
-                <span>Delete ward</span>
+                <span>Delete beat</span>
               </button>
 
               <button
@@ -982,10 +982,10 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
 
           <div className="relative w-full max-w-md bg-white dark:bg-[#16221B] rounded-[32px] p-8 shadow-2xl border border-[#E5EAE3] dark:border-[#2A3B31] z-10">
             <h2 className="text-xl font-bold text-[#14201A] dark:text-[#EAF2E6]">
-              Ward can't be deleted yet
+              Beat can't be deleted yet
             </h2>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1">
-              Active resources are currently allotted to this ward.
+              Active resources are currently allotted to this beat.
             </p>
 
             <div className="mt-6 space-y-3">

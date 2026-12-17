@@ -159,10 +159,10 @@ export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo })
         <div className="lg:col-span-7 rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-              {isGu ? 'મહેસાણા નગરપાલિકા વોર્ડ SLA મેટ્રિક્સ (W01–W08)' : 'Mehsana Nagarpalika Ward SLA Matrix (W01–W08)'}
+              {isGu ? 'મહેસાણા નગરપાલિકા બીટ SLA મેટ્રિક્સ (W01–W08)' : 'Mehsana Nagarpalika Beat SLA Matrix (W01–W08)'}
             </h3>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
-              {isGu ? '૩૦-દિવસ સંગ્રહ અને ફરિયાદ નિવારણ કામગીરી' : '30-day collection & grievance resolution across all 8 wards'}
+              {isGu ? '૩૦-દિવસ સંગ્રહ અને ફરિયાદ નિવારણ કામગીરી' : '30-day collection & grievance resolution across all 8 beats'}
             </p>
           </div>
 
@@ -227,7 +227,7 @@ export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo })
         <div className="lg:col-span-5 rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-              {isGu ? 'SLA પાલન મુજબ વોર્ડ ક્રમ' : 'Wards ranked by SLA compliance'}
+              {isGu ? 'SLA પાલન મુજબ બીટ ક્રમ' : 'Beats ranked by SLA compliance'}
             </h3>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
               {isGu ? 'સૌથી વધુ થી સૌથી ઓછું SLA પાલન' : 'Synced from performanceMetrics30Days.wardBreakdown'}

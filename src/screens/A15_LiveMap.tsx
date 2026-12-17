@@ -380,9 +380,9 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
               className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-3.5 py-2 text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] outline-none"
             >
               <option value="all">All routes</option>
-              <option value="east">East route (Ward 4, 5)</option>
-              <option value="west">West route (Ward 6, 7)</option>
-              <option value="north">North route (Ward 8)</option>
+              <option value="east">East route (Beat 4, 5)</option>
+              <option value="west">West route (Beat 6, 7)</option>
+              <option value="north">North route (Beat 8)</option>
             </select>
           </div>
 
@@ -480,7 +480,7 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
           {/* Wards progress */}
           <div className="py-2 text-xs">
             <div className="flex justify-between font-bold text-[#14201A] dark:text-[#EAF2E6] mb-1">
-              <span>Wards done: 4 of 9</span>
+              <span>Beats done: 4 of 9</span>
               <span>44%</span>
             </div>
             <div className="h-2 w-full rounded-full bg-[#F3F6F2] dark:bg-[#1E2D24] overflow-hidden mb-2">
@@ -489,13 +489,13 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
 
             <div className="flex flex-wrap gap-1">
               <span className="rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5">
-                ✓ Ward 4
+                ✓ Beat 4
               </span>
               <span className="rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5">
-                ✓ Ward 5
+                ✓ Beat 5
               </span>
               <span className="rounded-full bg-emerald-100 text-emerald-800 text-[10px] font-bold px-2 py-0.5">
-                ✓ Ward 6
+                ✓ Beat 6
               </span>
             </div>
           </div>
@@ -699,7 +699,7 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
       {/* MAP HINT PILL BOTTOM LEFT */}
       <div className="absolute bottom-4 left-4 z-10 hidden sm:flex items-center gap-1.5 text-[11px] font-medium text-[#566259] dark:text-[#9DB0A2] bg-white/90 dark:bg-black/60 backdrop-blur-sm px-3.5 py-1.5 rounded-full shadow pointer-events-none">
         <MapPin size={12} className="text-[#1B7A3F]" />
-        <span>Real OpenStreetMap · Mehsana Nagarpalika · Click van or ward polygon</span>
+        <span>Real OpenStreetMap · Mehsana Nagarpalika · Click van or beat polygon</span>
       </div>
     </div>
   );

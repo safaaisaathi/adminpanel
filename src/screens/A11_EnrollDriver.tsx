@@ -212,7 +212,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
                 type="text"
                 value={address}
                 onChange={(e) => setAddress(e.target.value)}
-                placeholder="House, street, village or ward"
+                placeholder="House, street, village or beat"
                 className="w-full rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-4 py-2.5 text-xs text-[#14201A] dark:text-[#EAF2E6] outline-none"
               />
             </div>
@@ -349,7 +349,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
               {/* Wards multi-select chips */}
               <div>
                 <label className="block text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] mb-2">
-                  Wards (created by the Chief Officer)
+                  Beats (created by the Chief Officer)
                 </label>
                 <div className="flex flex-wrap gap-2">
                   {wards.map((w) => {

@@ -159,7 +159,7 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
   const handleExportCsv = () => {
     const csvContent =
       'data:text/csv;charset=utf-8,' +
-      ['Ticket,Category,Ward,Status,Created At,Assigned To']
+      ['Ticket,Category,Beat,Status,Created At,Assigned To']
         .concat(
           filteredComplaints.map(
             (c) =>
@@ -226,14 +226,14 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
             Daily Citizen Post-Pickup Compliance (postPickupVerifications)
           </h3>
           <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mb-4">
-            1:1 synced with Citizen App daily pickup confirmations across Mehsana wards
+            1:1 synced with Citizen App daily pickup confirmations across Mehsana beats
           </p>
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
               <thead>
                 <tr className="border-b border-[#E5EAE3] dark:border-[#2A3B31] text-[#566259]">
                   <th className="py-2.5 px-3">Date</th>
-                  <th className="py-2.5 px-3">Ward / Van</th>
+                  <th className="py-2.5 px-3">Beat / Van</th>
                   <th className="py-2.5 px-3">Driver</th>
                   <th className="py-2.5 px-3">Status</th>
                   <th className="py-2.5 px-3">Citizen Note / Reason</th>
@@ -391,11 +391,11 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
             onChange={(e) => setSelectedWard(e.target.value)}
             className="rounded-full bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-3.5 py-2 text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] outline-none"
           >
-            <option value="all">{isGu ? 'તમામ વોર્ડ' : 'All wards'}</option>
-            <option value="ward_4">{isGu ? 'વોર્ડ ૪' : 'Ward 4'}</option>
-            <option value="ward_5">{isGu ? 'વોર્ડ ૫' : 'Ward 5'}</option>
-            <option value="ward_6">{isGu ? 'વોર્ડ ૬' : 'Ward 6'}</option>
-            <option value="ward_7">{isGu ? 'વોર્ડ ૭' : 'Ward 7'}</option>
+            <option value="all">{isGu ? 'તમામ બીટ' : 'All beats'}</option>
+            <option value="ward_4">{isGu ? 'બીટ ૪' : 'Beat 4'}</option>
+            <option value="ward_5">{isGu ? 'બીટ ૫' : 'Beat 5'}</option>
+            <option value="ward_6">{isGu ? 'બીટ ૬' : 'Beat 6'}</option>
+            <option value="ward_7">{isGu ? 'બીટ ૭' : 'Beat 7'}</option>
           </select>
 
           {/* Date Range Selector: 7 Days vs 30 Days vs All time */}
@@ -451,7 +451,7 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
                 <th className="py-3.5 px-6 font-bold">{isGu ? 'ટિકિટ આઈડી' : 'Ticket'}</th>
                 <th className="py-3.5 px-4 font-bold">{isGu ? 'ફોટો' : 'Photo'}</th>
                 <th className="py-3.5 px-6 font-bold">{isGu ? 'શ્રેણી / પ્રકાર' : 'Category'}</th>
-                <th className="py-3.5 px-6 font-bold">{isGu ? 'વોર્ડ' : 'Ward'}</th>
+                <th className="py-3.5 px-6 font-bold">{isGu ? 'બીટ' : 'Beat'}</th>
                 <th className="py-3.5 px-6 font-bold">{isGu ? 'સ્થિતિ' : 'Status'}</th>
                 <th className="py-3.5 px-6 font-bold">{isGu ? 'સમયાવધિ (Age)' : 'Age'}</th>
                 <th className="py-3.5 px-6 font-bold">{isGu ? 'સોંપાયેલ અધિકારી' : 'Assigned to'}</th>
@@ -498,7 +498,7 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
 
                       {/* Ward */}
                       <td className="py-4 px-6 font-medium text-[#566259] dark:text-[#9DB0A2]">
-                        {isGu ? c.wardId.replace('ward_', 'વોર્ડ ') : c.wardId.replace('ward_', 'Ward ')}
+                        {isGu ? c.wardId.replace('ward_', 'બીટ ') : c.wardId.replace('ward_', 'Beat ')}
                       </td>
 
                       {/* Status Pill */}
@@ -586,7 +586,7 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
                     </span>
                   </div>
                   <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-1">
-                    {isGu ? 'વોર્ડ: ' : 'Ward: '} {selectedComplaint.wardId} · {getAgeText(selectedComplaint.createdAt)}
+                    {isGu ? 'બીટ: ' : 'Beat: '} {selectedComplaint.wardId} · {getAgeText(selectedComplaint.createdAt)}
                   </p>
                 </div>
                 <button
@@ -630,7 +630,7 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
               {/* Assign Inspector Control */}
               <div className="mt-6 p-4 rounded-2xl bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31]">
                 <label className="block text-xs font-bold text-[#14201A] dark:text-[#EAF2E6] mb-2">
-                  {isGu ? 'વોર્ડ ઇન્સ્પેક્ટર સોંપો' : 'Assign Ward Inspector'}
+                  {isGu ? 'બીટ ઇન્સ્પેક્ટર સોંપો' : 'Assign Beat Inspector'}
                 </label>
                 <div className="flex items-center gap-2">
                   <select

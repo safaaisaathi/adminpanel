@@ -170,7 +170,7 @@ export const A10_Drivers: React.FC<A10DriversProps> = ({ onNavigateTo }) => {
                 <th className="py-3.5 px-6 font-bold">Driver ID</th>
                 <th className="py-3.5 px-6 font-bold">Phone</th>
                 <th className="py-3.5 px-6 font-bold">Van</th>
-                <th className="py-3.5 px-6 font-bold">Wards</th>
+                <th className="py-3.5 px-6 font-bold">Beats</th>
                 <th className="py-3.5 px-6 font-bold">Licence valid until</th>
                 <th className="py-3.5 px-6 font-bold">Status</th>
                 <th className="py-3.5 px-4 font-bold text-right">Actions</th>
