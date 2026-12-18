@@ -24,7 +24,7 @@ export const A03_Staff: React.FC = () => {
   const [jurisdiction, setJurisdiction] = useState('Mehsana Nagarpalika');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [selectedWards, setSelectedWards] = useState<string[]>(['ward_5', 'ward_6']);
+  const [selectedWards, setSelectedWards] = useState<string[]>(['B1', 'B2', 'B3']);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
   const officersCount = availableStaff.filter((s) => s.role === 'chief_officer' || s.role === 'tdo' || s.role === 'ddo').length;

@@ -226,10 +226,10 @@ export const A24_Analytics: React.FC = () => {
             </div>
           </div>
 
-          {/* Ward Breakdown Table (W01-W08) */}
+          {/* Beat Breakdown Table (B1-B30 across 13 Wards) */}
           <div className="rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31]">
             <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6] mb-4">
-              Mehsana 8-Beat 30-Day Breakdown
+              Mehsana {wards.length}-Beat 30-Day Breakdown (13 Wards)
             </h3>
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">

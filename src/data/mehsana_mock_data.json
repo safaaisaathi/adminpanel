@@ -1,7 +1,7 @@
 {
   "metadata": {
     "project": "Safaai Saathi (સ્વચ્છતા સાથી)",
-    "schemaVersion": "2.0.0-mehsana",
+    "schemaVersion": "3.0.0-mehsana-13w-30b",
     "city": "Mehsana",
     "cityGu": "મહેસાણા",
     "district": "Mehsana",
@@ -20,28 +20,36 @@
     "ticketPrefix": "MHS",
     "helpline": "1800-233-1077",
     "officePhone": "02762-222200",
-    "generatedAt": "2026-12-16T17:14:25.857680+05:30"
+    "generatedAt": "2026-12-16T17:14:25.857680+05:30",
+    "totalWards": 13,
+    "totalBeats": 30
   },
   "wards": [
     {
-      "id": "W01",
+      "id": "B1",
       "num": 1,
-      "code": "MNP-W01",
-      "name": "Ward 1 - Radhanpur Road & Nagalpur",
-      "nameGu": "વોર્ડ ૧ - રાધનપુર રોડ અને નાગલપુર",
+      "code": "B1",
+      "name": "B1 - Radhanpur Road North",
+      "nameGu": "બીટ B1 - રાધનપુર રોડ ઉત્તર",
       "type": "urban",
+      "parentWardId": "W01",
+      "parentWardNum": 1,
+      "parentWardName": "Ward 1 - Radhanpur Road & Nagalpur",
+      "locality": "Radhanpur Road North",
+      "color": "#8B5CF6",
       "pinCode": "384002",
       "center": {
-        "lat": 23.6085,
-        "lng": 72.379
+        "lat": 23.5928,
+        "lng": 72.36987
       },
-      "radiusM": 1250,
-      "areaKm2": 2.4,
-      "households": 3850,
-      "population": 17200,
+      "radiusM": 450,
+      "areaKm2": 1.32,
+      "households": 1450,
+      "population": 6520,
+      "housingType": "colonies",
       "routeId": "RT-MHS-01",
       "inspectorId": "STF-INS-01",
-      "inspectorName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
       "inspectorPhone": "+91 98252 34001",
       "escalationTo": "STF-CO-01",
       "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
@@ -49,42 +57,113 @@
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.6145,
-          72.371
+          23.597,
+          72.376
         ],
         [
-          23.615,
-          72.3865
+          23.597,
+          72.376
+        ],
+        [
+          23.588,
+          72.372
+        ],
+        [
+          23.585,
+          72.363
+        ],
+        [
+          23.597,
+          72.36237
+        ]
+      ]
+    },
+    {
+      "id": "B2",
+      "num": 2,
+      "code": "B2",
+      "name": "B2 - Nagalpur Village & Societies",
+      "nameGu": "બીટ B2 - નાગલપુર ગામ અને સોસાયટી",
+      "type": "urban",
+      "parentWardId": "W01",
+      "parentWardNum": 1,
+      "parentWardName": "Ward 1 - Radhanpur Road & Nagalpur",
+      "locality": "Nagalpur Village & Societies",
+      "color": "#8B5CF6",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.60229,
+        "lng": 72.3732
+      },
+      "radiusM": 450,
+      "areaKm2": 2.79,
+      "households": 1680,
+      "population": 7560,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.609,
+          72.36406
+        ],
+        [
+          23.609,
+          72.388
         ],
         [
           23.603,
-          72.387
+          72.384
         ],
         [
-          23.6025,
-          72.3715
+          23.597,
+          72.376
+        ],
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.597,
+          72.36237
+        ],
+        [
+          23.604,
+          72.362
         ]
       ]
     },
     {
-      "id": "W02",
-      "num": 2,
-      "code": "MNP-W02",
-      "name": "Ward 2 - Modhera Road & ONGC Nagar",
-      "nameGu": "વોર્ડ ૨ - મોઢેરા રોડ અને ઓએનજીસી નગર",
+      "id": "B3",
+      "num": 3,
+      "code": "B3",
+      "name": "B3 - Mehsana Bypass West",
+      "nameGu": "બીટ B3 - મહેસાણા બાયપાસ પશ્ચિમ",
       "type": "urban",
+      "parentWardId": "W01",
+      "parentWardNum": 1,
+      "parentWardName": "Ward 1 - Radhanpur Road & Nagalpur",
+      "locality": "Mehsana Bypass West",
+      "color": "#8B5CF6",
       "pinCode": "384002",
       "center": {
-        "lat": 23.5915,
-        "lng": 72.3785
+        "lat": 23.6128,
+        "lng": 72.37821
       },
-      "radiusM": 1200,
-      "areaKm2": 2.1,
-      "households": 3420,
-      "population": 15400,
+      "radiusM": 450,
+      "areaKm2": 1.98,
+      "households": 1120,
+      "population": 5040,
+      "housingType": "colonies",
       "routeId": "RT-MHS-01",
       "inspectorId": "STF-INS-01",
-      "inspectorName": "Rameshbhai Chaudhri (Ward Inspector)",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
       "inspectorPhone": "+91 98252 34001",
       "escalationTo": "STF-CO-01",
       "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
@@ -92,128 +171,162 @@
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.598,
-          72.371
+          23.609,
+          72.36406
         ],
         [
-          23.5975,
-          72.386
+          23.621,
+          72.369
         ],
         [
-          23.5855,
-          72.3865
+          23.616,
+          72.382
         ],
         [
-          23.586,
-          72.371
+          23.609,
+          72.388
+        ],
+        [
+          23.609,
+          72.388
         ]
       ]
     },
     {
-      "id": "W03",
-      "num": 3,
-      "code": "MNP-W03",
-      "name": "Ward 3 - Visnagar Link Road & Pilaji Ganj",
-      "nameGu": "વોર્ડ ૩ - વિસનગર લિંક રોડ અને પીલાજી ગંજ",
-      "type": "urban",
-      "pinCode": "384001",
-      "center": {
-        "lat": 23.6035,
-        "lng": 72.4025
-      },
-      "radiusM": 1150,
-      "areaKm2": 1.95,
-      "households": 4120,
-      "population": 18900,
-      "routeId": "RT-MHS-01",
-      "inspectorId": "STF-INS-02",
-      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
-      "inspectorPhone": "+91 98252 34002",
-      "escalationTo": "STF-CO-01",
-      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
-      "escalationPhone": "+91 98252 99001",
-      "talukaId": "MHS-TAL",
-      "polygon": [
-        [
-          23.6105,
-          72.3955
-        ],
-        [
-          23.61,
-          72.4105
-        ],
-        [
-          23.5975,
-          72.41
-        ],
-        [
-          23.598,
-          72.3955
-        ]
-      ]
-    },
-    {
-      "id": "W04",
+      "id": "B4",
       "num": 4,
-      "code": "MNP-W04",
-      "name": "Ward 4 - T.B. Road & Brahmani Nagar",
-      "nameGu": "વોર્ડ ૪ - ટી.બી. રોડ અને બ્રાહ્મણી નગર",
+      "code": "B4",
+      "name": "B4 - Ramosana Cross Road",
+      "nameGu": "બીટ B4 - રામોસણા ચાર રસ્તા",
       "type": "urban",
+      "parentWardId": "W02",
+      "parentWardNum": 2,
+      "parentWardName": "Ward 2 - Ramosana & Tadeti",
+      "locality": "Ramosana Cross Road",
+      "color": "#4ADE80",
       "pinCode": "384002",
       "center": {
-        "lat": 23.5945,
-        "lng": 72.3915
+        "lat": 23.61,
+        "lng": 72.38929
       },
-      "radiusM": 1100,
-      "areaKm2": 1.8,
-      "households": 3180,
-      "population": 14100,
+      "radiusM": 450,
+      "areaKm2": 1.21,
+      "households": 1380,
+      "population": 6210,
+      "housingType": "mixed",
       "routeId": "RT-MHS-01",
-      "inspectorId": "STF-INS-02",
-      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
-      "inspectorPhone": "+91 98252 34002",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
       "escalationTo": "STF-CO-01",
       "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
       "escalationPhone": "+91 98252 99001",
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.6005,
-          72.3865
+          23.6155,
+          72.396
         ],
         [
-          23.6,
-          72.3965
+          23.607,
+          72.396
         ],
         [
-          23.5885,
-          72.3965
+          23.603,
+          72.384
         ],
         [
-          23.589,
-          72.3865
+          23.609,
+          72.388
+        ],
+        [
+          23.6155,
+          72.38243
         ]
       ]
     },
     {
-      "id": "W05",
+      "id": "B5",
       "num": 5,
-      "code": "MNP-W05",
-      "name": "Ward 5 - Toranwali Chowk & Station Road",
-      "nameGu": "વોર્ડ ૫ - તોરણવાળી ચોક અને સ્ટેશન રોડ",
+      "code": "B5",
+      "name": "B5 - Tadeti & SH-41A Belt",
+      "nameGu": "બીટ B5 - તડેતી અને SH-41A વિસ્તાર",
       "type": "urban",
+      "parentWardId": "W02",
+      "parentWardNum": 2,
+      "parentWardName": "Ward 2 - Ramosana & Tadeti",
+      "locality": "Tadeti & SH-41A Belt",
+      "color": "#4ADE80",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.62017,
+        "lng": 72.38874
+      },
+      "radiusM": 450,
+      "areaKm2": 1.57,
+      "households": 1240,
+      "population": 5580,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.628,
+          72.393
+        ],
+        [
+          23.622,
+          72.396
+        ],
+        [
+          23.6155,
+          72.396
+        ],
+        [
+          23.6155,
+          72.38243
+        ],
+        [
+          23.616,
+          72.382
+        ],
+        [
+          23.624,
+          72.383
+        ]
+      ]
+    },
+    {
+      "id": "B6",
+      "num": 6,
+      "code": "B6",
+      "name": "B6 - Tavadiya & North Highway",
+      "nameGu": "બીટ B6 - તાવડીયા અને ઉત્તર હાઈવે",
+      "type": "urban",
+      "parentWardId": "W03",
+      "parentWardNum": 3,
+      "parentWardName": "Ward 3 - Tavadiya & Visnagar Road North",
+      "locality": "Tavadiya & North Highway",
+      "color": "#2563EB",
       "pinCode": "384001",
       "center": {
-        "lat": 23.601,
-        "lng": 72.391
+        "lat": 23.6118,
+        "lng": 72.40366
       },
-      "radiusM": 950,
-      "areaKm2": 1.4,
-      "households": 2950,
-      "population": 13200,
-      "routeId": "RT-MHS-02",
+      "radiusM": 450,
+      "areaKm2": 1.43,
+      "households": 1420,
+      "population": 6390,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-01",
       "inspectorId": "STF-INS-02",
-      "inspectorName": "Kiranbhai Prajapati (Ward Inspector)",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
       "inspectorPhone": "+91 98252 34002",
       "escalationTo": "STF-CO-01",
       "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
@@ -221,42 +334,431 @@
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.606,
-          72.3865
+          23.617,
+          72.411
         ],
         [
-          23.6055,
-          72.3955
+          23.614,
+          72.411
+        ],
+        [
+          23.607,
+          72.403
+        ],
+        [
+          23.604,
+          72.397
+        ],
+        [
+          23.617,
+          72.39628
+        ]
+      ]
+    },
+    {
+      "id": "B7",
+      "num": 7,
+      "code": "B7",
+      "name": "B7 - Visnagar Road North",
+      "nameGu": "બીટ B7 - વિસનગર રોડ ઉત્તર",
+      "type": "urban",
+      "parentWardId": "W03",
+      "parentWardNum": 3,
+      "parentWardName": "Ward 3 - Tavadiya & Visnagar Road North",
+      "locality": "Visnagar Road North",
+      "color": "#2563EB",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.62317,
+        "lng": 72.40271
+      },
+      "radiusM": 450,
+      "areaKm2": 1.83,
+      "households": 1560,
+      "population": 7020,
+      "housingType": "flats",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.63,
+          72.404
+        ],
+        [
+          23.625,
+          72.411
+        ],
+        [
+          23.617,
+          72.411
+        ],
+        [
+          23.617,
+          72.39628
+        ],
+        [
+          23.622,
+          72.396
+        ],
+        [
+          23.628,
+          72.398
+        ]
+      ]
+    },
+    {
+      "id": "B8",
+      "num": 8,
+      "code": "B8",
+      "name": "B8 - Visnagar Link Road",
+      "nameGu": "બીટ B8 - વિસનગર લિંક રોડ",
+      "type": "urban",
+      "parentWardId": "W04",
+      "parentWardNum": 4,
+      "parentWardName": "Ward 4 - Visnagar Link Road & Akshardham",
+      "locality": "Visnagar Link Road",
+      "color": "#F97316",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.60802,
+        "lng": 72.4078
+      },
+      "radiusM": 450,
+      "areaKm2": 0.72,
+      "households": 1650,
+      "population": 7420,
+      "housingType": "flats",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.614,
+          72.411
+        ],
+        [
+          23.60211,
+          72.411
+        ],
+        [
+          23.603,
+          72.403
+        ],
+        [
+          23.607,
+          72.403
+        ],
+        [
+          23.614,
+          72.411
+        ]
+      ]
+    },
+    {
+      "id": "B9",
+      "num": 9,
+      "code": "B9",
+      "name": "B9 - Akshardham Township",
+      "nameGu": "બીટ B9 - અક્ષરધામ ટાઉનશીપ",
+      "type": "urban",
+      "parentWardId": "W04",
+      "parentWardNum": 4,
+      "parentWardName": "Ward 4 - Visnagar Link Road & Akshardham",
+      "locality": "Akshardham Township",
+      "color": "#F97316",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.61099,
+        "lng": 72.41357
+      },
+      "radiusM": 450,
+      "areaKm2": 1.54,
+      "households": 1490,
+      "population": 6700,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.621,
+          72.412
+        ],
+        [
+          23.6195,
+          72.419
+        ],
+        [
+          23.60433,
+          72.419
+        ],
+        [
+          23.602,
+          72.412
+        ],
+        [
+          23.60211,
+          72.411
+        ],
+        [
+          23.614,
+          72.411
+        ],
+        [
+          23.614,
+          72.411
+        ]
+      ]
+    },
+    {
+      "id": "B10",
+      "num": 10,
+      "code": "B10",
+      "name": "B10 - Chitrodipura Road",
+      "nameGu": "બીટ B10 - ચિત્રોડીપુરા રોડ",
+      "type": "urban",
+      "parentWardId": "W04",
+      "parentWardNum": 4,
+      "parentWardName": "Ward 4 - Visnagar Link Road & Akshardham",
+      "locality": "Chitrodipura Road",
+      "color": "#F97316",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.61221,
+        "lng": 72.42275
+      },
+      "radiusM": 450,
+      "areaKm2": 1.12,
+      "households": 1180,
+      "population": 5310,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-01",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.6195,
+          72.419
+        ],
+        [
+          23.618,
+          72.426
+        ],
+        [
+          23.607,
+          72.427
+        ],
+        [
+          23.60433,
+          72.419
+        ]
+      ]
+    },
+    {
+      "id": "B11",
+      "num": 11,
+      "code": "B11",
+      "name": "B11 - Mehsana Lakhvad",
+      "nameGu": "બીટ B11 - મહેસાણા લાખવડ",
+      "type": "urban",
+      "parentWardId": "W05",
+      "parentWardNum": 5,
+      "parentWardName": "Ward 5 - Lakhvad & Gandhinagar Road East",
+      "locality": "Mehsana Lakhvad",
+      "color": "#DC2626",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.59906,
+        "lng": 72.40887
+      },
+      "radiusM": 450,
+      "areaKm2": 0.86,
+      "households": 1310,
+      "population": 5890,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.60222,
+          72.41267
+        ],
+        [
+          23.59006,
+          72.41267
+        ],
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.603,
+          72.403
+        ],
+        [
+          23.602,
+          72.412
+        ]
+      ]
+    },
+    {
+      "id": "B12",
+      "num": 12,
+      "code": "B12",
+      "name": "B12 - Para East & Market",
+      "nameGu": "બીટ B12 - પરા પૂર્વ અને બજાર",
+      "type": "urban",
+      "parentWardId": "W05",
+      "parentWardNum": 5,
+      "parentWardName": "Ward 5 - Lakhvad & Gandhinagar Road East",
+      "locality": "Para East & Market",
+      "color": "#DC2626",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.59403,
+        "lng": 72.4172
+      },
+      "radiusM": 450,
+      "areaKm2": 1.85,
+      "households": 1520,
+      "population": 6840,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.60222,
+          72.41267
+        ],
+        [
+          23.60544,
+          72.42233
+        ],
+        [
+          23.58542,
+          72.42233
+        ],
+        [
+          23.587,
+          72.416
+        ],
+        [
+          23.59006,
+          72.41267
+        ]
+      ]
+    },
+    {
+      "id": "B13",
+      "num": 13,
+      "code": "B13",
+      "name": "B13 - Gandhinagar Highway East",
+      "nameGu": "બીટ B13 - ગાંધીનગર હાઈવે પૂર્વ",
+      "type": "urban",
+      "parentWardId": "W05",
+      "parentWardNum": 5,
+      "parentWardName": "Ward 5 - Lakhvad & Gandhinagar Road East",
+      "locality": "Gandhinagar Highway East",
+      "color": "#DC2626",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.59597,
+        "lng": 72.42693
+      },
+      "radiusM": 450,
+      "areaKm2": 2.1,
+      "households": 1190,
+      "population": 5350,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.60544,
+          72.42233
+        ],
+        [
+          23.607,
+          72.427
         ],
         [
           23.599,
-          72.3955
+          72.431
         ],
         [
-          23.5995,
-          72.3865
+          23.583,
+          72.432
+        ],
+        [
+          23.58542,
+          72.42233
         ]
       ]
     },
     {
-      "id": "W06",
-      "num": 6,
-      "code": "MNP-W06",
-      "name": "Ward 6 - Rajmahal Road & Civil Hospital",
-      "nameGu": "વોર્ડ ૬ - રાજમહેલ રોડ અને સિવિલ હોસ્પિટલ",
+      "id": "B14",
+      "num": 14,
+      "code": "B14",
+      "name": "B14 - Rajmahal Road & Civil Hospital",
+      "nameGu": "બીટ B14 - રાજમહેલ રોડ અને સિવિલ હોસ્પિટલ",
       "type": "urban",
+      "parentWardId": "W06",
+      "parentWardNum": 6,
+      "parentWardName": "Ward 6 - Rajmahal Road, Civil Hospital & Pilaji Ganj",
+      "locality": "Rajmahal Road & Civil Hospital",
+      "color": "#06B6D4",
       "pinCode": "384001",
       "center": {
-        "lat": 23.595,
-        "lng": 72.4025
+        "lat": 23.59925,
+        "lng": 72.3999
       },
-      "radiusM": 1050,
-      "areaKm2": 1.65,
-      "households": 2740,
-      "population": 12450,
+      "radiusM": 450,
+      "areaKm2": 0.4,
+      "households": 1780,
+      "population": 8010,
+      "housingType": "mixed",
       "routeId": "RT-MHS-02",
       "inspectorId": "STF-INS-03",
-      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
       "inspectorPhone": "+91 98252 34003",
       "escalationTo": "STF-CO-01",
       "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
@@ -264,106 +766,840 @@
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.5995,
-          72.3965
+          23.6015,
+          72.396
         ],
         [
-          23.5995,
-          72.4095
+          23.6015,
+          72.40361
         ],
         [
-          23.5905,
-          72.4095
+          23.598,
+          72.404
         ],
         [
-          23.5905,
-          72.3965
+          23.596,
+          72.396
         ]
       ]
     },
     {
-      "id": "W07",
-      "num": 7,
-      "code": "MNP-W07",
-      "name": "Ward 7 - Dediyasan GIDC & Bypass Zone",
-      "nameGu": "વોર્ડ ૭ - દેદિયાસણ GIDC અને બાયપાસ ઝોન",
-      "type": "rural",
-      "pinCode": "384002",
+      "id": "B15",
+      "num": 15,
+      "code": "B15",
+      "name": "B15 - Pilaji Ganj & Station Core",
+      "nameGu": "બીટ B15 - પીલાજી ગંજ અને સ્ટેશન કોર",
+      "type": "urban",
+      "parentWardId": "W06",
+      "parentWardNum": 6,
+      "parentWardName": "Ward 6 - Rajmahal Road, Civil Hospital & Pilaji Ganj",
+      "locality": "Pilaji Ganj & Station Core",
+      "color": "#06B6D4",
+      "pinCode": "384001",
       "center": {
-        "lat": 23.5805,
-        "lng": 72.382
+        "lat": 23.60425,
+        "lng": 72.39965
       },
-      "radiusM": 1450,
-      "areaKm2": 3.1,
-      "households": 2290,
-      "population": 10500,
+      "radiusM": 450,
+      "areaKm2": 0.46,
+      "households": 1920,
+      "population": 8640,
+      "housingType": "flats",
       "routeId": "RT-MHS-02",
       "inspectorId": "STF-INS-03",
-      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
       "inspectorPhone": "+91 98252 34003",
-      "escalationTo": "STF-TDO-01",
-      "escalationName": "Shri B. R. Thakor (TDO Mehsana)",
-      "escalationPhone": "+91 98252 88002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.586,
-          72.374
+          23.6015,
+          72.396
         ],
         [
-          23.586,
-          72.391
+          23.607,
+          72.396
         ],
         [
-          23.5745,
-          72.391
+          23.607,
+          72.403
         ],
         [
-          23.5745,
-          72.374
+          23.6015,
+          72.40361
         ]
       ]
     },
     {
-      "id": "W08",
-      "num": 8,
-      "code": "MNP-W08",
-      "name": "Ward 8 - Palavasana & Dudhsagar Dairy Belt",
-      "nameGu": "વોર્ડ ૮ - પાલાવાસણા અને દૂધસાગર ડેરી વિસ્તાર",
-      "type": "rural",
+      "id": "B16",
+      "num": 16,
+      "code": "B16",
+      "name": "B16 - Airport & Modhera Road North",
+      "nameGu": "બીટ B16 - એરપોર્ટ અને મોઢેરા રોડ ઉત્તર",
+      "type": "urban",
+      "parentWardId": "W07",
+      "parentWardNum": 7,
+      "parentWardName": "Ward 7 - Modhera Road North & Airport Colony",
+      "locality": "Airport & Modhera Road North",
+      "color": "#EAB308",
       "pinCode": "384002",
       "center": {
-        "lat": 23.5845,
-        "lng": 72.404
+        "lat": 23.5995,
+        "lng": 72.387
       },
-      "radiusM": 1400,
-      "areaKm2": 2.9,
-      "households": 2610,
-      "population": 11900,
+      "radiusM": 450,
+      "areaKm2": 0.48,
+      "households": 1350,
+      "population": 6075,
+      "housingType": "colonies",
       "routeId": "RT-MHS-02",
       "inspectorId": "STF-INS-03",
-      "inspectorName": "Jigneshbhai Raval (Ward Inspector)",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
       "inspectorPhone": "+91 98252 34003",
-      "escalationTo": "STF-TDO-01",
-      "escalationName": "Shri B. R. Thakor (TDO Mehsana)",
-      "escalationPhone": "+91 98252 88002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
       "talukaId": "MHS-TAL",
       "polygon": [
         [
-          23.5905,
-          72.3955
+          23.603,
+          72.384
         ],
         [
-          23.5905,
-          72.4135
+          23.603,
+          72.39
         ],
         [
-          23.5785,
-          72.4135
+          23.596,
+          72.39
         ],
         [
-          23.5785,
-          72.3955
+          23.596,
+          72.384
+        ]
+      ]
+    },
+    {
+      "id": "B17",
+      "num": 17,
+      "code": "B17",
+      "name": "B17 - ONGC Colony North",
+      "nameGu": "બીટ B17 - ઓએનજીસી કોલોની ઉત્તર",
+      "type": "urban",
+      "parentWardId": "W07",
+      "parentWardNum": 7,
+      "parentWardName": "Ward 7 - Modhera Road North & Airport Colony",
+      "locality": "ONGC Colony North",
+      "color": "#EAB308",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.5995,
+        "lng": 72.393
+      },
+      "radiusM": 450,
+      "areaKm2": 0.48,
+      "households": 1480,
+      "population": 6660,
+      "housingType": "flats",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.603,
+          72.39
+        ],
+        [
+          23.603,
+          72.396
+        ],
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.596,
+          72.39
+        ]
+      ]
+    },
+    {
+      "id": "B18",
+      "num": 18,
+      "code": "B18",
+      "name": "B18 - T.B. Road & Station West",
+      "nameGu": "બીટ B18 - ટી.બી. રોડ અને સ્ટેશન પશ્ચિમ",
+      "type": "urban",
+      "parentWardId": "W08",
+      "parentWardNum": 8,
+      "parentWardName": "Ward 8 - T.B. Road & Brahmani Nagar",
+      "locality": "T.B. Road & Station West",
+      "color": "#A855F7",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.593,
+        "lng": 72.388
+      },
+      "radiusM": 450,
+      "areaKm2": 0.34,
+      "households": 1620,
+      "population": 7290,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.596,
+          72.386
+        ],
+        [
+          23.596,
+          72.3905
+        ],
+        [
+          23.59,
+          72.3905
+        ],
+        [
+          23.59,
+          72.385
+        ]
+      ]
+    },
+    {
+      "id": "B19",
+      "num": 19,
+      "code": "B19",
+      "name": "B19 - Brahmani Nagar",
+      "nameGu": "બીટ B19 - બ્રહ્માણી નગર",
+      "type": "urban",
+      "parentWardId": "W08",
+      "parentWardNum": 8,
+      "parentWardName": "Ward 8 - T.B. Road & Brahmani Nagar",
+      "locality": "Brahmani Nagar",
+      "color": "#A855F7",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.593,
+        "lng": 72.393
+      },
+      "radiusM": 450,
+      "areaKm2": 0.34,
+      "households": 1540,
+      "population": 6930,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-02",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.596,
+          72.3905
+        ],
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.59,
+          72.395
+        ],
+        [
+          23.59,
+          72.3905
+        ]
+      ]
+    },
+    {
+      "id": "B20",
+      "num": 20,
+      "code": "B20",
+      "name": "B20 - Modhera Char Rasta",
+      "nameGu": "બીટ B20 - મોઢેરા ચાર રસ્તા",
+      "type": "urban",
+      "parentWardId": "W09",
+      "parentWardNum": 9,
+      "parentWardName": "Ward 9 - Modhera Char Rasta & Samrat Nagar",
+      "locality": "Modhera Char Rasta",
+      "color": "#22C55E",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.58854,
+        "lng": 72.37375
+      },
+      "radiusM": 450,
+      "areaKm2": 0.38,
+      "households": 1510,
+      "population": 6795,
+      "housingType": "flats",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.58417,
+          72.376
+        ],
+        [
+          23.585,
+          72.371
+        ],
+        [
+          23.588,
+          72.372
+        ]
+      ]
+    },
+    {
+      "id": "B21",
+      "num": 21,
+      "code": "B21",
+      "name": "B21 - ONGC Nagar South",
+      "nameGu": "બીટ B21 - ઓએનજીસી નગર દક્ષિણ",
+      "type": "urban",
+      "parentWardId": "W09",
+      "parentWardNum": 9,
+      "parentWardName": "Ward 9 - Modhera Char Rasta & Samrat Nagar",
+      "locality": "ONGC Nagar South",
+      "color": "#22C55E",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.59095,
+        "lng": 72.37783
+      },
+      "radiusM": 450,
+      "areaKm2": 0.66,
+      "households": 1440,
+      "population": 6480,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.5965,
+          72.381
+        ],
+        [
+          23.587,
+          72.381
+        ],
+        [
+          23.584,
+          72.377
+        ],
+        [
+          23.58417,
+          72.376
+        ]
+      ]
+    },
+    {
+      "id": "B22",
+      "num": 22,
+      "code": "B22",
+      "name": "B22 - Samrat Nagar West",
+      "nameGu": "બીટ B22 - સમ્રાટ નગર પશ્ચિમ",
+      "type": "urban",
+      "parentWardId": "W09",
+      "parentWardNum": 9,
+      "parentWardName": "Ward 9 - Modhera Char Rasta & Samrat Nagar",
+      "locality": "Samrat Nagar West",
+      "color": "#22C55E",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.59238,
+        "lng": 72.38325
+      },
+      "radiusM": 450,
+      "areaKm2": 0.39,
+      "households": 1290,
+      "population": 5805,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-01",
+      "inspectorName": "Rameshbhai Chaudhri (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34001",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.5965,
+          72.381
+        ],
+        [
+          23.596,
+          72.386
+        ],
+        [
+          23.59,
+          72.385
+        ],
+        [
+          23.587,
+          72.381
+        ]
+      ]
+    },
+    {
+      "id": "B23",
+      "num": 23,
+      "code": "B23",
+      "name": "B23 - Dediyasan GIDC Industrial",
+      "nameGu": "બીટ B23 - દેદિયાસણ GIDC ઔદ્યોગિક",
+      "type": "rural",
+      "parentWardId": "W10",
+      "parentWardNum": 10,
+      "parentWardName": "Ward 10 - Dediyasan GIDC & Palavasana West",
+      "locality": "Dediyasan GIDC Industrial",
+      "color": "#0EA5E9",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.58022,
+        "lng": 72.3706
+      },
+      "radiusM": 450,
+      "areaKm2": 1.31,
+      "households": 980,
+      "population": 4410,
+      "housingType": "industrial",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.585,
+          72.363
+        ],
+        [
+          23.585,
+          72.371
+        ],
+        [
+          23.58425,
+          72.3755
+        ],
+        [
+          23.57383,
+          72.3755
+        ],
+        [
+          23.573,
+          72.368
+        ]
+      ]
+    },
+    {
+      "id": "B24",
+      "num": 24,
+      "code": "B24",
+      "name": "B24 - Palavasana West & SH-19",
+      "nameGu": "બીટ B24 - પલાવાસણા પશ્ચિમ અને SH-19",
+      "type": "rural",
+      "parentWardId": "W10",
+      "parentWardNum": 10,
+      "parentWardName": "Ward 10 - Dediyasan GIDC & Palavasana West",
+      "locality": "Palavasana West & SH-19",
+      "color": "#0EA5E9",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.58082,
+        "lng": 72.3804
+      },
+      "radiusM": 450,
+      "areaKm2": 1.4,
+      "households": 1150,
+      "population": 5175,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.58425,
+          72.3755
+        ],
+        [
+          23.584,
+          72.377
+        ],
+        [
+          23.587,
+          72.388
+        ],
+        [
+          23.575,
+          72.386
+        ],
+        [
+          23.57383,
+          72.3755
+        ]
+      ]
+    },
+    {
+      "id": "B25",
+      "num": 25,
+      "code": "B25",
+      "name": "B25 - Toranwali Chowk",
+      "nameGu": "બીટ B25 - તોરણવાળી ચોક",
+      "type": "urban",
+      "parentWardId": "W11",
+      "parentWardNum": 11,
+      "parentWardName": "Ward 11 - Toranwali Chowk & ST Road South",
+      "locality": "Toranwali Chowk",
+      "color": "#16A34A",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.59128,
+        "lng": 72.3954
+      },
+      "radiusM": 450,
+      "areaKm2": 0.29,
+      "households": 1690,
+      "population": 7605,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.59638,
+          72.3975
+        ],
+        [
+          23.587,
+          72.3975
+        ],
+        [
+          23.587,
+          72.391
+        ],
+        [
+          23.59,
+          72.395
+        ]
+      ]
+    },
+    {
+      "id": "B26",
+      "num": 26,
+      "code": "B26",
+      "name": "B26 - ST Road & Para South",
+      "nameGu": "બીટ B26 - ST રોડ અને પરા દક્ષિણ",
+      "type": "urban",
+      "parentWardId": "W11",
+      "parentWardNum": 11,
+      "parentWardName": "Ward 11 - Toranwali Chowk & ST Road South",
+      "locality": "ST Road & Para South",
+      "color": "#16A34A",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.5921,
+        "lng": 72.40025
+      },
+      "radiusM": 450,
+      "areaKm2": 0.63,
+      "households": 1580,
+      "population": 7110,
+      "housingType": "flats",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-CO-01",
+      "escalationName": "Smt. Hetalben Patel (Chief Officer, MNP)",
+      "escalationPhone": "+91 98252 99001",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.59638,
+          72.3975
+        ],
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.587,
+          72.402
+        ],
+        [
+          23.587,
+          72.3975
+        ]
+      ]
+    },
+    {
+      "id": "B27",
+      "num": 27,
+      "code": "B27",
+      "name": "B27 - Palavasana East & NH68",
+      "nameGu": "બીટ B27 - પલાવાસણા પૂર્વ અને NH68",
+      "type": "rural",
+      "parentWardId": "W12",
+      "parentWardNum": 12,
+      "parentWardName": "Ward 12 - Palavasana East & Hetuva",
+      "locality": "Palavasana East & NH68",
+      "color": "#15803D",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.57741,
+        "lng": 72.3906
+      },
+      "radiusM": 450,
+      "areaKm2": 2.29,
+      "households": 1320,
+      "population": 5940,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.587,
+          72.388
+        ],
+        [
+          23.587,
+          72.3975
+        ],
+        [
+          23.56807,
+          72.3975
+        ],
+        [
+          23.57,
+          72.384
+        ],
+        [
+          23.575,
+          72.386
+        ]
+      ]
+    },
+    {
+      "id": "B28",
+      "num": 28,
+      "code": "B28",
+      "name": "B28 - Hetuva & Bypass South",
+      "nameGu": "બીટ B28 - હેતુવા અને બાયપાસ દક્ષિણ",
+      "type": "rural",
+      "parentWardId": "W12",
+      "parentWardNum": 12,
+      "parentWardName": "Ward 12 - Palavasana East & Hetuva",
+      "locality": "Hetuva & Bypass South",
+      "color": "#15803D",
+      "pinCode": "384002",
+      "center": {
+        "lat": 23.57721,
+        "lng": 72.4012
+      },
+      "radiusM": 450,
+      "areaKm2": 1.76,
+      "households": 1140,
+      "population": 5130,
+      "housingType": "colonies",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-03",
+      "inspectorName": "Meenaben Parmar (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34003",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.587,
+          72.3975
+        ],
+        [
+          23.587,
+          72.402
+        ],
+        [
+          23.576,
+          72.411
+        ],
+        [
+          23.568,
+          72.398
+        ],
+        [
+          23.56807,
+          72.3975
+        ]
+      ]
+    },
+    {
+      "id": "B29",
+      "num": 29,
+      "code": "B29",
+      "name": "B29 - Kukas & Dudhsagar Dairy",
+      "nameGu": "બીટ B29 - કુકસ અને દૂધસાગર ડેરી",
+      "type": "rural",
+      "parentWardId": "W13",
+      "parentWardNum": 13,
+      "parentWardName": "Ward 13 - Kukas & Dudhsagar Dairy Belt",
+      "locality": "Kukas & Dudhsagar Dairy",
+      "color": "#DB2777",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.581,
+        "lng": 72.41461
+      },
+      "radiusM": 450,
+      "areaKm2": 1.74,
+      "households": 1460,
+      "population": 6570,
+      "housingType": "mixed",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.586,
+          72.41825
+        ],
+        [
+          23.583,
+          72.425
+        ],
+        [
+          23.574,
+          72.416
+        ],
+        [
+          23.576,
+          72.411
+        ],
+        [
+          23.586,
+          72.40282
+        ]
+      ]
+    },
+    {
+      "id": "B30",
+      "num": 30,
+      "code": "B30",
+      "name": "B30 - NH68 East & Industrial",
+      "nameGu": "બીટ B30 - NH68 પૂર્વ અને ઔદ્યોગિક",
+      "type": "rural",
+      "parentWardId": "W13",
+      "parentWardNum": 13,
+      "parentWardName": "Ward 13 - Kukas & Dudhsagar Dairy Belt",
+      "locality": "NH68 East & Industrial",
+      "color": "#DB2777",
+      "pinCode": "384001",
+      "center": {
+        "lat": 23.5888,
+        "lng": 72.40861
+      },
+      "radiusM": 450,
+      "areaKm2": 1.04,
+      "households": 1210,
+      "population": 5445,
+      "housingType": "industrial",
+      "routeId": "RT-MHS-03",
+      "inspectorId": "STF-INS-02",
+      "inspectorName": "Kiranbhai Prajapati (Beat Inspector)",
+      "inspectorPhone": "+91 98252 34002",
+      "escalationTo": "STF-TDO-01",
+      "escalationName": "Shri B. R. Thakor (TDO, Mehsana)",
+      "escalationPhone": "+91 98252 99002",
+      "talukaId": "MHS-TAL",
+      "polygon": [
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.587,
+          72.416
+        ],
+        [
+          23.586,
+          72.41825
+        ],
+        [
+          23.586,
+          72.40282
+        ],
+        [
+          23.587,
+          72.402
         ]
       ]
     }
@@ -375,8 +1611,14 @@
       "name": "Rameshbhai Chaudhri",
       "role": "inspector",
       "wardIds": [
-        "W01",
-        "W02"
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B20",
+        "B21",
+        "B22"
       ],
       "talukaId": "MHS-TAL",
       "phone": "+91 98252 34001"
@@ -387,9 +1629,18 @@
       "name": "Kiranbhai Prajapati",
       "role": "inspector",
       "wardIds": [
-        "W03",
-        "W04",
-        "W05"
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B25",
+        "B26",
+        "B29",
+        "B30"
       ],
       "talukaId": "MHS-TAL",
       "phone": "+91 98252 34002"
@@ -400,9 +1651,16 @@
       "name": "Jigneshbhai Raval",
       "role": "inspector",
       "wardIds": [
-        "W06",
-        "W07",
-        "W08"
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B23",
+        "B24",
+        "B27",
+        "B28"
       ],
       "talukaId": "MHS-TAL",
       "phone": "+91 98252 34003"
@@ -413,12 +1671,30 @@
       "name": "Smt. Hetalben Patel (Chief Officer, Mehsana Nagarpalika)",
       "role": "chief_officer",
       "wardIds": [
-        "W01",
-        "W02",
-        "W03",
-        "W04",
-        "W05",
-        "W06"
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B25",
+        "B26"
       ],
       "talukaId": "MHS-TAL",
       "phone": "+91 98252 99001"
@@ -429,8 +1705,12 @@
       "name": "Shri B. R. Thakor (TDO Mehsana)",
       "role": "tdo",
       "wardIds": [
-        "W07",
-        "W08"
+        "B23",
+        "B24",
+        "B27",
+        "B28",
+        "B29",
+        "B30"
       ],
       "talukaId": "MHS-TAL",
       "phone": "+91 98252 88002"
@@ -440,7 +1720,38 @@
       "authUid": "uid_mhs_ddo_01",
       "name": "Shri M. S. Chauhan, IAS (DDO Mehsana District)",
       "role": "ddo",
-      "wardIds": [],
+      "wardIds": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19",
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "B26",
+        "B27",
+        "B28",
+        "B29",
+        "B30"
+      ],
       "talukaId": "mehsana_district",
       "phone": "02762-222200"
     }
@@ -551,139 +1862,283 @@
   "routes": [
     {
       "id": "RT-MHS-01",
-      "name": "Mehsana West & Central Ring (Radhanpur Rd -> Modhera Rd -> T.B. Rd -> Visnagar Link)",
+      "name": "North-West Mehsana Swirl (B1–B10)",
       "wardIds": [
-        "W01",
-        "W02",
-        "W04",
-        "W03"
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10"
       ],
-      "scheduledStartTime": "07:00",
-      "vanId": "VAN-01",
+      "scheduledStartTime": "07:00 AM",
+      "vanId": "VAN-MHS-01",
       "vanPlate": "GJ-02-GV-2401",
       "driverId": "DRV-MHS-01",
-      "totalDistanceKm": 11.4,
-      "estimatedDuration": "1 h 45 min",
+      "totalDistanceKm": 14.2,
+      "estimatedDuration": "3h 30m",
       "waypoints": [
         {
-          "lat": 23.6085,
-          "lng": 72.379,
-          "label": "Nagalpur Cross Rd (W01)"
-        },
-        {
-          "lat": 23.6042,
-          "lng": 72.3778,
-          "label": "Radhanpur Highway Circle"
-        },
-        {
-          "lat": 23.5978,
-          "lng": 72.3775,
-          "label": "Modhera Cross Road"
-        },
-        {
-          "lat": 23.5915,
-          "lng": 72.3785,
-          "label": "ONGC Nagar Gate (W02)"
-        },
-        {
+          "seq": 1,
+          "wardId": "B1",
+          "label": "B1 (Radhanpur Road North)",
           "lat": 23.5928,
-          "lng": 72.3858,
-          "label": "Brahmani Nagar Corner"
+          "lng": 72.36987
         },
         {
-          "lat": 23.5945,
-          "lng": 72.3915,
-          "label": "T.B. Hospital Road (W04)"
+          "seq": 2,
+          "wardId": "B2",
+          "label": "B2 (Nagalpur Village & Societies)",
+          "lat": 23.60229,
+          "lng": 72.3732
         },
         {
-          "lat": 23.5985,
-          "lng": 72.3965,
-          "label": "Pilaji Ganj Market"
+          "seq": 3,
+          "wardId": "B3",
+          "label": "B3 (Mehsana Bypass West)",
+          "lat": 23.6128,
+          "lng": 72.37821
         },
         {
-          "lat": 23.6035,
-          "lng": 72.4025,
-          "label": "Visnagar Link Road (W03)"
+          "seq": 4,
+          "wardId": "B4",
+          "label": "B4 (Ramosana Cross Road)",
+          "lat": 23.61,
+          "lng": 72.38929
         },
         {
-          "lat": 23.6062,
-          "lng": 72.391,
-          "label": "Station North Flyover"
+          "seq": 5,
+          "wardId": "B5",
+          "label": "B5 (Tadeti & SH-41A Belt)",
+          "lat": 23.62017,
+          "lng": 72.38874
+        },
+        {
+          "seq": 6,
+          "wardId": "B6",
+          "label": "B6 (Tavadiya & North Highway)",
+          "lat": 23.6118,
+          "lng": 72.40366
+        },
+        {
+          "seq": 7,
+          "wardId": "B7",
+          "label": "B7 (Visnagar Road North)",
+          "lat": 23.62317,
+          "lng": 72.40271
+        },
+        {
+          "seq": 8,
+          "wardId": "B8",
+          "label": "B8 (Visnagar Link Road)",
+          "lat": 23.60802,
+          "lng": 72.4078
+        },
+        {
+          "seq": 9,
+          "wardId": "B9",
+          "label": "B9 (Akshardham Township)",
+          "lat": 23.61099,
+          "lng": 72.41357
+        },
+        {
+          "seq": 10,
+          "wardId": "B10",
+          "label": "B10 (Chitrodipura Road)",
+          "lat": 23.61221,
+          "lng": 72.42275
         }
       ]
     },
     {
       "id": "RT-MHS-02",
-      "name": "Mehsana Heritage & Industrial Corridor (Toranwali -> Rajmahal -> Palavasana -> Dediyasan)",
+      "name": "Central & East Core Swirl (B11–B19)",
       "wardIds": [
-        "W05",
-        "W06",
-        "W08",
-        "W07"
+        "B11",
+        "B12",
+        "B13",
+        "B14",
+        "B15",
+        "B16",
+        "B17",
+        "B18",
+        "B19"
       ],
-      "scheduledStartTime": "07:30",
-      "vanId": "VAN-02",
+      "scheduledStartTime": "07:15 AM",
+      "vanId": "VAN-MHS-02",
       "vanPlate": "GJ-02-GV-2402",
       "driverId": "DRV-MHS-02",
-      "totalDistanceKm": 13.8,
-      "estimatedDuration": "2 h 05 min",
+      "totalDistanceKm": 12.8,
+      "estimatedDuration": "3h 15m",
       "waypoints": [
         {
-          "lat": 23.601,
-          "lng": 72.391,
-          "label": "Toranwali Chowk (W05)"
+          "seq": 1,
+          "wardId": "B11",
+          "label": "B11 (Mehsana Lakhvad)",
+          "lat": 23.59906,
+          "lng": 72.40887
         },
         {
-          "lat": 23.595,
-          "lng": 72.4025,
-          "label": "Rajmahal Civil Hospital (W06)"
+          "seq": 2,
+          "wardId": "B12",
+          "label": "B12 (Para East & Market)",
+          "lat": 23.59403,
+          "lng": 72.4172
         },
         {
-          "lat": 23.5845,
-          "lng": 72.404,
-          "label": "Dudhsagar Dairy / Palavasana (W08)"
+          "seq": 3,
+          "wardId": "B13",
+          "label": "B13 (Gandhinagar Highway East)",
+          "lat": 23.59597,
+          "lng": 72.42693
         },
         {
-          "lat": 23.5805,
-          "lng": 72.382,
-          "label": "Dediyasan GIDC (W07)"
+          "seq": 4,
+          "wardId": "B14",
+          "label": "B14 (Rajmahal Road & Civil Hospital)",
+          "lat": 23.59925,
+          "lng": 72.3999
+        },
+        {
+          "seq": 5,
+          "wardId": "B15",
+          "label": "B15 (Pilaji Ganj & Station Core)",
+          "lat": 23.60425,
+          "lng": 72.39965
+        },
+        {
+          "seq": 6,
+          "wardId": "B16",
+          "label": "B16 (Airport & Modhera Road North)",
+          "lat": 23.5995,
+          "lng": 72.387
+        },
+        {
+          "seq": 7,
+          "wardId": "B17",
+          "label": "B17 (ONGC Colony North)",
+          "lat": 23.5995,
+          "lng": 72.393
+        },
+        {
+          "seq": 8,
+          "wardId": "B18",
+          "label": "B18 (T.B. Road & Station West)",
+          "lat": 23.593,
+          "lng": 72.388
+        },
+        {
+          "seq": 9,
+          "wardId": "B19",
+          "label": "B19 (Brahmani Nagar)",
+          "lat": 23.593,
+          "lng": 72.393
         }
       ]
     },
     {
-      "id": "RT-MHS-BULK",
-      "name": "On-Demand Bulk & Event Waste Dispatch Fleet",
+      "id": "RT-MHS-03",
+      "name": "South & GIDC Belt Swirl (B20–B30)",
       "wardIds": [
-        "W01",
-        "W02",
-        "W03",
-        "W04",
-        "W05",
-        "W06",
-        "W07",
-        "W08"
+        "B20",
+        "B21",
+        "B22",
+        "B23",
+        "B24",
+        "B25",
+        "B26",
+        "B27",
+        "B28",
+        "B29",
+        "B30"
       ],
-      "scheduledStartTime": "08:00",
+      "scheduledStartTime": "07:30 AM",
       "vanId": "VAN-BULK-01",
       "vanPlate": "GJ-02-BW-2403",
       "driverId": "DRV-MHS-03",
-      "totalDistanceKm": 18.0,
-      "estimatedDuration": "On-Demand",
+      "totalDistanceKm": 16.5,
+      "estimatedDuration": "3h 45m",
       "waypoints": [
         {
-          "lat": 23.6,
-          "lng": 72.4,
-          "label": "Mehsana Nagarpalika Yard"
+          "seq": 1,
+          "wardId": "B20",
+          "label": "B20 (Modhera Char Rasta)",
+          "lat": 23.58854,
+          "lng": 72.37375
         },
         {
-          "lat": 23.5915,
-          "lng": 72.3785,
-          "label": "Modhera Road Zone"
+          "seq": 2,
+          "wardId": "B21",
+          "label": "B21 (ONGC Nagar South)",
+          "lat": 23.59095,
+          "lng": 72.37783
         },
         {
-          "lat": 23.6085,
-          "lng": 72.379,
-          "label": "Radhanpur Road Zone"
+          "seq": 3,
+          "wardId": "B22",
+          "label": "B22 (Samrat Nagar West)",
+          "lat": 23.59238,
+          "lng": 72.38325
+        },
+        {
+          "seq": 4,
+          "wardId": "B23",
+          "label": "B23 (Dediyasan GIDC Industrial)",
+          "lat": 23.58022,
+          "lng": 72.3706
+        },
+        {
+          "seq": 5,
+          "wardId": "B24",
+          "label": "B24 (Palavasana West & SH-19)",
+          "lat": 23.58082,
+          "lng": 72.3804
+        },
+        {
+          "seq": 6,
+          "wardId": "B25",
+          "label": "B25 (Toranwali Chowk)",
+          "lat": 23.59128,
+          "lng": 72.3954
+        },
+        {
+          "seq": 7,
+          "wardId": "B26",
+          "label": "B26 (ST Road & Para South)",
+          "lat": 23.5921,
+          "lng": 72.40025
+        },
+        {
+          "seq": 8,
+          "wardId": "B27",
+          "label": "B27 (Palavasana East & NH68)",
+          "lat": 23.57741,
+          "lng": 72.3906
+        },
+        {
+          "seq": 9,
+          "wardId": "B28",
+          "label": "B28 (Hetuva & Bypass South)",
+          "lat": 23.57721,
+          "lng": 72.4012
+        },
+        {
+          "seq": 10,
+          "wardId": "B29",
+          "label": "B29 (Kukas & Dudhsagar Dairy)",
+          "lat": 23.581,
+          "lng": 72.41461
+        },
+        {
+          "seq": 11,
+          "wardId": "B30",
+          "label": "B30 (NH68 East & Industrial)",
+          "lat": 23.5888,
+          "lng": 72.40861
         }
       ]
     }
@@ -771,7 +2226,7 @@
         "lat": 23.6041,
         "lng": 72.4018
       },
-      "wardId": "W03",
+      "wardId": "B8",
       "address": "Near Pilaji Ganj Main Gate, Visnagar Link Road, Mehsana 384001",
       "createdAt": "2026-12-16T08:20:00+05:30",
       "status": "received",
@@ -794,7 +2249,7 @@
         "lat": 23.5948,
         "lng": 72.3908
       },
-      "wardId": "W04",
+      "wardId": "B19",
       "address": "Opposite Brahmani Mata Temple, T.B. Road, Mehsana 384002",
       "createdAt": "2026-12-15T09:30:00+05:30",
       "status": "pending_verification",
@@ -826,7 +2281,7 @@
         "lat": 23.6092,
         "lng": 72.3782
       },
-      "wardId": "W01",
+      "wardId": "B2",
       "address": "Nagalpur College Circle, Radhanpur Road, Mehsana 384002",
       "createdAt": "2026-12-15T11:15:00+05:30",
       "status": "assigned",
@@ -850,7 +2305,7 @@
         "lat": 23.5912,
         "lng": 72.3779
       },
-      "wardId": "W02",
+      "wardId": "B17",
       "address": "Near ONGC Nagar Bus Stand, Modhera Road, Mehsana 384002",
       "createdAt": "2026-12-12T10:10:00+05:30",
       "status": "resolved",
@@ -878,7 +2333,7 @@
         "lat": 23.6008,
         "lng": 72.3905
       },
-      "wardId": "W05",
+      "wardId": "B25",
       "address": "Toranwali Chowk Inner Lane, Mehsana 384001",
       "createdAt": "2026-12-11T09:25:00+05:30",
       "status": "reopened",
@@ -1064,7 +2519,7 @@
   "extraVanRequests": [
     {
       "id": "EVR-MHS-001",
-      "wardId": "W07",
+      "wardId": "B23",
       "wardName": "Ward 7 - Dediyasan GIDC & Bypass Zone",
       "locality": "Dediyasan Industrial & Workers Housing Extension",
       "requestedByDeviceId": "DEV-MHS-1089",
@@ -1077,7 +2532,7 @@
     },
     {
       "id": "EVR-MHS-002",
-      "wardId": "W01",
+      "wardId": "B2",
       "wardName": "Ward 1 - Radhanpur Road & Nagalpur",
       "locality": "New Nagalpur Outer Row Houses",
       "requestedByDeviceId": "DEV-MHS-1012",
@@ -1184,9 +2639,9 @@
       "totalWards": 8,
       "totalVans": 3,
       "totalDrivers": 3,
-      "totalHouseholdsServed": 25160,
+      "totalHouseholdsServed": 42650,
       "avgCollectionRatePct": 93.1,
-      "totalWasteCollectedTons30d": 1260.0,
+      "totalWasteCollectedTons30d": 1260,
       "totalComplaints30d": 387,
       "totalResolved30d": 379,
       "avgSlaCompliancePct": 93.8,
@@ -1196,68 +2651,184 @@
     },
     "wardBreakdown": [
       {
-        "wardId": "W01",
-        "collectionRatePct": 93.4,
-        "avgRating": 4.4,
-        "complaints30d": 48,
-        "resolved30d": 45,
-        "slaPct": 93.8
+        "wardId": "B1",
+        "slaPct": 90,
+        "collectionRatePct": 89,
+        "avgRating": 4.1
       },
       {
-        "wardId": "W02",
-        "collectionRatePct": 95.8,
-        "avgRating": 4.7,
-        "complaints30d": 39,
-        "resolved30d": 38,
-        "slaPct": 97.4
+        "wardId": "B2",
+        "slaPct": 97.3,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.4
       },
       {
-        "wardId": "W03",
-        "collectionRatePct": 96.2,
-        "avgRating": 4.8,
-        "complaints30d": 52,
-        "resolved30d": 50,
-        "slaPct": 96.1
+        "wardId": "B3",
+        "slaPct": 95.6,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.7
       },
       {
-        "wardId": "W04",
-        "collectionRatePct": 92.1,
-        "avgRating": 4.3,
-        "complaints30d": 41,
-        "resolved30d": 38,
-        "slaPct": 92.7
+        "wardId": "B4",
+        "slaPct": 93,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.2
       },
       {
-        "wardId": "W05",
-        "collectionRatePct": 91.5,
-        "avgRating": 4.2,
-        "complaints30d": 44,
-        "resolved30d": 40,
-        "slaPct": 90.9
+        "wardId": "B5",
+        "slaPct": 91.3,
+        "collectionRatePct": 89,
+        "avgRating": 4.5
       },
       {
-        "wardId": "W06",
-        "collectionRatePct": 94.9,
-        "avgRating": 4.6,
-        "complaints30d": 33,
-        "resolved30d": 32,
-        "slaPct": 96.9
+        "wardId": "B6",
+        "slaPct": 98.6,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.8
       },
       {
-        "wardId": "W07",
-        "collectionRatePct": 88.2,
-        "avgRating": 3.8,
-        "complaints30d": 37,
-        "resolved30d": 32,
-        "slaPct": 86.5
+        "wardId": "B7",
+        "slaPct": 96,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.3
       },
       {
-        "wardId": "W08",
-        "collectionRatePct": 90.6,
-        "avgRating": 4.1,
-        "complaints30d": 35,
-        "resolved30d": 32,
-        "slaPct": 91.4
+        "wardId": "B8",
+        "slaPct": 94.3,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.6
+      },
+      {
+        "wardId": "B9",
+        "slaPct": 92.6,
+        "collectionRatePct": 89,
+        "avgRating": 4.1
+      },
+      {
+        "wardId": "B10",
+        "slaPct": 90,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.4
+      },
+      {
+        "wardId": "B11",
+        "slaPct": 97.3,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.7
+      },
+      {
+        "wardId": "B12",
+        "slaPct": 95.6,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.2
+      },
+      {
+        "wardId": "B13",
+        "slaPct": 93,
+        "collectionRatePct": 89,
+        "avgRating": 4.5
+      },
+      {
+        "wardId": "B14",
+        "slaPct": 91.3,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.8
+      },
+      {
+        "wardId": "B15",
+        "slaPct": 98.6,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.3
+      },
+      {
+        "wardId": "B16",
+        "slaPct": 96,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.6
+      },
+      {
+        "wardId": "B17",
+        "slaPct": 94.3,
+        "collectionRatePct": 89,
+        "avgRating": 4.1
+      },
+      {
+        "wardId": "B18",
+        "slaPct": 92.6,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.4
+      },
+      {
+        "wardId": "B19",
+        "slaPct": 90,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.7
+      },
+      {
+        "wardId": "B20",
+        "slaPct": 97.3,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.2
+      },
+      {
+        "wardId": "B21",
+        "slaPct": 95.6,
+        "collectionRatePct": 89,
+        "avgRating": 4.5
+      },
+      {
+        "wardId": "B22",
+        "slaPct": 93,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.8
+      },
+      {
+        "wardId": "B23",
+        "slaPct": 91.3,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.3
+      },
+      {
+        "wardId": "B24",
+        "slaPct": 98.6,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.6
+      },
+      {
+        "wardId": "B25",
+        "slaPct": 96,
+        "collectionRatePct": 89,
+        "avgRating": 4.1
+      },
+      {
+        "wardId": "B26",
+        "slaPct": 94.3,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.4
+      },
+      {
+        "wardId": "B27",
+        "slaPct": 92.6,
+        "collectionRatePct": 89.4,
+        "avgRating": 4.7
+      },
+      {
+        "wardId": "B28",
+        "slaPct": 90,
+        "collectionRatePct": 94.6,
+        "avgRating": 4.2
+      },
+      {
+        "wardId": "B29",
+        "slaPct": 97.3,
+        "collectionRatePct": 89,
+        "avgRating": 4.5
+      },
+      {
+        "wardId": "B30",
+        "slaPct": 95.6,
+        "collectionRatePct": 94.2,
+        "avgRating": 4.8
       }
     ],
     "dailySeries": [
@@ -1265,10 +2836,10 @@
         "date": "2026-11-17",
         "collectionRatePct": 89.5,
         "totalWasteTons": 38.5,
-        "segregatedWastePct": 72.0,
+        "segregatedWastePct": 72,
         "complaintsLogged": 10,
         "complaintsResolved": 10,
-        "slaCompliancePct": 91.0,
+        "slaCompliancePct": 91,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1281,7 +2852,7 @@
         "segregatedWastePct": 73.3,
         "complaintsLogged": 13,
         "complaintsResolved": 12,
-        "slaCompliancePct": 92.0,
+        "slaCompliancePct": 92,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1294,7 +2865,7 @@
         "segregatedWastePct": 74.6,
         "complaintsLogged": 16,
         "complaintsResolved": 16,
-        "slaCompliancePct": 93.0,
+        "slaCompliancePct": 93,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1307,7 +2878,7 @@
         "segregatedWastePct": 75.9,
         "complaintsLogged": 12,
         "complaintsResolved": 12,
-        "slaCompliancePct": 94.0,
+        "slaCompliancePct": 94,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1320,7 +2891,7 @@
         "segregatedWastePct": 77.2,
         "complaintsLogged": 15,
         "complaintsResolved": 15,
-        "slaCompliancePct": 95.0,
+        "slaCompliancePct": 95,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1328,12 +2899,12 @@
       },
       {
         "date": "2026-11-22",
-        "collectionRatePct": 95.0,
+        "collectionRatePct": 95,
         "totalWasteTons": 45.5,
         "segregatedWastePct": 78.5,
         "complaintsLogged": 11,
         "complaintsResolved": 10,
-        "slaCompliancePct": 96.0,
+        "slaCompliancePct": 96,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1346,7 +2917,7 @@
         "segregatedWastePct": 79.8,
         "complaintsLogged": 14,
         "complaintsResolved": 14,
-        "slaCompliancePct": 97.0,
+        "slaCompliancePct": 97,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1359,7 +2930,7 @@
         "segregatedWastePct": 81.1,
         "complaintsLogged": 10,
         "complaintsResolved": 10,
-        "slaCompliancePct": 91.0,
+        "slaCompliancePct": 91,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1372,7 +2943,7 @@
         "segregatedWastePct": 82.4,
         "complaintsLogged": 13,
         "complaintsResolved": 13,
-        "slaCompliancePct": 92.0,
+        "slaCompliancePct": 92,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1382,10 +2953,10 @@
         "date": "2026-11-26",
         "collectionRatePct": 90.6,
         "totalWasteTons": 42.7,
-        "segregatedWastePct": 72.0,
+        "segregatedWastePct": 72,
         "complaintsLogged": 16,
         "complaintsResolved": 15,
-        "slaCompliancePct": 93.0,
+        "slaCompliancePct": 93,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1398,7 +2969,7 @@
         "segregatedWastePct": 73.3,
         "complaintsLogged": 12,
         "complaintsResolved": 12,
-        "slaCompliancePct": 94.0,
+        "slaCompliancePct": 94,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1411,7 +2982,7 @@
         "segregatedWastePct": 74.6,
         "complaintsLogged": 15,
         "complaintsResolved": 15,
-        "slaCompliancePct": 95.0,
+        "slaCompliancePct": 95,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1424,7 +2995,7 @@
         "segregatedWastePct": 75.9,
         "complaintsLogged": 11,
         "complaintsResolved": 11,
-        "slaCompliancePct": 96.0,
+        "slaCompliancePct": 96,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1432,12 +3003,12 @@
       },
       {
         "date": "2026-11-30",
-        "collectionRatePct": 95.0,
+        "collectionRatePct": 95,
         "totalWasteTons": 39.9,
         "segregatedWastePct": 77.2,
         "complaintsLogged": 14,
         "complaintsResolved": 13,
-        "slaCompliancePct": 97.0,
+        "slaCompliancePct": 97,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1450,7 +3021,7 @@
         "segregatedWastePct": 78.5,
         "complaintsLogged": 10,
         "complaintsResolved": 10,
-        "slaCompliancePct": 91.0,
+        "slaCompliancePct": 91,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1463,7 +3034,7 @@
         "segregatedWastePct": 79.8,
         "complaintsLogged": 13,
         "complaintsResolved": 13,
-        "slaCompliancePct": 92.0,
+        "slaCompliancePct": 92,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1476,7 +3047,7 @@
         "segregatedWastePct": 81.1,
         "complaintsLogged": 16,
         "complaintsResolved": 16,
-        "slaCompliancePct": 93.0,
+        "slaCompliancePct": 93,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1489,7 +3060,7 @@
         "segregatedWastePct": 82.4,
         "complaintsLogged": 12,
         "complaintsResolved": 11,
-        "slaCompliancePct": 94.0,
+        "slaCompliancePct": 94,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1499,10 +3070,10 @@
         "date": "2026-12-05",
         "collectionRatePct": 91.7,
         "totalWasteTons": 38.5,
-        "segregatedWastePct": 72.0,
+        "segregatedWastePct": 72,
         "complaintsLogged": 15,
         "complaintsResolved": 15,
-        "slaCompliancePct": 95.0,
+        "slaCompliancePct": 95,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1515,7 +3086,7 @@
         "segregatedWastePct": 73.3,
         "complaintsLogged": 11,
         "complaintsResolved": 11,
-        "slaCompliancePct": 96.0,
+        "slaCompliancePct": 96,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1528,7 +3099,7 @@
         "segregatedWastePct": 74.6,
         "complaintsLogged": 14,
         "complaintsResolved": 14,
-        "slaCompliancePct": 97.0,
+        "slaCompliancePct": 97,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1536,12 +3107,12 @@
       },
       {
         "date": "2026-12-08",
-        "collectionRatePct": 95.0,
+        "collectionRatePct": 95,
         "totalWasteTons": 42.7,
         "segregatedWastePct": 75.9,
         "complaintsLogged": 10,
         "complaintsResolved": 9,
-        "slaCompliancePct": 91.0,
+        "slaCompliancePct": 91,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1554,7 +3125,7 @@
         "segregatedWastePct": 77.2,
         "complaintsLogged": 13,
         "complaintsResolved": 13,
-        "slaCompliancePct": 92.0,
+        "slaCompliancePct": 92,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1567,7 +3138,7 @@
         "segregatedWastePct": 78.5,
         "complaintsLogged": 16,
         "complaintsResolved": 16,
-        "slaCompliancePct": 93.0,
+        "slaCompliancePct": 93,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1580,7 +3151,7 @@
         "segregatedWastePct": 79.8,
         "complaintsLogged": 12,
         "complaintsResolved": 12,
-        "slaCompliancePct": 94.0,
+        "slaCompliancePct": 94,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1593,7 +3164,7 @@
         "segregatedWastePct": 81.1,
         "complaintsLogged": 15,
         "complaintsResolved": 14,
-        "slaCompliancePct": 95.0,
+        "slaCompliancePct": 95,
         "avgCitizenRating": 4.2,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1606,7 +3177,7 @@
         "segregatedWastePct": 82.4,
         "complaintsLogged": 11,
         "complaintsResolved": 11,
-        "slaCompliancePct": 96.0,
+        "slaCompliancePct": 96,
         "avgCitizenRating": 4.32,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
@@ -1616,10 +3187,10 @@
         "date": "2026-12-14",
         "collectionRatePct": 92.8,
         "totalWasteTons": 42.7,
-        "segregatedWastePct": 72.0,
+        "segregatedWastePct": 72,
         "complaintsLogged": 14,
         "complaintsResolved": 14,
-        "slaCompliancePct": 97.0,
+        "slaCompliancePct": 97,
         "avgCitizenRating": 4.44,
         "bulkBookingsCount": 1,
         "bulkBookingsRevenueInr": 550,
@@ -1632,7 +3203,7 @@
         "segregatedWastePct": 73.3,
         "complaintsLogged": 10,
         "complaintsResolved": 10,
-        "slaCompliancePct": 91.0,
+        "slaCompliancePct": 91,
         "avgCitizenRating": 4.56,
         "bulkBookingsCount": 2,
         "bulkBookingsRevenueInr": 1100,
@@ -1640,17 +3211,604 @@
       },
       {
         "date": "2026-12-16",
-        "collectionRatePct": 95.0,
+        "collectionRatePct": 95,
         "totalWasteTons": 45.5,
         "segregatedWastePct": 74.6,
         "complaintsLogged": 13,
         "complaintsResolved": 12,
-        "slaCompliancePct": 92.0,
+        "slaCompliancePct": 92,
         "avgCitizenRating": 4.68,
         "bulkBookingsCount": 3,
         "bulkBookingsRevenueInr": 1650,
         "activeVansCount": 3
       }
     ]
-  }
+  },
+  "municipalWards": [
+    {
+      "id": "W01",
+      "num": 1,
+      "name": "Ward 1 - Radhanpur Road & Nagalpur",
+      "nameGu": "વોર્ડ ૧ - રાધનપુર રોડ અને નાગલપુર",
+      "color": "#8B5CF6",
+      "center": {
+        "lat": 23.60288,
+        "lng": 72.3745
+      },
+      "areaKm2": 6.1,
+      "households": 4250,
+      "population": 19120,
+      "pinCode": "384002",
+      "beatIds": [
+        "B1",
+        "B2",
+        "B3"
+      ],
+      "polygon": [
+        [
+          23.621,
+          72.369
+        ],
+        [
+          23.616,
+          72.382
+        ],
+        [
+          23.609,
+          72.388
+        ],
+        [
+          23.603,
+          72.384
+        ],
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.588,
+          72.372
+        ],
+        [
+          23.585,
+          72.363
+        ],
+        [
+          23.604,
+          72.362
+        ]
+      ]
+    },
+    {
+      "id": "W02",
+      "num": 2,
+      "name": "Ward 2 - Ramosana & Tadeti",
+      "nameGu": "વોર્ડ ૨ - રામોસણા અને તડેતી",
+      "color": "#4ADE80",
+      "center": {
+        "lat": 23.61557,
+        "lng": 72.38886
+      },
+      "areaKm2": 2.78,
+      "households": 2620,
+      "population": 11790,
+      "pinCode": "384002",
+      "beatIds": [
+        "B4",
+        "B5"
+      ],
+      "polygon": [
+        [
+          23.628,
+          72.393
+        ],
+        [
+          23.622,
+          72.396
+        ],
+        [
+          23.607,
+          72.396
+        ],
+        [
+          23.603,
+          72.384
+        ],
+        [
+          23.609,
+          72.388
+        ],
+        [
+          23.616,
+          72.382
+        ],
+        [
+          23.624,
+          72.383
+        ]
+      ]
+    },
+    {
+      "id": "W03",
+      "num": 3,
+      "name": "Ward 3 - Tavadiya & Visnagar Road North",
+      "nameGu": "વોર્ડ ૩ - તાવડીયા અને વિસનગર રોડ ઉત્તર",
+      "color": "#2563EB",
+      "center": {
+        "lat": 23.61857,
+        "lng": 72.40286
+      },
+      "areaKm2": 3.26,
+      "households": 2980,
+      "population": 13410,
+      "pinCode": "384001",
+      "beatIds": [
+        "B6",
+        "B7"
+      ],
+      "polygon": [
+        [
+          23.63,
+          72.404
+        ],
+        [
+          23.625,
+          72.411
+        ],
+        [
+          23.614,
+          72.411
+        ],
+        [
+          23.607,
+          72.403
+        ],
+        [
+          23.604,
+          72.397
+        ],
+        [
+          23.622,
+          72.396
+        ],
+        [
+          23.628,
+          72.398
+        ]
+      ]
+    },
+    {
+      "id": "W04",
+      "num": 4,
+      "name": "Ward 4 - Visnagar Link Road & Akshardham",
+      "nameGu": "વોર્ડ ૪ - વિસનગર લિંક રોડ અને અક્ષરધામ",
+      "color": "#F97316",
+      "center": {
+        "lat": 23.61029,
+        "lng": 72.41343
+      },
+      "areaKm2": 3.38,
+      "households": 4320,
+      "population": 19430,
+      "pinCode": "384001",
+      "beatIds": [
+        "B8",
+        "B9",
+        "B10"
+      ],
+      "polygon": [
+        [
+          23.621,
+          72.412
+        ],
+        [
+          23.618,
+          72.426
+        ],
+        [
+          23.607,
+          72.427
+        ],
+        [
+          23.602,
+          72.412
+        ],
+        [
+          23.603,
+          72.403
+        ],
+        [
+          23.607,
+          72.403
+        ],
+        [
+          23.614,
+          72.411
+        ]
+      ]
+    },
+    {
+      "id": "W05",
+      "num": 5,
+      "name": "Ward 5 - Lakhvad & Gandhinagar Road East",
+      "nameGu": "વોર્ડ ૫ - લાખવડ અને ગાંધીનગર રોડ પૂર્વ",
+      "color": "#DC2626",
+      "center": {
+        "lat": 23.597,
+        "lng": 72.41786
+      },
+      "areaKm2": 4.81,
+      "households": 4020,
+      "population": 18080,
+      "pinCode": "384001",
+      "beatIds": [
+        "B11",
+        "B12",
+        "B13"
+      ],
+      "polygon": [
+        [
+          23.607,
+          72.427
+        ],
+        [
+          23.599,
+          72.431
+        ],
+        [
+          23.583,
+          72.432
+        ],
+        [
+          23.587,
+          72.416
+        ],
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.603,
+          72.403
+        ],
+        [
+          23.602,
+          72.412
+        ]
+      ]
+    },
+    {
+      "id": "W06",
+      "num": 6,
+      "name": "Ward 6 - Rajmahal Road, Civil Hospital & Pilaji Ganj",
+      "nameGu": "વોર્ડ ૬ - રાજમહેલ રોડ, સિવિલ હોસ્પિટલ અને પીલાજી ગંજ",
+      "color": "#06B6D4",
+      "center": {
+        "lat": 23.602,
+        "lng": 72.39975
+      },
+      "areaKm2": 0.86,
+      "households": 3700,
+      "population": 16650,
+      "pinCode": "384001",
+      "beatIds": [
+        "B14",
+        "B15"
+      ],
+      "polygon": [
+        [
+          23.607,
+          72.396
+        ],
+        [
+          23.607,
+          72.403
+        ],
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.596,
+          72.396
+        ]
+      ]
+    },
+    {
+      "id": "W07",
+      "num": 7,
+      "name": "Ward 7 - Modhera Road North & Airport Colony",
+      "nameGu": "વોર્ડ ૭ - મોઢેરા રોડ ઉત્તર અને એરપોર્ટ કોલોની",
+      "color": "#EAB308",
+      "center": {
+        "lat": 23.5995,
+        "lng": 72.39
+      },
+      "areaKm2": 0.96,
+      "households": 2830,
+      "population": 12735,
+      "pinCode": "384002",
+      "beatIds": [
+        "B16",
+        "B17"
+      ],
+      "polygon": [
+        [
+          23.603,
+          72.384
+        ],
+        [
+          23.603,
+          72.396
+        ],
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.596,
+          72.384
+        ]
+      ]
+    },
+    {
+      "id": "W08",
+      "num": 8,
+      "name": "Ward 8 - T.B. Road & Brahmani Nagar",
+      "nameGu": "વોર્ડ ૮ - ટી.બી. રોડ અને બ્રહ્માણી નગર",
+      "color": "#A855F7",
+      "center": {
+        "lat": 23.593,
+        "lng": 72.3905
+      },
+      "areaKm2": 0.68,
+      "households": 3160,
+      "population": 14220,
+      "pinCode": "384002",
+      "beatIds": [
+        "B18",
+        "B19"
+      ],
+      "polygon": [
+        [
+          23.596,
+          72.386
+        ],
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.59,
+          72.395
+        ],
+        [
+          23.59,
+          72.385
+        ]
+      ]
+    },
+    {
+      "id": "W09",
+      "num": 9,
+      "name": "Ward 9 - Modhera Char Rasta & Samrat Nagar",
+      "nameGu": "વોર્ડ ૯ - મોઢેરા ચાર રસ્તા અને સમ્રાટ નગર",
+      "color": "#22C55E",
+      "center": {
+        "lat": 23.59,
+        "lng": 72.37783
+      },
+      "areaKm2": 1.43,
+      "households": 4240,
+      "population": 19080,
+      "pinCode": "384002",
+      "beatIds": [
+        "B20",
+        "B21",
+        "B22"
+      ],
+      "polygon": [
+        [
+          23.597,
+          72.376
+        ],
+        [
+          23.596,
+          72.386
+        ],
+        [
+          23.59,
+          72.385
+        ],
+        [
+          23.584,
+          72.377
+        ],
+        [
+          23.585,
+          72.371
+        ],
+        [
+          23.588,
+          72.372
+        ]
+      ]
+    },
+    {
+      "id": "W10",
+      "num": 10,
+      "name": "Ward 10 - Dediyasan GIDC & Palavasana West",
+      "nameGu": "વોર્ડ ૧૦ - દેદિયાસણ GIDC અને પલાવાસણા પશ્ચિમ",
+      "color": "#0EA5E9",
+      "center": {
+        "lat": 23.5815,
+        "lng": 72.3755
+      },
+      "areaKm2": 2.71,
+      "households": 2130,
+      "population": 9585,
+      "pinCode": "384002",
+      "beatIds": [
+        "B23",
+        "B24"
+      ],
+      "polygon": [
+        [
+          23.585,
+          72.363
+        ],
+        [
+          23.585,
+          72.371
+        ],
+        [
+          23.584,
+          72.377
+        ],
+        [
+          23.587,
+          72.388
+        ],
+        [
+          23.575,
+          72.386
+        ],
+        [
+          23.573,
+          72.368
+        ]
+      ]
+    },
+    {
+      "id": "W11",
+      "num": 11,
+      "name": "Ward 11 - Toranwali Chowk & ST Road South",
+      "nameGu": "વોર્ડ ૧૧ - તોરણવાળી ચોક અને ST રોડ દક્ષિણ",
+      "color": "#16A34A",
+      "center": {
+        "lat": 23.5916,
+        "lng": 72.3976
+      },
+      "areaKm2": 0.92,
+      "households": 3270,
+      "population": 14715,
+      "pinCode": "384001",
+      "beatIds": [
+        "B25",
+        "B26"
+      ],
+      "polygon": [
+        [
+          23.596,
+          72.396
+        ],
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.587,
+          72.402
+        ],
+        [
+          23.587,
+          72.391
+        ],
+        [
+          23.59,
+          72.395
+        ]
+      ]
+    },
+    {
+      "id": "W12",
+      "num": 12,
+      "name": "Ward 12 - Palavasana East & Hetuva",
+      "nameGu": "વોર્ડ ૧૨ - પલાવાસણા પૂર્વ અને હેતુવા",
+      "color": "#15803D",
+      "center": {
+        "lat": 23.57717,
+        "lng": 72.39483
+      },
+      "areaKm2": 4.06,
+      "households": 2460,
+      "population": 11070,
+      "pinCode": "384002",
+      "beatIds": [
+        "B27",
+        "B28"
+      ],
+      "polygon": [
+        [
+          23.587,
+          72.388
+        ],
+        [
+          23.587,
+          72.402
+        ],
+        [
+          23.576,
+          72.411
+        ],
+        [
+          23.568,
+          72.398
+        ],
+        [
+          23.57,
+          72.384
+        ],
+        [
+          23.575,
+          72.386
+        ]
+      ]
+    },
+    {
+      "id": "W13",
+      "num": 13,
+      "name": "Ward 13 - Kukas & Dudhsagar Dairy Belt",
+      "nameGu": "વોર્ડ ૧૩ - કુકસ અને દૂધસાગર ડેરી વિસ્તાર",
+      "color": "#DB2777",
+      "center": {
+        "lat": 23.58417,
+        "lng": 72.41233
+      },
+      "areaKm2": 2.79,
+      "households": 2670,
+      "population": 12015,
+      "pinCode": "384001",
+      "beatIds": [
+        "B29",
+        "B30"
+      ],
+      "polygon": [
+        [
+          23.598,
+          72.404
+        ],
+        [
+          23.587,
+          72.416
+        ],
+        [
+          23.583,
+          72.425
+        ],
+        [
+          23.574,
+          72.416
+        ],
+        [
+          23.576,
+          72.411
+        ],
+        [
+          23.587,
+          72.402
+        ]
+      ]
+    }
+  ]
 }

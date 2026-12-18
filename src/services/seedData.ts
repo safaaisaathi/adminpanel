@@ -1,5 +1,6 @@
 import mehsanaData from '../data/mehsana_mock_data.json';
 import {
+  MunicipalWard,
   Ward,
   Van,
   Driver,
@@ -28,13 +29,36 @@ export const MEHSANA_DATA = mehsanaData;
 const toBeatLabel = (s: string) =>
   s.replace(/\bWards\b/g, 'Beats').replace(/\bWard\b/g, 'Beat').replace(/વોર્ડ/g, 'બીટ');
 
-// 1. BEATS (8 Mehsana Municipal Beats W01-W08)
-export const SEED_WARDS: Ward[] = mehsanaData.wards.map((w) => ({
+// 0. MUNICIPAL WARDS (13 Mehsana Municipal Wards W01-W13)
+export const SEED_MUNICIPAL_WARDS: MunicipalWard[] = (
+  (mehsanaData as any).municipalWards || []
+).map((mw: any) => ({
+  id: mw.id,
+  num: mw.num,
+  name: mw.name,
+  nameGu: mw.nameGu,
+  color: mw.color,
+  center: mw.center,
+  areaKm2: mw.areaKm2,
+  households: mw.households,
+  population: mw.population,
+  pinCode: mw.pinCode,
+  beatIds: mw.beatIds,
+  polygon: mw.polygon.map((pt: number[]) => [pt[0], pt[1]] as [number, number]),
+}));
+
+// 1. BEATS (30 Locality Beats B1-B30 inside the 13 Mehsana Wards)
+export const SEED_WARDS: Ward[] = mehsanaData.wards.map((w: any) => ({
   id: w.id,
-  name: toBeatLabel(w.name),
-  nameGu: toBeatLabel(w.nameGu),
+  name: w.name,
+  nameGu: w.nameGu,
   code: w.code,
   type: w.type as 'urban' | 'rural',
+  parentWardId: w.parentWardId,
+  parentWardNum: w.parentWardNum,
+  parentWardName: w.parentWardName,
+  locality: w.locality,
+  color: w.color,
   center: w.center,
   radiusM: w.radiusM,
   routeId: w.routeId,
@@ -50,14 +74,16 @@ export const SEED_WARDS: Ward[] = mehsanaData.wards.map((w) => ({
   inspectorPhone: w.inspectorPhone,
   escalationName: w.escalationName,
   escalationPhone: w.escalationPhone,
-  housingType: w.type === 'rural' ? 'colonies' : 'mixed',
-  polygon: w.polygon.map((pt) => [pt[0], pt[1]] as [number, number]),
-  createdDate: '16 Dec 2026',
+  housingType: w.housingType || (w.type === 'rural' ? 'colonies' : 'mixed'),
+  polygon: w.polygon.map((pt: number[]) => [pt[0], pt[1]] as [number, number]),
+  createdDate: '18 Dec 2026',
   createdBy: 'Mehsana Nagarpalika GIS',
   history: [
-    { date: '16 Dec 2026', action: 'Synced with Mehsana Master Dataset v2.0.0', user: 'Smt. Hetalben Patel' },
+    { date: '18 Dec 2026', action: `Mapped inside ${w.parentWardName || 'Mehsana Ward'} (v3.0.0)`, user: 'Smt. Hetalben Patel' },
   ],
 }));
+
+
 
 // 2. ROUTES (RT-MHS-01, RT-MHS-02, RT-MHS-BULK)
 export const SEED_ROUTES: Route[] = mehsanaData.routes.map((r) => ({
@@ -159,12 +185,12 @@ export const SEED_STAFF: Staff[] = [
     phone: s.phone,
     jurisdiction:
       s.role === 'ddo'
-        ? 'Mehsana District (All Wards)'
+        ? 'Mehsana District (All 13 Wards · B1–B30)'
         : s.role === 'chief_officer'
-        ? 'Mehsana Nagarpalika (W01–W06)'
+        ? 'Mehsana Nagarpalika (Urban Beats)'
         : s.role === 'tdo'
-        ? 'Mehsana Taluka Belt (W07–W08)'
-        : `Wards ${s.wardIds.join(', ')}`,
+        ? 'Mehsana Taluka Belt (Rural Beats)'
+        : `Beats ${s.wardIds.join(', ')}`,
     lastActive: 'Just now',
     active: true,
   })),
@@ -173,7 +199,7 @@ export const SEED_STAFF: Staff[] = [
     authUid: 'uid_mhs_superadmin_01',
     name: 'Safai Sathi Core Engineering (Super-Admin)',
     role: 'super_admin',
-    wardIds: ['W01', 'W02', 'W03', 'W04', 'W05', 'W06', 'W07', 'W08'],
+    wardIds: mehsanaData.wards.map((w: any) => w.id),
     talukaId: 'mehsana_district',
     phone: '+91 98252 99999',
     jurisdiction: 'Platform Super-Admin & DevOps Tier',
@@ -267,13 +293,13 @@ export const SEED_ALERTS: AlertItem[] = [
   {
     id: 'alt_mhs_01',
     severity: 'critical',
-    title: 'Citizen "No" Pickup Flag — Ward 1 (Nagalpur)',
+    title: 'Citizen "No" Pickup Flag — Beat B2 - Nagalpur (Ward 1)',
     detail: 'Resident DEV-MHS-1012 reported missed_by_van behind Nagalpur circle (VAN-01 / DRV-MHS-01).',
     timeAgo: '14m ago',
     timestamp: '2026-12-16T09:01:00+05:30',
     driverPhone: '+91 98254 10001',
     vanId: 'VAN-01',
-    wardId: 'W01',
+    wardId: 'B2',
     acknowledged: false,
   },
   {
@@ -285,17 +311,17 @@ export const SEED_ALERTS: AlertItem[] = [
     timestamp: '2026-12-16T08:43:00+05:30',
     driverPhone: '+91 98254 10002',
     vanId: 'VAN-02',
-    wardId: 'W07',
+    wardId: 'B23',
     acknowledged: false,
   },
   {
     id: 'alt_mhs_03',
     severity: 'warning',
     title: 'Reopened Grievance — MHS-20261211-0005 (Toranwali Chowk)',
-    detail: 'Citizen rejected resolution on Ward 5 inner lane; escalated to Level 1 (Chief Officer).',
+    detail: 'Citizen rejected resolution on Beat B25 (Ward 11) inner lane; escalated to Level 1 (Chief Officer).',
     timeAgo: '1h ago',
     timestamp: '2026-12-16T08:15:00+05:30',
-    wardId: 'W05',
+    wardId: 'B25',
     complaintId: 'CMP-MHS-0005',
     acknowledged: false,
   },
@@ -327,7 +353,7 @@ export const SEED_AUDIT_LOGS: AuditLogEntry[] = [
     user: { name: 'Rameshbhai Chaudhri', role: 'inspector', initials: 'RC' },
     role: 'inspector',
     action: 'Published Modhera Road diversion notice',
-    target: 'Ward 2 (ONGC Nagar)',
+    target: 'Beat B17 - ONGC Colony (Ward 7)',
     device: 'Chrome, Mehsana',
   },
 ];
@@ -365,9 +391,9 @@ export const SEED_TRIPS: Trip[] = mehsanaData.routes.map((r, idx) => ({
   wardsDone: r.wardIds.slice(0, Math.max(1, r.wardIds.length - 1)).map((wId, wIdx) => ({
     wardId: wId,
     doneAt: `0${7 + Math.floor(wIdx / 2)}:${15 + (wIdx % 2) * 25}`,
-    flagged: idx === 1 && wId === 'W07',
+    flagged: idx === 1 && wId === 'B14',
   })),
-  alertedWardIds: idx === 0 ? ['W01'] : [],
+  alertedWardIds: idx === 0 ? ['B2'] : [],
   gpsTrail: r.waypoints.map((wp, wpIdx) => ({
     lat: wp.lat,
     lng: wp.lng,
@@ -436,9 +462,9 @@ export const SEED_SOCIETY_VIOLATIONS: SocietyViolationEscalation[] = [
     reportedByDriverId: 'DRV-MHS-01',
     reportedByDriverName: 'Maheshbhai R. Patel',
     vanPlate: 'GJ-02-GV-2401',
-    wardId: 'W03',
+    wardId: 'B8',
     societyName: 'Shantiniketan Co-op Housing Society',
-    address: 'Visnagar Link Road, Ward 3, Mehsana 384001',
+    address: 'Visnagar Link Road, Beat B8 (Ward 4), Mehsana 384001',
     violationType: 'unsegregated_waste',
     description: 'Repeatedly mixing wet kitchen waste with dry plastic packaging at gate bin for 4 consecutive days.',
     fineAmountInr: 1000,
@@ -450,9 +476,9 @@ export const SEED_SOCIETY_VIOLATIONS: SocietyViolationEscalation[] = [
     reportedByDriverId: 'DRV-MHS-02',
     reportedByDriverName: 'Sureshbhai K. Thakor',
     vanPlate: 'GJ-02-GV-2402',
-    wardId: 'W05',
+    wardId: 'B25',
     societyName: 'Toranwali Commercial Complex',
-    address: 'Station Road, Ward 5, Mehsana 384001',
+    address: 'Toranwali Chowk, Beat B25 (Ward 11), Mehsana 384001',
     violationType: 'commercial_dumping',
     description: 'Shopkeepers dumping cardboard & food stall waste on footpath after morning tipper departure.',
     fineAmountInr: 2500,
@@ -472,7 +498,7 @@ export const SEED_REPORTS = [
   },
   {
     id: 'REP-MHS-002',
-    name: 'Ward-wise Grievance Resolution (W01–W08)',
+    name: 'Beat-wise Grievance Resolution (13 Wards · B1–B30)',
     range: '10 Dec – 16 Dec 2026',
     format: 'CSV',
     createdBy: 'Shri M. S. Chauhan, IAS (DDO)',

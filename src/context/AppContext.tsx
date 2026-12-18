@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect } from 'react';
 import {
+  MunicipalWard,
   Ward,
   Van,
   Driver,
@@ -44,6 +45,7 @@ interface AppContextType {
   isInScope: (wardId: string) => boolean;
 
   // Data Collections
+  municipalWards: MunicipalWard[];
   wards: Ward[];
   drivers: Driver[];
   vans: Van[];
@@ -141,6 +143,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   };
 
   // Data State
+  const [municipalWards, setMunicipalWards] = useState<MunicipalWard[]>(dataService.getMunicipalWards());
   const [wards, setWards] = useState<Ward[]>(dataService.getWards());
   const [drivers, setDrivers] = useState<Driver[]>(dataService.getDrivers());
   const [vans, setVans] = useState<Van[]>(dataService.getVans());
@@ -174,6 +177,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
   // Subscribe to service updates
   useEffect(() => {
     const unsub = dataService.subscribe(() => {
+      setMunicipalWards(dataService.getMunicipalWards());
       setWards(dataService.getWards());
       setDrivers(dataService.getDrivers());
       setVans(dataService.getVans());
@@ -269,6 +273,7 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         switchRole,
         availableStaff: staff,
         isInScope,
+        municipalWards,
         wards,
         drivers,
         vans,

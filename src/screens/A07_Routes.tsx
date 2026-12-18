@@ -16,29 +16,29 @@ import {
 import L from 'leaflet';
 
 export const A07_Routes: React.FC = () => {
-  const { routes, wards, vans, saveRoute } = useApp();
+  const { routes, wards, municipalWards, vans, saveRoute } = useApp();
 
   const [selectedRoute, setSelectedRoute] = useState(routes[0] || null);
 
-  // Wards sequence in visiting order
+  // Beats sequence in visiting order (B1, B2, B3...)
   const [orderedWardIds, setOrderedWardIds] = useState<string[]>(
-    selectedRoute?.wardIds || ['ward_4', 'ward_5', 'ward_6', 'ward_7']
+    selectedRoute?.wardIds || ['B1', 'B2', 'B3', 'B4']
   );
-  const [startTime, setStartTime] = useState(selectedRoute?.scheduledStartTime || '07:30 AM');
-  const [selectedVanPlate, setSelectedVanPlate] = useState(selectedRoute?.vanPlate || 'GJ-02-AB-1234');
+  const [startTime, setStartTime] = useState(selectedRoute?.scheduledStartTime || '07:00 AM');
+  const [selectedVanPlate, setSelectedVanPlate] = useState(selectedRoute?.vanPlate || vans[0]?.plateNo || 'GJ-02-GV-2401');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Distances per beat mock
-  const distances: Record<string, number> = {
-    ward_4: 1.2,
-    ward_5: 1.8,
-    ward_6: 1.5,
-    ward_7: 2.1,
-    ward_8: 1.6,
-    ward_9: 2.4,
+  const handleSelectRoute = (r: typeof routes[number]) => {
+    setSelectedRoute(r);
+    setOrderedWardIds(r.wardIds || []);
+    setStartTime(r.scheduledStartTime || '07:00 AM');
+    setSelectedVanPlate(r.vanPlate || vans[0]?.plateNo || 'GJ-02-GV-2401');
   };
 
-  const totalDistance = orderedWardIds.reduce((acc, id) => acc + (distances[id] || 1.5), 0).toFixed(1);
+  const totalDistance = orderedWardIds.reduce((acc, id) => {
+    const w = wards.find((b) => b.id === id);
+    return acc + (w?.areaKm2 ? Number((w.areaKm2 * 1.1).toFixed(1)) : 1.4);
+  }, 0).toFixed(1);
 
   // Map refs
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -103,21 +103,32 @@ export const A07_Routes: React.FC = () => {
     const group = routeLayerGroupRef.current;
     group.clearLayers();
 
+    // Render 13 Ward boundaries faintly in background
+    municipalWards.forEach((mw) => {
+      if (!mw.polygon?.length) return;
+      L.polygon(mw.polygon as L.LatLngExpression[], {
+        color: mw.color || '#566259',
+        weight: 1.5,
+        opacity: 0.45,
+        fillOpacity: 0.02,
+      }).addTo(group);
+    });
+
     const pathCoordinates: [number, number][] = [];
 
     orderedWardIds.forEach((wid, idx) => {
       const ward = wards.find((w) => w.id === wid);
       if (!ward) return;
 
-      // Draw Ward Polygon
+      // Draw Beat Polygon
       if (ward.polygon && ward.polygon.length > 0) {
         const poly = L.polygon(ward.polygon as L.LatLngExpression[], {
-          color: '#1B7A3F',
+          color: ward.color || '#1B7A3F',
           weight: 2,
-          fillColor: '#22C55E',
-          fillOpacity: 0.18
+          fillColor: ward.color || '#22C55E',
+          fillOpacity: 0.22
         });
-        poly.bindTooltip(`Stop ${idx + 1}: ${ward.name}`, { direction: 'center' });
+        poly.bindTooltip(`Stop ${idx + 1}: ${ward.name} (${ward.parentWardName || ''})`, { direction: 'center' });
         group.addLayer(poly);
       }
 
@@ -130,23 +141,23 @@ export const A07_Routes: React.FC = () => {
           html: `<div style="
             background: #111A14;
             color: #FFF;
-            width: 28px;
-            height: 28px;
+            padding: 2px 7px;
             border-radius: 9999px;
             border: 2px solid #22C55E;
-            display: flex;
+            display: inline-flex;
             align-items: center;
             justify-content: center;
-            font-size: 13px;
+            font-size: 11px;
             font-weight: 800;
             box-shadow: 0 2px 8px rgba(0,0,0,0.3);
             transform: translate(-50%, -50%);
-          ">${idx + 1}</div>`,
+            white-space: nowrap;
+          ">${idx + 1} · ${ward.code}</div>`,
           iconSize: [0, 0]
         });
 
         const stopMarker = L.marker([ward.center.lat, ward.center.lng], { icon: badgeIcon });
-        stopMarker.bindTooltip(`<b>Stop ${idx + 1}</b>: ${ward.name}<br/>Code: ${ward.code}`, {
+        stopMarker.bindTooltip(`<b>Stop ${idx + 1}</b>: ${ward.name}<br/>${ward.parentWardName || ''}`, {
           direction: 'top'
         });
         group.addLayer(stopMarker);
@@ -162,8 +173,9 @@ export const A07_Routes: React.FC = () => {
         opacity: 0.9
       });
       group.addLayer(polyline);
+      mapInstanceRef.current.fitBounds(pathCoordinates, { padding: [35, 35] });
     }
-  }, [orderedWardIds, wards]);
+  }, [orderedWardIds, wards, municipalWards]);
 
   return (
     <div className="space-y-6 pb-12 relative">
@@ -174,6 +186,24 @@ export const A07_Routes: React.FC = () => {
           <span>{toastMessage}</span>
         </div>
       )}
+
+      {/* Route Selector Pills */}
+      <div className="flex flex-wrap items-center gap-2">
+        {routes.map((r) => (
+          <button
+            key={r.id}
+            type="button"
+            onClick={() => handleSelectRoute(r)}
+            className={`rounded-full px-4 py-2 text-xs font-bold transition-all ${
+              selectedRoute?.id === r.id
+                ? 'bg-[#111A14] text-white dark:bg-[#F2F7EE] dark:text-[#0E1612]'
+                : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+            }`}
+          >
+            {r.id} · {r.vanPlate} ({r.wardIds.length} beats)
+          </button>
+        ))}
+      </div>
 
       {/* Main Grid: Left Route Order Form, Right Path Map */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 min-h-[580px]">
@@ -198,7 +228,7 @@ export const A07_Routes: React.FC = () => {
             <div className="mt-5 space-y-2.5 max-h-[320px] overflow-y-auto pr-1">
               {orderedWardIds.map((wardId, index) => {
                 const ward = wards.find((w) => w.id === wardId);
-                const km = distances[wardId] || 1.5;
+                const km = ward?.areaKm2 ? (ward.areaKm2 * 1.1).toFixed(1) : '1.4';
 
                 return (
                   <div
@@ -233,10 +263,10 @@ export const A07_Routes: React.FC = () => {
 
                       <div>
                         <span className="font-bold text-[#14201A] dark:text-[#EAF2E6] block">
-                          {ward?.name || `Beat ${index + 4}`}
+                          {ward?.name || wardId}
                         </span>
                         <span className="text-[10px] text-[#566259] dark:text-[#9DB0A2]">
-                          {ward?.code || 'GDH-W'} · {ward?.type || 'urban'}
+                          {ward?.code || wardId} · {ward?.parentWardName || ward?.type || 'urban'}
                         </span>
                       </div>
                     </div>

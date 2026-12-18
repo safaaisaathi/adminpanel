@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const A08_Fleet: React.FC = () => {
-  const { vans, registerVan } = useApp();
+  const { vans, routes, registerVan } = useApp();
 
   const [isRegisterDrawerOpen, setIsRegisterDrawerOpen] = useState(false);
   const [filterType, setFilterType] = useState<'all' | 'expiring' | 'offline'>('all');
@@ -213,9 +213,12 @@ export const A08_Fleet: React.FC = () => {
                       )}
                     </td>
 
-                    {/* Route */}
+                    {/* Route & Beats */}
                     <td className="py-4 px-6 font-medium text-[#14201A] dark:text-[#EAF2E6]">
-                      {van.routeId === 'route_east' ? 'East' : van.routeId === 'route_west' ? 'West' : 'North'}
+                      {(() => {
+                        const r = routes.find((rt) => rt.id === van.routeId || rt.vanPlate === van.plateNo);
+                        return r ? `${r.id} (${r.wardIds.join(', ')})` : van.routeId;
+                      })()}
                     </td>
 
                     {/* Insurance */}

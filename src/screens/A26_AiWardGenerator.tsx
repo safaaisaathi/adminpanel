@@ -13,7 +13,7 @@ import {
 } from 'lucide-react';
 
 export const A26_AiWardGenerator: React.FC = () => {
-  const { wards, applyAiGeneratedWards, availableStaff } = useApp();
+  const { wards, municipalWards, applyAiGeneratedWards, availableStaff } = useApp();
 
   const [zonePoints, setZonePoints] = useState<[number, number][]>([
     [23.612, 72.382],
@@ -63,15 +63,29 @@ export const A26_AiWardGenerator: React.FC = () => {
     if (!group) return;
     group.clearLayers();
 
-    // Existing Mehsana wards (faint)
+    // 13 Municipal Wards (boundary outlines)
+    municipalWards.forEach((mw) => {
+      if (!mw.polygon || mw.polygon.length < 3) return;
+      L.polygon(mw.polygon, {
+        color: mw.color || '#566259',
+        weight: 2,
+        opacity: 0.7,
+        fillOpacity: 0.04,
+      })
+        .bindTooltip(`${mw.name} (${mw.beatIds.join(', ')})`)
+        .addTo(group);
+    });
+
+    // Existing Mehsana beats (faint)
     wards.forEach((w) => {
       if (!w.polygon || w.polygon.length < 3) return;
       L.polygon(w.polygon, {
-        color: '#566259',
+        color: w.color || '#566259',
         weight: 1,
+        dashArray: '3 3',
         fillOpacity: 0.08,
       })
-        .bindTooltip(w.id)
+        .bindTooltip(`${w.name} (${w.households || w.pointsCount || 0} houses)`)
         .addTo(group);
     });
 
@@ -128,7 +142,7 @@ export const A26_AiWardGenerator: React.FC = () => {
         { color: col, weight: 3.5, dashArray: '4 4' }
       ).addTo(group);
     });
-  }, [zonePoints, generatedWards, generatedRoutes, wards]);
+  }, [zonePoints, generatedWards, generatedRoutes, wards, municipalWards]);
 
   const handleGenerateAi = () => {
     if (zonePoints.length < 3) return;
@@ -152,7 +166,7 @@ export const A26_AiWardGenerator: React.FC = () => {
       const cLat = (minLat + maxLat) / 2;
       const cLng = (sliceMinLng + sliceMaxLng) / 2;
       const wardNum = wards.length + i + 1;
-      const wardId = `W${String(wardNum).padStart(2, '0')}-AI`;
+      const wardId = `B${wardNum}`;
       const routeId = `RT-MHS-AI-${wardNum}`;
 
       const poly: [number, number][] = [
@@ -175,9 +189,9 @@ export const A26_AiWardGenerator: React.FC = () => {
 
       newWards.push({
         id: wardId,
-        code: `MNP-${wardId}`,
-        name: `AI Zone ${wardNum} (${housingType === 'flats' ? 'High-Rise Flats' : housingType === 'colonies' ? 'Row Colonies' : 'Mixed'})`,
-        nameGu: `AI ઝોન ${wardNum}`,
+        code: wardId,
+        name: `${wardId} - AI Locality (${housingType === 'flats' ? 'High-Rise Flats' : housingType === 'colonies' ? 'Row Colonies' : 'Mixed'})`,
+        nameGu: `બીટ ${wardId} (AI ઝોન)`,
         type: 'urban',
         pinCode: '384002',
         center: { lat: cLat, lng: cLng },

@@ -57,9 +57,9 @@ export const A06_WardEditor: React.FC<A06WardEditorProps> = ({ onNavigateTo, edi
   );
 
   // Step 2 Form Details
-  const [wardName, setWardName] = useState(editWard?.name || `Beat ${wards.length + 1}`);
-  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `બીટ ${wards.length + 1}`);
-  const [wardCode, setWardCode] = useState(editWard?.code || `MNP-W0${wards.length + 1}`);
+  const [wardName, setWardName] = useState(editWard?.name || `B${wards.length + 1} - New Locality`);
+  const [wardNameGu, setWardNameGu] = useState(editWard?.nameGu || `બીટ B${wards.length + 1}`);
+  const [wardCode, setWardCode] = useState(editWard?.code || `B${wards.length + 1}`);
   const [wardType, setWardType] = useState<'urban' | 'rural'>(editWard?.type || 'urban');
   const [inspectorId, setInspectorId] = useState(editWard?.inspectorId || 'STF-INS-01');
   const [routeId, setRouteId] = useState(editWard?.routeId || 'RT-MHS-01');

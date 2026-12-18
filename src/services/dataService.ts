@@ -1,4 +1,5 @@
 import {
+  MunicipalWard,
   Ward,
   Van,
   Driver,
@@ -21,6 +22,7 @@ import {
   PerformanceMetrics30Days,
 } from '../types';
 import {
+  SEED_MUNICIPAL_WARDS,
   SEED_WARDS,
   SEED_DRIVERS,
   SEED_VANS,
@@ -44,7 +46,7 @@ import {
   SEED_PERFORMANCE_30D,
 } from './seedData';
 
-const STORAGE_KEY_PREFIX = 'safai_mehsana_v2_';
+const STORAGE_KEY_PREFIX = 'safai_mehsana_v3_13w_30b_';
 
 function getStoredOr<T>(key: string, fallback: T): T {
   try {
@@ -64,6 +66,7 @@ function setStored<T>(key: string, value: T): void {
 }
 
 class DataService {
+  private municipalWards: MunicipalWard[] = getStoredOr('municipalWards', SEED_MUNICIPAL_WARDS);
   private wards: Ward[] = getStoredOr('wards', SEED_WARDS);
   private drivers: Driver[] = getStoredOr('drivers', SEED_DRIVERS);
   private vans: Van[] = getStoredOr('vans', SEED_VANS);
@@ -106,6 +109,7 @@ class DataService {
   }
 
   // Getters
+  public getMunicipalWards(): MunicipalWard[] { return [...this.municipalWards]; }
   public getWards(): Ward[] { return [...this.wards]; }
   public getDrivers(): Driver[] { return [...this.drivers]; }
   public getVans(): Van[] { return [...this.vans]; }
@@ -213,42 +217,52 @@ class DataService {
   }
 
   // Allotment
-  public saveAllotments(allotmentMap: Record<string, { driverIds: string[]; vanId?: string }>) {
-    // Update each ward's drivers & vans
+  public saveAllotments(allotmentMap: Record<string, { driverIds: string[]; vanId?: string; vanPlate?: string }>) {
+    // Update each driver's assigned beat IDs (B1, B2, ...) & van
     this.drivers = this.drivers.map(d => {
-      // Find which wards this driver is in
-      const assignedWards = Object.keys(allotmentMap).filter(wId => allotmentMap[wId].driverIds.includes(d.id));
-      const vanId = assignedWards.length > 0 ? allotmentMap[assignedWards[0]]?.vanId : d.vanId;
-      const van = this.vans.find(v => v.id === vanId);
+      const assignedBeats = Object.keys(allotmentMap).filter(bId => allotmentMap[bId]?.driverIds?.includes(d.id));
+      const entry = assignedBeats.length > 0 ? allotmentMap[assignedBeats[0]] : undefined;
+      const matchedVan = entry
+        ? this.vans.find(v => (entry.vanId && v.id === entry.vanId) || (entry.vanPlate && v.plateNo === entry.vanPlate))
+        : undefined;
+      const vanId = matchedVan?.id || entry?.vanId || d.vanId;
 
       return {
         ...d,
-        wardIds: assignedWards,
+        wardIds: assignedBeats,
         vanId,
-        vanPlate: van?.plateNo || d.vanPlate
+        assignedVanId: vanId,
+        vanPlate: matchedVan?.plateNo || entry?.vanPlate || d.vanPlate
       };
     });
     setStored('drivers', this.drivers);
-    this.logAction('Saved driver allotments', 'Mehsana Wards', 'inspector');
+    this.logAction('Saved driver & vehicle beat allotments', 'Beats B1–B30', 'inspector');
     this.notify();
   }
 
-  // Ward Operations
+  // Beat Operations
   public createWard(wardData: Partial<Ward>): Ward {
-    const nextCode = `MNP-W0${this.wards.length + 4}`;
+    const nextNum = this.wards.length + 1;
+    const nextCode = `B${nextNum}`;
     const newWard: Ward = {
-      id: 'ward_' + Date.now(),
-      name: wardData.name || `Ward ${this.wards.length + 4}`,
-      nameGu: wardData.nameGu || `વૉર્ડ ${this.wards.length + 4}`,
+      id: nextCode,
+      name: wardData.name || `${nextCode} - New Locality`,
+      nameGu: wardData.nameGu || `બીટ ${nextCode}`,
       code: wardData.code || nextCode,
       type: wardData.type || 'urban',
+      parentWardId: wardData.parentWardId || 'W01',
+      parentWardNum: wardData.parentWardNum || 1,
+      parentWardName: wardData.parentWardName || 'Ward 1 - Radhanpur Road & Nagalpur',
+      locality: wardData.locality || wardData.name || 'New Locality',
+      color: wardData.color || '#1B7A3F',
       center: wardData.center || { lat: 23.600, lng: 72.400 },
-      radiusM: wardData.radiusM || 750,
+      radiusM: wardData.radiusM || 450,
       routeId: wardData.routeId || 'RT-MHS-01',
       inspectorId: wardData.inspectorId || 'STF-INS-01',
       escalationTo: 'STF-CO-01',
-      areaKm2: wardData.areaKm2 || 1.84,
-      pointsCount: wardData.pointsCount || (wardData.polygon?.length || 8),
+      areaKm2: wardData.areaKm2 || 1.25,
+      households: wardData.households || 1200,
+      pointsCount: wardData.pointsCount || wardData.households || 1200,
       polygon: wardData.polygon || [
         [23.608, 72.390],
         [23.610, 72.405],
@@ -600,6 +614,7 @@ class DataService {
   public resetToDefault() {
     this.stopSimulation();
     localStorage.clear();
+    this.municipalWards = SEED_MUNICIPAL_WARDS;
     this.wards = SEED_WARDS;
     this.drivers = SEED_DRIVERS;
     this.vans = SEED_VANS;

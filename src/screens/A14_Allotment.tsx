@@ -13,23 +13,35 @@ import {
 } from 'lucide-react';
 
 export const A14_Allotment: React.FC = () => {
-  const { wards, drivers, vans, saveAllotments } = useApp();
+  const { wards, municipalWards, drivers, vans, routes, saveAllotments } = useApp();
 
-  // Initial state for ward allotments: map wardId to { driverIds, vanPlate }
-  const [allotmentState, setAllotmentState] = useState<Record<string, { driverIds: string[]; vanPlate: string }>>({
-    ward_4: { driverIds: ['drv_ramesh'], vanPlate: 'GJ-02-AB-1234' },
-    ward_5: { driverIds: ['drv_suresh'], vanPlate: 'GJ-02-AB-1301' },
-    ward_6: { driverIds: ['drv_dilip'], vanPlate: 'GJ-02-CD-2210' },
-    ward_7: { driverIds: ['drv_anil'], vanPlate: 'GJ-02-EF-3001' },
-    ward_8: { driverIds: [], vanPlate: 'GJ-02-CD-2255' },
-    ward_9: { driverIds: [], vanPlate: 'Choose a van' },
-  });
+  // Build initial Beat-based (B1, B2, B3...) allotment map from routes & drivers
+  const buildInitialAllotments = () => {
+    const map: Record<string, { driverIds: string[]; vanPlate: string; vanId?: string }> = {};
+    wards.forEach((beat) => {
+      const route = routes.find((r) => r.id === beat.routeId || r.wardIds.includes(beat.id));
+      const van = vans.find((v) => v.routeId === route?.id || v.plateNo === route?.vanPlate);
+      const assignedDrivers = drivers
+        .filter((d) => d.wardIds.includes(beat.id) || (van && d.vanId === van.id))
+        .map((d) => d.id);
+      map[beat.id] = {
+        driverIds: assignedDrivers,
+        vanPlate: van?.plateNo || route?.vanPlate || 'Choose a van',
+        vanId: van?.id,
+      };
+    });
+    return map;
+  };
 
+  const [allotmentState, setAllotmentState] = useState<Record<string, { driverIds: string[]; vanPlate: string; vanId?: string }>>(buildInitialAllotments);
+  const [selectedParentWardId, setSelectedParentWardId] = useState<string>('all');
   const [toastMessage, setToastMessage] = useState<string | null>(null);
   const [selectedDriverForMove, setSelectedDriverForMove] = useState<string | null>(null);
-  const [conflictWarning, setConflictWarning] = useState<string | null>(
-    'Kiran Solanki is already allotted to Beat 7 for the same shift'
-  );
+  const [conflictWarning, setConflictWarning] = useState<string | null>(null);
+
+  const visibleBeats = selectedParentWardId === 'all'
+    ? wards
+    : wards.filter((w) => w.parentWardId === selectedParentWardId);
 
   // Compute unassigned drivers
   const assignedDriverIdSet = new Set(
@@ -39,10 +51,12 @@ export const A14_Allotment: React.FC = () => {
   const unassignedDrivers = drivers.filter(d => !assignedDriverIdSet.has(d.id));
 
   const handleAssignDriverToWard = (driverId: string, wardId: string) => {
-    // Check conflict
     const driver = drivers.find(d => d.id === driverId);
-    if (driverId === 'drv_kiran') {
-      setConflictWarning('Kiran Solanki is already allotted to Beat 7 for the same shift');
+    const existingBeat = Object.entries(allotmentState).find(
+      ([bId, val]) => bId !== wardId && val.driverIds.includes(driverId)
+    );
+    if (existingBeat && driver) {
+      setConflictWarning(`${driver.name} is also allotted to ${existingBeat[0]} on the same shift`);
     } else {
       setConflictWarning(null);
     }
@@ -69,22 +83,25 @@ export const A14_Allotment: React.FC = () => {
 
   const handleCycleVan = (wardId: string) => {
     const availablePlates = vans.map(v => v.plateNo);
+    if (availablePlates.length === 0) return;
     const current = allotmentState[wardId]?.vanPlate;
     const currentIndex = availablePlates.indexOf(current);
     const nextPlate = availablePlates[(currentIndex + 1) % availablePlates.length];
+    const nextVan = vans.find((v) => v.plateNo === nextPlate);
 
     setAllotmentState(prev => ({
       ...prev,
       [wardId]: {
         ...prev[wardId],
-        vanPlate: nextPlate
+        vanPlate: nextPlate,
+        vanId: nextVan?.id,
       }
     }));
   };
 
   const handleSave = () => {
     saveAllotments(allotmentState as any);
-    setToastMessage('Allotments saved and sent to driver apps');
+    setToastMessage('✓ Vehicle & driver allotments saved for Beats B1–B' + wards.length);
     setTimeout(() => setToastMessage(null), 3500);
   };
 
@@ -114,14 +131,43 @@ export const A14_Allotment: React.FC = () => {
         </div>
       )}
 
-      {/* Save Button Header */}
-      <div className="flex justify-end">
+      {/* Save Button Header + Ward Filter */}
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-1.5 overflow-x-auto pb-1 max-w-full">
+          <button
+            type="button"
+            onClick={() => setSelectedParentWardId('all')}
+            className={`shrink-0 rounded-full px-3.5 py-1.5 text-xs font-bold transition-colors ${
+              selectedParentWardId === 'all'
+                ? 'bg-[#111A14] text-white dark:bg-white dark:text-[#111A14]'
+                : 'bg-white dark:bg-[#16221B] text-[#566259] border border-[#E5EAE3] dark:border-[#2A3B31]'
+            }`}
+          >
+            All Beats (B1–B{wards.length})
+          </button>
+          {municipalWards.map((mw) => (
+            <button
+              key={mw.id}
+              type="button"
+              onClick={() => setSelectedParentWardId(mw.id)}
+              className={`shrink-0 rounded-full px-3 py-1.5 text-xs font-bold border transition-colors ${
+                selectedParentWardId === mw.id
+                  ? 'text-white border-transparent'
+                  : 'bg-white dark:bg-[#16221B] text-[#14201A] dark:text-[#EAF2E6] border-[#E5EAE3] dark:border-[#2A3B31]'
+              }`}
+              style={selectedParentWardId === mw.id ? { backgroundColor: mw.color } : undefined}
+            >
+              Ward {mw.num} ({mw.beatIds.join(', ')})
+            </button>
+          ))}
+        </div>
+
         <button
           onClick={handleSave}
-          className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-6 py-2.5 text-xs font-bold shadow flex items-center gap-2 transition-transform active:scale-95"
+          className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-6 py-2.5 text-xs font-bold shadow flex items-center gap-2 transition-transform active:scale-95 shrink-0"
         >
           <Check size={15} />
-          <span>Save allotments</span>
+          <span>Save beat allotments</span>
         </button>
       </div>
 
@@ -183,9 +229,9 @@ export const A14_Allotment: React.FC = () => {
           </div>
         </div>
 
-        {/* Right Area: Grid of Ward Cards (Canvas A14) */}
+        {/* Right Area: Grid of Beat Cards (B1, B2, B3...) */}
         <div className="lg:col-span-8 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
-          {wards.map((ward) => {
+          {visibleBeats.map((ward) => {
             const allotment = allotmentState[ward.id] || { driverIds: [], vanPlate: 'Choose a van' };
             const assignedDrivers = drivers.filter(d => allotment.driverIds.includes(d.id));
 
@@ -204,14 +250,27 @@ export const A14_Allotment: React.FC = () => {
                 }`}
               >
                 <div>
-                  {/* Ward Header */}
-                  <div className="flex items-start justify-between">
+                  {/* Beat Header */}
+                  <div className="flex items-start justify-between gap-2">
                     <div>
-                      <h4 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                        {ward.name}
+                      <div className="flex items-center gap-1.5">
+                        <span
+                          className="rounded-md px-2 py-0.5 text-[11px] font-extrabold text-white"
+                          style={{ backgroundColor: ward.color || '#1B7A3F' }}
+                        >
+                          {ward.code}
+                        </span>
+                        {ward.parentWardNum && (
+                          <span className="text-[10px] font-bold text-[#566259] dark:text-[#9DB0A2]">
+                            Ward {ward.parentWardNum}
+                          </span>
+                        )}
+                      </div>
+                      <h4 className="mt-1.5 text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
+                        {ward.locality || ward.name}
                       </h4>
                       <div className="text-[10px] font-mono text-[#566259]">
-                        {ward.code}
+                        {(ward.households || ward.pointsCount || 0).toLocaleString()} houses · {ward.areaKm2} km²
                       </div>
                     </div>
                   </div>

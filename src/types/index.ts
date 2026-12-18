@@ -29,7 +29,27 @@ export interface GeoLocation {
   lng: number;
 }
 
+export interface MunicipalWard {
+  id: string; // 'W01'..'W13'
+  num: number; // 1..13
+  name: string;
+  nameGu: string;
+  color: string;
+  center: GeoLocation;
+  areaKm2: number;
+  households: number;
+  population: number;
+  pinCode: string;
+  beatIds: string[]; // ['B1', 'B2', ...]
+  polygon: [number, number][];
+}
+
 export interface Ward {
+  parentWardId?: string;
+  parentWardNum?: number;
+  parentWardName?: string;
+  locality?: string;
+  color?: string;
   id: string;
   name: string;
   nameGu: string;

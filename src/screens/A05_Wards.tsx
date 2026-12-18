@@ -33,8 +33,9 @@ interface A05WardsProps {
 }
 
 export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
-  const { wards, drivers, complaints, routes, deleteWard, createWard, updateWard, availableStaff } = useApp();
+  const { wards, municipalWards, drivers, complaints, routes, deleteWard, createWard, updateWard, availableStaff } = useApp();
 
+  const [selectedParentWardId, setSelectedParentWardId] = useState<string>('all');
   const [selectedWard, setSelectedWard] = useState<Ward | null>(wards[0] || null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
   const [showAddModal, setShowAddModal] = useState(false);
@@ -48,12 +49,16 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
   const [dragArea, setDragArea] = useState<string>('0.00');
 
   // Quick Add Form States
-  const [quickName, setQuickName] = useState(`Beat ${wards.length + 4}`);
-  const [quickNameGu, setQuickNameGu] = useState(`બીટ ${wards.length + 4}`);
-  const [quickCode, setQuickCode] = useState(`MNP-W0${wards.length + 4}`);
+  const [quickName, setQuickName] = useState(`B${wards.length + 1} - New Locality`);
+  const [quickNameGu, setQuickNameGu] = useState(`બીટ B${wards.length + 1}`);
+  const [quickCode, setQuickCode] = useState(`B${wards.length + 1}`);
   const [quickType, setQuickType] = useState<'urban' | 'rural'>('urban');
-  const [quickArea, setQuickArea] = useState('1.65');
-  const [quickInspector, setQuickInspector] = useState('staff_inspector_meena');
+  const [quickArea, setQuickArea] = useState('1.25');
+  const [quickInspector, setQuickInspector] = useState('STF-INS-01');
+
+  const filteredBeats = selectedParentWardId === 'all'
+    ? wards
+    : wards.filter((w) => w.parentWardId === selectedParentWardId);
 
   // Leaflet map refs
   const mapContainerRef = useRef<HTMLDivElement>(null);
@@ -200,8 +205,8 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     if (mapInstanceRef.current) return;
 
     const map = L.map(mapContainerRef.current, {
-      center: [23.6000, 72.4000],
-      zoom: 14,
+      center: [23.598, 72.396],
+      zoom: 13,
       zoomControl: false
     });
 
@@ -217,6 +222,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     dragLayersRef.current = dragGroup;
 
     mapInstanceRef.current = map;
+    setTimeout(() => map.invalidateSize(), 250);
 
     return () => {
       map.remove();
@@ -224,29 +230,47 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
     };
   }, []);
 
-  // Render ward polygons on the map (Standard View / Select Mode)
+  // Render 13 Municipal Ward outlines + Beat polygons on the map
   useEffect(() => {
     if (!mapInstanceRef.current || !polygonLayersRef.current) return;
     const group = polygonLayersRef.current;
     group.clearLayers();
 
-    // When in drag editing mode, we let the drag layer handle the selected ward
+    // Draw 13 Ward outer outlines first
+    municipalWards.forEach((mw) => {
+      if (!mw.polygon || mw.polygon.length < 3) return;
+      const isDimmed = selectedParentWardId !== 'all' && selectedParentWardId !== mw.id;
+      const wardOutline = L.polygon(mw.polygon as L.LatLngExpression[], {
+        color: mw.color || '#1B7A3F',
+        weight: selectedParentWardId === mw.id ? 3.5 : 2.2,
+        opacity: isDimmed ? 0.25 : 0.9,
+        fillColor: mw.color || '#1B7A3F',
+        fillOpacity: 0.04,
+      });
+      wardOutline.bindTooltip(
+        `<b>${mw.name}</b><br/>Beats: ${mw.beatIds.join(', ')} · Houses: ${mw.households.toLocaleString()}`,
+        { direction: 'top' }
+      );
+      group.addLayer(wardOutline);
+    });
+
+    // When in drag editing mode, we let the drag layer handle the selected beat
     const colors = ['#1B7A3F', '#2F6FDE', '#E87A17', '#9333EA', '#059669', '#D97706'];
 
-    wards.forEach((ward, idx) => {
+    filteredBeats.forEach((ward, idx) => {
       if (!ward.polygon || ward.polygon.length === 0) return;
 
       const isSelected = selectedWard?.id === ward.id;
       if (isDragEditing && isSelected) return; // handled by drag editing effect
 
-      const color = colors[idx % colors.length];
+      const color = ward.color || colors[idx % colors.length];
 
-      // Draw real polygon
+      // Draw real beat polygon
       const poly = L.polygon(ward.polygon as L.LatLngExpression[], {
-        color: isSelected ? '#1B7A3F' : color,
-        weight: isSelected ? 3.5 : 2,
+        color: isSelected ? '#111A14' : color,
+        weight: isSelected ? 3 : 1.6,
         fillColor: isSelected ? '#22C55E' : color,
-        fillOpacity: isSelected ? 0.35 : 0.2,
+        fillOpacity: isSelected ? 0.35 : 0.16,
         dashArray: isSelected ? undefined : '4 4'
       });
 
@@ -255,32 +279,35 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
         handleSelectWard(ward);
       });
 
-      poly.bindTooltip(`<b>${ward.name}</b> (${ward.code})<br/>Area: ${ward.areaKm2} km²`, {
-        permanent: false,
-        direction: 'center',
-        className: 'font-sans text-xs bg-white/95 px-2.5 py-1 rounded-xl shadow-md border border-neutral-200'
-      });
+      poly.bindTooltip(
+        `<b>${ward.name}</b><br/>${ward.parentWardName || 'Mehsana Ward'} · ${(ward.households || ward.pointsCount || 0).toLocaleString()} houses · ${ward.areaKm2} km²`,
+        {
+          permanent: false,
+          direction: 'center',
+          className: 'font-sans text-xs bg-white/95 px-2.5 py-1 rounded-xl shadow-md border border-neutral-200'
+        }
+      );
 
       group.addLayer(poly);
 
-      // Center marker with ward label
+      // Center marker with Beat Code badge (B1, B2, ...)
       if (ward.center) {
         const centerIcon = L.divIcon({
           className: 'custom-beat-label',
           html: `<div style="
-            background: ${isSelected ? '#111A14' : 'rgba(255,255,255,0.95)'};
+            background: ${isSelected ? '#111A14' : 'rgba(255,255,255,0.94)'};
             color: ${isSelected ? '#FFF' : '#14201A'};
             border: 1.5px solid ${color};
             border-radius: 9999px;
-            padding: 3px 8px;
-            font-size: 11px;
-            font-weight: 700;
+            padding: 2px 7px;
+            font-size: 10.5px;
+            font-weight: 800;
             white-space: nowrap;
-            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.18);
             transform: translate(-50%, -50%);
             display: inline-block;
             cursor: pointer;
-          ">${ward.name}</div>`,
+          ">${ward.code}</div>`,
           iconSize: [0, 0]
         });
 
@@ -289,7 +316,7 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
         group.addLayer(labelMarker);
       }
     });
-  }, [wards, selectedWard, isDragEditing]);
+  }, [filteredBeats, municipalWards, selectedParentWardId, selectedWard, isDragEditing]);
 
   // DRAG & RESIZE AREA INTERACTIVE EFFECT
   useEffect(() => {
@@ -402,8 +429,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
 
           <button
             onClick={() => {
-              setQuickName(`Beat ${wards.length + 4}`);
-              setQuickCode(`MNP-W0${wards.length + 4}`);
+              setQuickName(`B${wards.length + 1} - New Locality`);
+              setQuickNameGu(`બીટ B${wards.length + 1}`);
+              setQuickCode(`B${wards.length + 1}`);
               setShowAddModal(true);
             }}
             className="rounded-full bg-[#111A14] hover:bg-black text-white dark:bg-[#F2F7EE] dark:hover:bg-white dark:text-[#0E1612] px-5 py-2 text-xs font-bold shadow flex items-center gap-2 transition-transform active:scale-95 shrink-0"
@@ -440,10 +468,10 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
               <div className="flex items-center justify-between pb-3 border-b border-[#E5EAE3] dark:border-[#2A3B31]">
                 <div>
                   <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-                    Beats Directory
+                    Mehsana Wards & Beats Directory
                   </h3>
                   <span className="text-xs text-[#566259] dark:text-[#9DB0A2]">
-                    {wards.length} wards configured
+                    {municipalWards.length} wards · {wards.length} locality beats (B1–B{wards.length})
                   </span>
                 </div>
                 <div className="flex items-center gap-1.5">
@@ -457,11 +485,49 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                 </div>
               </div>
 
-              {/* Ward list items */}
-              <div className="mt-3 space-y-2 max-h-[460px] overflow-y-auto pr-1">
-                {wards.map((ward) => {
+              {/* 13 Ward Filter Pills */}
+              <div className="mt-3 flex items-center gap-1.5 overflow-x-auto pb-1.5">
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedParentWardId('all');
+                    mapInstanceRef.current?.setView([23.598, 72.396], 13, { animate: true });
+                  }}
+                  className={`shrink-0 rounded-full px-3 py-1 text-[11px] font-bold transition-colors ${
+                    selectedParentWardId === 'all'
+                      ? 'bg-[#111A14] text-white dark:bg-white dark:text-[#111A14]'
+                      : 'bg-[#F3F6F2] dark:bg-[#1E2D24] text-[#566259] dark:text-[#9DB0A2]'
+                  }`}
+                >
+                  All 13 Wards ({wards.length})
+                </button>
+                {municipalWards.map((mw) => (
+                  <button
+                    key={mw.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedParentWardId(mw.id);
+                      if (mw.polygon?.length && mapInstanceRef.current) {
+                        mapInstanceRef.current.fitBounds(mw.polygon as [number, number][], { padding: [35, 35] });
+                      }
+                    }}
+                    className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-bold border transition-colors ${
+                      selectedParentWardId === mw.id
+                        ? 'text-white border-transparent shadow-xs'
+                        : 'bg-white dark:bg-[#111A14] text-[#14201A] dark:text-[#EAF2E6] border-[#E5EAE3] dark:border-[#2A3B31]'
+                    }`}
+                    style={selectedParentWardId === mw.id ? { backgroundColor: mw.color } : undefined}
+                  >
+                    W{mw.num} ({mw.beatIds.length})
+                  </button>
+                ))}
+              </div>
+
+              {/* Beat list items */}
+              <div className="mt-2 space-y-2 max-h-[420px] overflow-y-auto pr-1">
+                {filteredBeats.map((ward) => {
                   const isSelected = selectedWard?.id === ward.id;
-                  const inspector = ward.inspectorId ? 'Meena Parmar' : 'not assigned';
+                  const inspector = ward.inspectorName ? ward.inspectorName.split(' (')[0] : 'not assigned';
 
                   return (
                     <div
@@ -474,19 +540,27 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
                       }`}
                     >
                       <div className="flex items-center justify-between">
-                        <div className="font-bold text-xs text-[#14201A] dark:text-[#EAF2E6] flex items-center gap-2">
-                          <span>{ward.name}</span>
-                          <span className="text-[10px] text-[#566259] font-normal px-2 py-0.5 rounded-md bg-neutral-200/50 dark:bg-neutral-800">
+                        <div className="font-bold text-xs text-[#14201A] dark:text-[#EAF2E6] flex items-center gap-2 flex-wrap">
+                          <span
+                            className="text-[10px] text-white font-extrabold px-2 py-0.5 rounded-md"
+                            style={{ backgroundColor: ward.color || '#1B7A3F' }}
+                          >
                             {ward.code}
                           </span>
+                          <span>{ward.locality || ward.name}</span>
+                          {ward.parentWardNum && (
+                            <span className="text-[10px] text-[#566259] font-semibold px-1.5 py-0.5 rounded-md bg-neutral-200/60 dark:bg-neutral-800">
+                              Ward {ward.parentWardNum}
+                            </span>
+                          )}
                           {isDragEditing && isSelected && (
                             <span className="text-[10px] bg-emerald-500 text-white font-bold px-2 py-0.5 rounded-full animate-pulse">
                               Editing Area
                             </span>
                           )}
                         </div>
-                        <span className="text-[11px] font-bold text-[#1B7A3F] dark:text-[#6DB36F]">
-                          {ward.areaKm2} km²
+                        <span className="text-[11px] font-bold text-[#1B7A3F] dark:text-[#6DB36F] shrink-0">
+                          {(ward.households || ward.pointsCount || 0).toLocaleString()} houses
                         </span>
                       </div>
                       <div className="text-[11px] text-[#566259] dark:text-[#9DB0A2] mt-1.5 flex items-center justify-between">
@@ -518,7 +592,9 @@ export const A05_Wards: React.FC<A05WardsProps> = ({ onNavigateTo }) => {
 
             {/* Bottom summary pill */}
             <div className="pt-3 border-t border-[#E5EAE3] dark:border-[#2A3B31] flex items-center justify-between text-xs font-semibold">
-              <span className="text-[#14201A] dark:text-[#EAF2E6]">{wards.length} wards total</span>
+              <span className="text-[#14201A] dark:text-[#EAF2E6]">
+                {filteredBeats.length} beats shown ({wards.length} total across {municipalWards.length} wards)
+              </span>
               {wardsWithoutInspector > 0 && (
                 <span className="text-[#A66800] dark:text-[#F3BA54] flex items-center gap-1 font-bold">
                   ! {wardsWithoutInspector} without inspector

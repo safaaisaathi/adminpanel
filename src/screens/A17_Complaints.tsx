@@ -24,6 +24,7 @@ interface A17ComplaintsProps {
 export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint }) => {
   const {
     complaints,
+    wards,
     assignComplaint,
     resolveComplaint,
     escalateComplaint,
@@ -385,17 +386,18 @@ export const A17_Complaints: React.FC<A17ComplaintsProps> = ({ initialComplaint 
 
         {/* Ward / Date dropdowns + Export CSV */}
         <div className="flex items-center gap-2.5 flex-wrap">
-          {/* Ward Selector */}
+          {/* Beat Selector */}
           <select
             value={selectedWard}
             onChange={(e) => setSelectedWard(e.target.value)}
             className="rounded-full bg-[#F8FAF7] dark:bg-[#111A14] border border-[#E5EAE3] dark:border-[#2A3B31] px-3.5 py-2 text-xs font-semibold text-[#14201A] dark:text-[#EAF2E6] outline-none"
           >
             <option value="all">{isGu ? 'તમામ બીટ' : 'All beats'}</option>
-            <option value="ward_4">{isGu ? 'બીટ ૪' : 'Beat 4'}</option>
-            <option value="ward_5">{isGu ? 'બીટ ૫' : 'Beat 5'}</option>
-            <option value="ward_6">{isGu ? 'બીટ ૬' : 'Beat 6'}</option>
-            <option value="ward_7">{isGu ? 'બીટ ૭' : 'Beat 7'}</option>
+            {wards.map((w) => (
+              <option key={w.id} value={w.id}>
+                {w.code} · {w.locality || w.name}
+              </option>
+            ))}
           </select>
 
           {/* Date Range Selector: 7 Days vs 30 Days vs All time */}

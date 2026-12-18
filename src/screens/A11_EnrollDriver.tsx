@@ -47,7 +47,7 @@ export const A11_EnrollDriver: React.FC<A11EnrollDriverProps> = ({
 
   // Allotment
   const [selectedVanId, setSelectedVanId] = useState(vans[0]?.id || '');
-  const [selectedWards, setSelectedWards] = useState<string[]>(['ward_5', 'ward_6']);
+  const [selectedWards, setSelectedWards] = useState<string[]>(['B1', 'B2']);
   const [shiftStart, setShiftStart] = useState('07:30 AM');
   const [shiftEnd, setShiftEnd] = useState('02:30 PM');
   const [effectiveFrom, setEffectiveFrom] = useState('30 Oct 2026');

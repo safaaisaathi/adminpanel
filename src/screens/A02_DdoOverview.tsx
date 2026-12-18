@@ -14,7 +14,7 @@ interface A02DdoOverviewProps {
 }
 
 export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo }) => {
-  const { complaints, vans, alerts, wards, performance30d, lang } = useApp();
+  const { complaints, vans, alerts, wards, municipalWards, performance30d, lang } = useApp();
   const isGu = lang === 'gu';
 
   const [trendRange, setTrendRange] = useState<'7d' | '30d'>('7d');
@@ -159,14 +159,18 @@ export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo })
         <div className="lg:col-span-7 rounded-[28px] bg-white dark:bg-[#16221B] p-6 shadow-sm border border-[#E5EAE3] dark:border-[#2A3B31] flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-[#14201A] dark:text-[#EAF2E6]">
-              {isGu ? 'મહેસાણા નગરપાલિકા બીટ SLA મેટ્રિક્સ (W01–W08)' : 'Mehsana Nagarpalika Beat SLA Matrix (W01–W08)'}
+              {isGu
+                ? `મહેસાણા નગરપાલિકા બીટ SLA મેટ્રિક્સ (${municipalWards.length} વોર્ડ · B1–B${wards.length})`
+                : `Mehsana Nagarpalika Beat SLA Matrix (${municipalWards.length} Wards · B1–B${wards.length})`}
             </h3>
             <p className="text-xs text-[#566259] dark:text-[#9DB0A2] mt-0.5">
-              {isGu ? '૩૦-દિવસ સંગ્રહ અને ફરિયાદ નિવારણ કામગીરી' : '30-day collection & grievance resolution across all 8 beats'}
+              {isGu
+                ? `૩૦-દિવસ સંગ્રહ અને ફરિયાદ નિવારણ કામગીરી (${wards.length} બીટ)`
+                : `30-day collection & grievance resolution across ${wards.length} beats in ${municipalWards.length} wards`}
             </p>
           </div>
 
-          <div className="my-5 grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div className="my-5 grid grid-cols-2 sm:grid-cols-4 gap-3 max-h-[340px] overflow-y-auto pr-1">
             {performance30d.wardBreakdown.map((wb) => {
               const ward = wards.find((w) => w.id === wb.wardId);
               const bgClass =
@@ -196,7 +200,7 @@ export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo })
                     </span>
                   </div>
                   <div className="mt-1 text-[11px] font-semibold text-[#566259] dark:text-[#9DB0A2] truncate">
-                    {ward ? ward.name.replace(/^Ward \d+ - /, '') : wb.wardId}
+                    {ward ? (ward.locality || ward.name) : wb.wardId}
                   </div>
                   <div className="mt-2 flex items-center justify-between text-[10px] font-bold text-[#566259] dark:text-[#9DB0A2]">
                     <span>{wb.collectionRatePct}% {isGu ? 'સંગ્રહ' : 'coll.'}</span>
@@ -233,7 +237,7 @@ export const A02_DdoOverview: React.FC<A02DdoOverviewProps> = ({ onNavigateTo })
               {isGu ? 'સૌથી વધુ થી સૌથી ઓછું SLA પાલન' : 'Synced from performanceMetrics30Days.wardBreakdown'}
             </p>
 
-            <div className="mt-4 space-y-3">
+            <div className="mt-4 space-y-3 max-h-[340px] overflow-y-auto pr-1">
               {wardsRanked.map((area) => (
                 <div key={area.wardId}>
                   <div className="flex items-center justify-between text-xs font-bold mb-1">

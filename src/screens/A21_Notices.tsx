@@ -16,10 +16,10 @@ export const A21_Notices: React.FC = () => {
 
   const [activeTab, setActiveTab] = useState<'notices' | 'drives'>('notices');
   const [targetType, setTargetType] = useState<NoticeTargetType>('all');
-  const [selectedWards, setSelectedWards] = useState<string[]>(['W05', 'W06']);
+  const [selectedWards, setSelectedWards] = useState<string[]>(['B25', 'B26']);
   const [title, setTitle] = useState('');
   const [message, setMessage] = useState(
-    'Beat 7 (Dediyasan GIDC) added to RT-MHS-02 morning ring. Please start at Toranwali Chowk (W05) at 07:30 AM.'
+    'Beat B23 (Dediyasan GIDC, Ward 10) added to RT-MHS-03 morning ring. Please start at Modhera Char Rasta (B20) at 07:30 AM.'
   );
   const [when, setWhen] = useState('Send now');
   const [language, setLanguage] = useState('Gujarati and English');
@@ -105,7 +105,7 @@ export const A21_Notices: React.FC = () => {
                   descEn: driveDesc.trim() || 'Community shramdaan & zero-waste awareness.',
                   descGu: driveDesc.trim() || 'સામુદાયિક શ્રમદાન અને સ્વચ્છતા જાગૃતિ.',
                   dateLabel: driveDate,
-                  wardIds: ['W01', 'W02'],
+                  wardIds: ['B1', 'B2'],
                   venue: driveVenue.trim() || 'Toranwali Chowk, Mehsana',
                   pledgeCount: 1,
                 });

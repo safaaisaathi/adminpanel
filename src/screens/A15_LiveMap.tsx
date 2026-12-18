@@ -26,11 +26,14 @@ interface A15LiveMapProps {
 }
 
 export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
-  const { vans, drivers, wards, isSimulating, toggleSimulation, lang } = useApp();
+  const { vans, drivers, wards, municipalWards, routes, isSimulating, toggleSimulation, lang } = useApp();
 
   const [searchQuery, setSearchQuery] = useState('');
   const [statusFilter, setStatusFilter] = useState<'all' | 'moving' | 'stopped' | 'offline'>('all');
   const [selectedRoute, setSelectedRoute] = useState('all');
+  const [selectedParentWardId, setSelectedParentWardId] = useState<string>('all');
+  const [showWardBoundaries, setShowWardBoundaries] = useState<boolean>(true);
+  const [showBeatLabels, setShowBeatLabels] = useState<boolean>(true);
 
   // De-bloated: Vehicles drawer starts collapsed by default
   const [isVehiclesOpen, setIsVehiclesOpen] = useState(false);
@@ -50,6 +53,7 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
   const tileLayerRef = useRef<L.TileLayer | null>(null);
   const markersLayerRef = useRef<L.LayerGroup | null>(null);
   const wardsLayerRef = useRef<L.LayerGroup | null>(null);
+  const municipalWardsLayerRef = useRef<L.LayerGroup | null>(null);
 
   // Filtered vans based on search & status
   const filteredVans = vans.filter((v) => {
@@ -80,8 +84,8 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
 
     // Mehsana center coordinates: 23.6000° N, 72.4000° E
     const map = L.map(mapContainerRef.current, {
-      center: [23.6000, 72.4000],
-      zoom: 14,
+      center: [23.598, 72.396],
+      zoom: 13,
       zoomControl: false // We will add custom styled zoom control
     });
 
@@ -96,11 +100,13 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
 
     tileLayerRef.current = tileLayer;
 
-    // Layer groups for wards and markers
+    // Layer groups for municipal wards, locality beats, and markers
+    municipalWardsLayerRef.current = L.layerGroup().addTo(map);
     wardsLayerRef.current = L.layerGroup().addTo(map);
     markersLayerRef.current = L.layerGroup().addTo(map);
 
     mapInstanceRef.current = map;
+    setTimeout(() => map.invalidateSize(), 250);
 
     return () => {
       map.remove();
@@ -125,47 +131,128 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
     tileLayerRef.current = newLayer;
   }, [mapStyle]);
 
-  // Render Real Ward Boundaries (Polygons) on the Map
+  // Render 13 Municipal Ward Boundaries + 30 Locality Beats (B1..B30) on the Map
   useEffect(() => {
-    if (!mapInstanceRef.current || !wardsLayerRef.current) return;
+    if (!mapInstanceRef.current || !wardsLayerRef.current || !municipalWardsLayerRef.current) return;
+    municipalWardsLayerRef.current.clearLayers();
     wardsLayerRef.current.clearLayers();
 
-    const colors = ['#1B7A3F', '#2F6FDE', '#E87A17', '#7C3AED', '#0D9488', '#D97706'];
+    // 1. Render 13 Municipal Ward outer boundaries (matching uploaded Mehsana Ward Map)
+    if (showWardBoundaries) {
+      municipalWards.forEach((mw) => {
+        if (!mw.polygon || mw.polygon.length < 3) return;
+        const isFiltered = selectedParentWardId !== 'all' && selectedParentWardId !== mw.id;
+        const wardPoly = L.polygon(mw.polygon as [number, number][], {
+          color: mw.color || '#1B7A3F',
+          weight: selectedParentWardId === mw.id ? 4 : 2.8,
+          opacity: isFiltered ? 0.25 : 0.95,
+          fillColor: mw.color || '#1B7A3F',
+          fillOpacity: selectedParentWardId === mw.id ? 0.08 : 0.03,
+        });
 
-    wards.forEach((ward, index) => {
-      const color = colors[index % colors.length];
-      const points = ward.polygon && ward.polygon.length > 2
-        ? ward.polygon
+        wardPoly.bindTooltip(
+          `<div style="font-weight:800;font-size:12px;color:#111A14;">${mw.name}</div>
+           <div style="font-size:11px;color:#555;">Beats: ${mw.beatIds.join(', ')} · Houses: ${mw.households.toLocaleString()} · Area: ${mw.areaKm2} km²</div>`,
+          { permanent: false, direction: 'top' }
+        );
+        wardPoly.on('click', () => {
+          setSelectedParentWardId(mw.id);
+          mapInstanceRef.current?.fitBounds(wardPoly.getBounds(), { padding: [45, 45] });
+        });
+        municipalWardsLayerRef.current?.addLayer(wardPoly);
+
+        if (!isFiltered && mw.center) {
+          const wardTag = L.divIcon({
+            className: 'municipal-ward-tag',
+            html: `<div style="
+              background:${mw.color || '#1B7A3F'};
+              color:#FFFFFF;
+              font-size:10px;
+              font-weight:800;
+              padding:1px 6px;
+              border-radius:999px;
+              border:1.5px solid #fff;
+              box-shadow:0 2px 5px rgba(0,0,0,0.3);
+              transform:translate(-50%,-50%);
+              white-space:nowrap;
+            ">Ward ${mw.num}</div>`,
+            iconSize: [0, 0],
+          });
+          municipalWardsLayerRef.current?.addLayer(L.marker([mw.center.lat, mw.center.lng], { icon: wardTag, interactive: false }));
+        }
+      });
+    }
+
+    // 2. Render each Locality Beat Polygon (B1..B30)
+    const fallbackColors = ['#1B7A3F', '#2F6FDE', '#E87A17', '#7C3AED', '#0D9488', '#D97706'];
+    const visibleBeats = selectedParentWardId === 'all'
+      ? wards
+      : wards.filter((w) => w.parentWardId === selectedParentWardId);
+
+    visibleBeats.forEach((beat, index) => {
+      const color = beat.color || fallbackColors[index % fallbackColors.length];
+      const points = beat.polygon && beat.polygon.length > 2
+        ? beat.polygon
         : [
-            [ward.center.lat + 0.005, ward.center.lng - 0.005],
-            [ward.center.lat + 0.005, ward.center.lng + 0.005],
-            [ward.center.lat - 0.005, ward.center.lng + 0.006],
-            [ward.center.lat - 0.006, ward.center.lng - 0.004]
+            [beat.center.lat + 0.003, beat.center.lng - 0.003],
+            [beat.center.lat + 0.003, beat.center.lng + 0.003],
+            [beat.center.lat - 0.003, beat.center.lng + 0.003],
+            [beat.center.lat - 0.003, beat.center.lng - 0.003]
           ];
+
+      const assignedRoute = routes.find((r) => r.id === beat.routeId || r.wardIds.includes(beat.id));
+      const assignedVan = vans.find((v) => v.routeId === assignedRoute?.id || v.plateNo === assignedRoute?.vanPlate);
+      const assignedDriver = drivers.find((d) => d.wardIds.includes(beat.id)) || drivers.find((d) => d.id === assignedVan?.driverId);
 
       const polygon = L.polygon(points as [number, number][], {
         color: color,
         fillColor: color,
-        fillOpacity: 0.18,
-        weight: 2.5,
-        dashArray: '3, 4'
+        fillOpacity: selectedParentWardId !== 'all' ? 0.24 : 0.14,
+        weight: 1.6,
+        dashArray: '4, 4'
       });
 
       polygon.bindTooltip(
-        `<div style="font-weight: bold; font-size: 12px; color: #111A14;">${ward.name} (${ward.code})</div>
-         <div style="font-size: 11px; color: #555;">Area: ${ward.areaKm2} km² · Inspector: ${ward.inspectorId ? 'Meena P.' : 'None'}</div>`,
+        `<div style="font-weight: 800; font-size: 12px; color: #111A14;">${beat.name}</div>
+         <div style="font-size: 11px; color: #374151; margin-top:2px;">${beat.parentWardName || 'Mehsana Ward'} · ${(beat.households || beat.pointsCount || 0).toLocaleString()} houses</div>
+         <div style="font-size: 11px; color: #1B7A3F; font-weight:700; margin-top:2px;">Van: ${assignedVan?.plateNo || assignedRoute?.vanPlate || 'Unassigned'} · ${assignedDriver?.name || 'Inspector'}</div>`,
         { permanent: false, direction: 'center' }
       );
 
       polygon.on('click', () => {
         if (mapInstanceRef.current) {
-          mapInstanceRef.current.fitBounds(polygon.getBounds(), { padding: [50, 50] });
+          mapInstanceRef.current.fitBounds(polygon.getBounds(), { padding: [60, 60] });
         }
       });
 
       wardsLayerRef.current?.addLayer(polygon);
+
+      if (showBeatLabels && beat.center) {
+        const beatLabel = L.divIcon({
+          className: 'beat-code-pill',
+          html: `<div style="
+            background: rgba(255,255,255,0.92);
+            color: #111A14;
+            border: 1.5px solid ${color};
+            border-radius: 6px;
+            padding: 1px 5px;
+            font-size: 10px;
+            font-weight: 800;
+            box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+            transform: translate(-50%, -50%);
+            white-space: nowrap;
+            cursor: pointer;
+          ">${beat.code}</div>`,
+          iconSize: [0, 0],
+        });
+        const labelMarker = L.marker([beat.center.lat, beat.center.lng], { icon: beatLabel });
+        labelMarker.on('click', () => {
+          mapInstanceRef.current?.fitBounds(polygon.getBounds(), { padding: [60, 60] });
+        });
+        wardsLayerRef.current?.addLayer(labelMarker);
+      }
     });
-  }, [wards]);
+  }, [wards, municipalWards, routes, vans, drivers, selectedParentWardId, showWardBoundaries, showBeatLabels]);
 
   // Render Real Van Markers on the Map
   useEffect(() => {
@@ -239,7 +326,8 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
   }, [filteredVans, selectedVan]);
 
   const handleFitMehsana = () => {
-    mapInstanceRef.current?.setView([23.6000, 72.4000], 14, { animate: true });
+    setSelectedParentWardId('all');
+    mapInstanceRef.current?.setView([23.598, 72.396], 13, { animate: true });
   };
 
   return (
@@ -307,6 +395,49 @@ export const A15_LiveMap: React.FC<A15LiveMapProps> = ({ onNavigateTo }) => {
           >
             <span className="h-2 w-2 rounded-full bg-red-500"></span>
             <span>Offline {offlineCount}</span>
+          </button>
+        </div>
+
+        {/* Ward (1-13) & Beat (B1-B30) Layer Controls */}
+        <div className="flex items-center gap-1.5 rounded-full bg-white/95 dark:bg-[#16221B]/95 backdrop-blur-md p-1 shadow-lg border border-[#E5EAE3] dark:border-[#2A3B31] text-xs font-bold">
+          <select
+            value={selectedParentWardId}
+            onChange={(e) => {
+              const wid = e.target.value;
+              setSelectedParentWardId(wid);
+              if (wid === 'all') {
+                mapInstanceRef.current?.setView([23.598, 72.396], 13, { animate: true });
+              } else {
+                const mw = municipalWards.find((m) => m.id === wid);
+                if (mw?.polygon?.length && mapInstanceRef.current) {
+                  mapInstanceRef.current.fitBounds(mw.polygon as [number, number][], { padding: [45, 45] });
+                }
+              }
+            }}
+            className="rounded-full bg-transparent px-2.5 py-1 text-xs font-bold text-[#14201A] dark:text-[#EAF2E6] focus:outline-none cursor-pointer"
+          >
+            <option value="all">All {municipalWards.length} Wards ({wards.length} Beats)</option>
+            {municipalWards.map((mw) => (
+              <option key={mw.id} value={mw.id}>
+                Ward {mw.num} ({mw.beatIds.join(', ')})
+              </option>
+            ))}
+          </select>
+          <button
+            onClick={() => setShowWardBoundaries((v) => !v)}
+            className={`rounded-full px-2.5 py-1 transition-colors ${
+              showWardBoundaries ? 'bg-[#1B7A3F] text-white' : 'text-[#566259] hover:bg-neutral-100'
+            }`}
+          >
+            Wards
+          </button>
+          <button
+            onClick={() => setShowBeatLabels((v) => !v)}
+            className={`rounded-full px-2.5 py-1 transition-colors ${
+              showBeatLabels ? 'bg-[#111A14] text-white' : 'text-[#566259] hover:bg-neutral-100'
+            }`}
+          >
+            Beats (B1–B{wards.length})
           </button>
         </div>
       </div>
